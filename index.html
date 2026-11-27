@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="mushaf">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكينة المصحف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D4AF37;--emerald:#064E3B;--font-ui:'Cairo',system-ui,sans-serif;--font-q:'Amiri Quran','Amiri',serif;--fs:38;--lh:2.4;--ws:4}
+html[data-theme=day]{--bg:#ffffff;--sf:#f6f4ee;--tx:#12201a;--mu:#5d6b64;--ac:#064E3B;--onac:#fff;--bd:#e5e0d0;--gl:rgba(255,255,255,.82);--num:#8a6d1a;--gd:#9c7a14}
+html[data-theme=mushaf]{--bg:#f3e8cc;--sf:#FDFBF7;--tx:#2a2216;--mu:#6e5f43;--ac:#064E3B;--onac:#fff;--bd:#d9c89c;--gl:rgba(253,251,247,.8);--num:#8a6d1a;--gd:#9c7a14}
+html[data-theme=night]{--bg:#0B1120;--sf:#121b31;--tx:#ebe6d6;--mu:#9aa5b8;--ac:#34d399;--onac:#05231a;--bd:#26324d;--gl:rgba(11,17,32,.82);--num:#D4AF37;--gd:#D4AF37}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--tx);min-height:100vh;padding-bottom:190px;line-height:1.7;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='.18' stroke-width='1'%3E%3Cpath d='M45 5l10 24 24-10-10 24 24 10-24 10 10 24-24-10-10 24-10-24-24 10 10-24-24-10 24-10-10-24 24 10z'/%3E%3Ccircle cx='45' cy='45' r='9'/%3E%3C/g%3E%3C/svg%3E")}
+header,main,footer{position:relative;z-index:1}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--sf);border-radius:10px;padding:.4rem .8rem;transition:.2s}
+button:hover{border-color:var(--gold);transform:translateY(-1px)}
+button.pri{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:700}
+button.on{background:var(--gold);color:#1c1608;border-color:var(--gold)}
+select,input[type=text],textarea{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:.4rem .6rem;max-width:100%}
+.muted{color:var(--mu)}
+.ar{font-family:var(--font-q);direction:rtl}
+header{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:.5rem 1rem;background:var(--gl);backdrop-filter:blur(14px);border-bottom:2px solid var(--gold)}
+.logo{font-family:'Amiri',serif;font-size:1.55rem;font-weight:700;cursor:pointer;background:linear-gradient(90deg,var(--gd),var(--gold),var(--gd));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+#nav{display:flex;gap:.3rem;overflow-x:auto;flex:1;min-width:0}
+#nav button{border:0;background:transparent;white-space:nowrap}
+#nav button.act{background:var(--ac);color:var(--onac)}
+.tools{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+#q{width:210px}
+#results{position:fixed;z-index:40;top:62px;inset-inline-end:1rem;width:min(460px,94vw);max-height:60vh;overflow:auto;background:var(--sf);border:1px solid var(--gold);border-radius:14px;box-shadow:0 14px 40px #0004;padding:.4rem}
+#results button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent}
+section{max-width:1000px;margin:0 auto;padding:1.2rem 1rem}
+.hero{text-align:center;padding:3rem 1rem 2rem;border:1px solid var(--gold);border-radius:24px;background:var(--gl);box-shadow:inset 0 0 0 6px var(--sf),inset 0 0 0 7px var(--gold);margin-bottom:1.5rem}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(2.2rem,7vw,4.2rem);background:linear-gradient(90deg,var(--gd),var(--gold),var(--gd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu);margin:.6rem 0 1.4rem;font-size:1.1rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.fc{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:1rem;border-top:3px solid var(--gold)}
+.fc h3{color:var(--ac);margin-bottom:.3rem}
+.nav-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.6rem}
+.info{color:var(--mu);font-size:.9rem;margin-bottom:.4rem}
+.toolbar{position:sticky;top:58px;z-index:20;display:flex;flex-wrap:wrap;gap:.35rem;padding:.45rem;background:var(--gl);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:14px;margin-bottom:.6rem}
+#legend{display:flex;gap:.3rem;overflow-x:auto;padding:.3rem 0 .6rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;padding:.2rem .6rem;font-size:.85rem;border-radius:99px}
+.chip i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c)}
+.chip.on{outline:2px solid var(--gold)}
+.banner{margin:1.6rem 0 .8rem;text-align:center;padding:1rem;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(var(--sf),var(--sf)) padding-box;box-shadow:inset 0 0 0 4px var(--sf),inset 0 0 0 5px var(--gold)}
+.bn-ar{font-size:2.2rem;color:var(--ac)}
+.bn-meta{color:var(--mu);font-size:.9rem}
+.bn-meta span{margin:0 .4rem;color:var(--gold)}
+.bism{text-align:center;font-size:calc(var(--fs)*1px);line-height:2;margin:.4rem 0 1rem;color:var(--ac)}
+#mushaf .ar{font-size:calc(var(--fs)*1px);line-height:var(--lh);word-spacing:calc(var(--ws)*1px)}
+.flow{text-align:justify;text-align-last:center;padding:.5rem .8rem}
+.ayah{transition:background .3s;border-radius:10px}
+.ayah.playing{background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.w{cursor:pointer;border-radius:6px;padding:0 1px}
+.w:hover{background:color-mix(in srgb,var(--gold) 25%,transparent)}
+.w.wnow{background:color-mix(in srgb,var(--gold) 50%,transparent)}
+.anum{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;margin:0 .25em;border:1.5px solid var(--gold);border-radius:50%;font-size:.45em;color:var(--num);cursor:pointer;vertical-align:middle;font-family:var(--font-ui)}
+html[data-theme=night] .anum{box-shadow:0 0 8px #d4af3777}
+.playing .anum{animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #d4af3788}50%{transform:scale(1.18);box-shadow:0 0 0 7px #d4af3700}}
+.sj{color:var(--num);font-size:.6em}
+.tjon:not(.tjf) .tj{color:var(--c)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:1rem;margin:.7rem 0;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card.bm{border-color:var(--gold)}
+.study .card{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:760px){.study .card{grid-template-columns:1fr}#q{width:130px}}
+.c-ar{text-align:justify}
+.tl{color:var(--mu);font-style:italic;margin-top:.4rem}
+.trn{margin-top:.3rem}
+.acts{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.6rem}
+.acts button{padding:.2rem .6rem;font-size:.85rem}
+.tafsir-box{margin-top:.6rem;padding:.6rem;border-radius:10px;background:color-mix(in srgb,var(--gold) 10%,transparent);font-size:.95rem}
+.tafsir-box small{color:var(--gd);font-weight:700}
+.loading{text-align:center;padding:2rem;color:var(--mu)}
+#player{position:fixed;inset-inline:0;bottom:0;z-index:35;background:var(--gl);backdrop-filter:blur(16px);border-top:2px solid var(--gold);padding:.5rem .8rem}
+.p-main{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.pnow{min-width:120px;font-weight:700;color:var(--ac)}
+#pseek{flex:1;min-width:120px;accent-color:var(--gold)}
+.p-studio{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin-top:.5rem;font-size:.85rem}
+.p-studio label{display:flex;flex-direction:column;gap:.15rem}
+.p-studio label.ck{flex-direction:row;align-items:center;gap:.4rem}
+#modal{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:center;justify-content:center;padding:1rem}
+.mbox{position:relative;background:var(--sf);border:1px solid var(--gold);border-radius:18px;padding:1.2rem;width:min(560px,100%);max-height:86vh;overflow:auto;box-shadow:0 20px 60px #000a}
+.mx{position:absolute;top:.5rem;inset-inline-end:.5rem}
+.mbox h3{color:var(--ac);margin-bottom:.4rem}
+.big{font-size:2.4rem;text-align:center;margin:.4rem 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.6rem 0}
+.kv b{color:var(--gd)}
+#settings{position:fixed;z-index:50;top:0;bottom:0;inset-inline-start:0;width:min(340px,92vw);background:var(--sf);border-inline-end:2px solid var(--gold);padding:1rem;overflow:auto;display:flex;flex-direction:column;gap:.7rem;box-shadow:8px 0 30px #0005}
+#settings label{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem}
+#toast{position:fixed;z-index:70;bottom:200px;left:50%;transform:translateX(-50%);background:var(--ac);color:var(--onac);padding:.5rem 1rem;border-radius:99px;opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1}
+.du{background:var(--sf);border:1px solid var(--bd);border-inline-start:4px solid var(--gold);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0}
+.du footer{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;color:var(--mu);font-size:.85rem;margin-top:.4rem;position:static}
+.du footer button{margin-inline-start:auto;padding:.15rem .7rem}
+.form{display:grid;gap:.6rem;background:var(--sf);border:1px solid var(--gold);border-radius:16px;padding:1rem}
+.cred{text-align:center;margin:1.5rem auto;padding:1.4rem;border:1px solid var(--gold);border-radius:20px;background:var(--sf);box-shadow:inset 0 0 0 5px var(--sf),inset 0 0 0 6px var(--gold);max-width:640px}
+.cred b{font-size:1.25rem;color:var(--ac);display:block;margin:.4rem 0}
+footer{text-align:center;padding:1rem;color:var(--mu);font-size:.9rem}
+#zenx{position:fixed;top:.6rem;inset-inline-end:.6rem;z-index:80}
+body.zen header,body.zen footer,body.zen .nav-row,body.zen .toolbar,body.zen #legend,body.zen .info,body.zen .banner{display:none}
+@media(max-width:560px){.logo{font-size:1.2rem}#player{padding:.4rem}}
+input[type=number]{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:.4rem .6rem}
+.tile{background:var(--sf);border:1px solid var(--bd);border-top:3px solid var(--gold);border-radius:16px;padding:1rem;text-align:center}
+.tile b{display:block;font-size:2rem;color:var(--ac)}
+.ring{display:block;margin:0 auto .3rem}
+.bars{display:flex;gap:.5rem;align-items:flex-end;height:150px;margin:.8rem 0}
+.bars div{flex:1;text-align:center;font-size:.75rem;color:var(--mu);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:linear-gradient(var(--gold),var(--ac));border-radius:6px 6px 0 0;min-height:3px;margin-bottom:.2rem}
+.hw{display:inline-block;color:transparent;border-bottom:2px dashed var(--gold);cursor:pointer;user-select:none}
+.hw.shown{color:inherit;border-bottom-color:transparent}
+.labline{font-family:var(--font-q);font-size:calc(var(--fs)*1px);line-height:var(--lh);direction:rtl;text-align:justify}
+.dq .ar{font-size:calc(var(--fs)*.85px);line-height:2.2}
+.rev-item{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.3rem 0}
+#cg-canvas{width:min(100%,540px);display:block;margin:1rem auto;border-radius:16px;border:1px solid var(--gold);box-shadow:0 10px 30px #0004}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:.4rem;direction:rtl;margin:.4rem 0}
+.nbtn{font-family:var(--font-q);font-size:1.7rem;line-height:1.7;padding:.2rem .3rem}
+.nbtn small{display:block;font:.7rem var(--font-ui);color:var(--mu)}
+details.card summary{cursor:pointer;font-size:1.05rem}
+#ac-tabs button.on{background:var(--gold);color:#1c1608}
+table{border-collapse:collapse}td{vertical-align:middle}
+</style>
+</head>
+<body class="tjon">
+<button id="zenx" class="pri" hidden>✕</button>
+
+<header>
+  <div class="logo ar" data-go="home">✦ سَكِينَةُ الْمُصْحَفِ ✦</div>
+  <nav id="nav">
+    <button data-go="home" data-i18n="home"></button>
+    <button data-go="quran" data-i18n="quran"></button>
+    <button data-go="tajweed" data-i18n="tajweed"></button>
+    <button data-go="acad" data-i18n="acad"></button>
+    <button data-go="noor" data-i18n="noor"></button>
+    <button data-go="lab" data-i18n="lab"></button>
+    <button data-go="dash" data-i18n="dash"></button>
+    <button data-go="qd" data-i18n="qd"></button>
+    <button data-go="cards" data-i18n="cards"></button>
+    <button data-go="duaa" data-i18n="duaa"></button>
+    <button data-go="about" data-i18n="about"></button>
+  </nav>
+  <div class="tools">
+    <input type="text" id="q" data-i18n-ph="search" autocomplete="off"><select id="qscope"><option value="text" data-i18n="sc_text"></option><option value="tr" data-i18n="sc_tr"></option><option value="tf" data-i18n="sc_tf"></option></select>
+    <button data-theme-set="day" title="Day">☀</button>
+    <button data-theme-set="mushaf" title="Mushaf">📜</button>
+    <button data-theme-set="night" title="Night">🌙</button>
+    <button id="zenbtn" title="Zen">◎</button>
+    <select id="lang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="id">Bahasa Indonesia</option><option value="ur">اردو</option><option value="ru">Русский</option></select>
+    <button id="favbtn" title="★">★</button>
+    <button id="setbtn" title="⚙">⚙</button>
+  </div>
+</header>
+<div id="results" hidden></div>
+
+<main>
+<section id="home">
+  <div class="hero">
+    <h1 class="ar">✦ سَكِينَةُ الْمُصْحَفِ ✦</h1>
+    <p data-i18n="hero_sub"></p>
+    <div class="row">
+      <button class="pri" id="h-start" data-i18n="start"></button>
+      <button id="h-resume" data-i18n="resume"></button>
+    </div>
+  </div>
+  <div class="grid" id="features"></div>
+</section>
+
+<section id="quran" hidden>
+  <div class="nav-row">
+    <select id="kind"></select>
+    <select id="num"></select>
+    <button id="rprev" data-i18n="prev"></button>
+    <button id="rnext" data-i18n="next"></button>
+    <select id="view"></select>
+  </div>
+  <div class="info" id="info"></div>
+  <div class="toolbar" id="toolbar">
+    <button data-tb="size-">A−</button><button data-tb="size+">A+</button>
+    <button data-tb="lh-">↕−</button><button data-tb="lh+">↕+</button>
+    <button data-tb="ws-">↔−</button><button data-tb="ws+">↔+</button>
+    <button data-tb="tj" id="tb-tj" data-i18n="tb_tj"></button>
+    <button data-tb="quiz" id="tb-quiz" data-i18n="tb_quiz"></button>
+    <button data-tb="tl" id="tb-tl" data-i18n="tb_tl"></button>
+    <button data-tb="tr" id="tb-tr" data-i18n="tb_tr"></button>
+    <button data-tb="done" data-i18n="tb_done"></button>
+    <button data-tb="zen" data-i18n="tb_zen"></button>
+    <select id="tb-tf" title="Tafsir"></select>
+  </div>
+  <div id="legend"></div>
+  <div id="mushaf"></div>
+</section>
+
+<section id="tajweed" hidden>
+  <h2 data-i18n="tj_title"></h2>
+  <p class="muted" data-i18n="tj_intro" style="margin:.4rem 0 1rem"></p>
+  <div class="grid" id="tj-cards"></div>
+</section>
+
+<section id="acad" hidden>
+  <h2 data-i18n="ac_title"></h2>
+  <div class="row" id="ac-tabs" style="justify-content:flex-start;margin:.6rem 0"></div>
+  <div id="ac-lessons"></div>
+  <div id="ac-map" hidden></div>
+  <div id="ac-quiz" hidden></div>
+</section>
+
+<section id="noor" hidden>
+  <h2 data-i18n="noor_title"></h2>
+  <div id="noor-body" style="margin-top:1rem"></div>
+</section>
+
+<section id="lab" hidden>
+  <h2 data-i18n="lab_title"></h2>
+  <div class="fc" style="margin-top:1rem">
+    <h3 data-i18n="plan_title"></h3>
+    <div class="row" style="justify-content:flex-start;margin:.5rem 0">
+      <select id="plan-kind"></select>
+      <select id="plan-surah" hidden></select>
+      <label class="row"><span data-i18n="plan_days"></span><input type="number" id="plan-days" min="1" max="1000" value="30" style="width:90px"></label>
+      <button class="pri" id="plan-make" data-i18n="plan_make"></button>
+    </div>
+    <div id="plan-today"></div>
+  </div>
+  <div class="fc" style="margin-top:1rem">
+    <h3 data-i18n="rec_title"></h3>
+    <div class="row" style="justify-content:flex-start;margin:.5rem 0">
+      <select id="lab-surah"></select>
+      <input type="number" id="lab-from" min="1" value="1" style="width:80px"><span>–</span><input type="number" id="lab-to" min="1" value="7" style="width:80px">
+      <select id="lab-level"></select>
+      <button class="pri" id="lab-go" data-i18n="lab_go"></button>
+    </div>
+    <div id="lab-area"></div>
+  </div>
+  <div class="fc" style="margin-top:1rem">
+    <h3 data-i18n="rev_title"></h3>
+    <div id="rev-area"></div>
+  </div>
+</section>
+
+<section id="dash" hidden>
+  <h2 data-i18n="dash_title"></h2>
+  <div id="dash-body" style="margin-top:1rem"></div>
+</section>
+
+<section id="qd" hidden>
+  <h2 data-i18n="qd_title"></h2>
+  <p class="muted" data-i18n="qd_intro" style="margin:.4rem 0 1rem"></p>
+  <div id="qd-list"></div>
+</section>
+
+<section id="cards" hidden>
+  <h2 data-i18n="cg_title"></h2>
+  <div class="form" style="margin-top:1rem">
+    <div class="row" style="justify-content:flex-start">
+      <select id="cg-surah"></select>
+      <input type="number" id="cg-ayah" min="1" value="1" style="width:80px">
+      <select id="cg-bg"></select>
+      <label class="row"><input type="checkbox" id="cg-tr"><span data-i18n="cg_tr"></span></label>
+      <button class="pri" id="cg-draw" data-i18n="cg_draw"></button>
+      <button id="cg-dl" data-i18n="cg_dl"></button>
+    </div>
+  </div>
+  <canvas id="cg-canvas" width="1080" height="1080"></canvas>
+</section>
+
+<section id="duaa" hidden>
+  <h2 data-i18n="du_title"></h2>
+  <p class="muted" data-i18n="du_intro" style="margin:.4rem 0 1rem"></p>
+  <form class="form" id="du-form">
+    <input type="text" id="du-name" maxlength="40" data-i18n-ph="du_name">
+    <input type="text" id="du-country" maxlength="40" data-i18n-ph="du_country">
+    <div class="row" id="du-presets" style="justify-content:flex-start"></div>
+    <textarea id="du-text" rows="3" maxlength="500" data-i18n-ph="du_text"></textarea>
+    <button class="pri" type="submit" data-i18n="du_send"></button>
+  </form>
+  <h3 style="margin-top:1.2rem"><span data-i18n="du_total"></span>: <span id="du-count">0</span></h3>
+  <div id="du-list"></div>
+  <h3 style="margin-top:1.4rem" data-i18n="msg_title"></h3>
+  <form class="form" id="msg-form">
+    <input type="text" id="msg-name" maxlength="60" data-i18n-ph="du_name">
+    <input type="text" id="msg-contact" maxlength="120" data-i18n-ph="msg_contact">
+    <textarea id="msg-text" rows="3" maxlength="1000" data-i18n-ph="msg_ph"></textarea>
+    <button class="pri" type="submit" data-i18n="msg_send"></button>
+  </form>
+  <p class="muted" data-i18n="priv_note" style="margin-top:1rem;font-size:.85rem"></p>
+  <div class="cred" id="cred-duaa"></div>
+</section>
+
+<section id="about" hidden>
+  <h2 data-i18n="ab_title"></h2>
+  <p style="margin:.6rem 0" data-i18n="ab_text"></p>
+  <div class="cred" id="cred-about"></div>
+</section>
+</main>
+
+<footer>
+  <div class="ar" style="font-size:1.2rem">✦ سَكِينَةُ الْمُصْحَفِ ✦</div>
+  <div class="foot-credit"></div>
+</footer>
+
+<div id="player">
+  <div class="p-main">
+    <div class="pnow" id="pnow"></div>
+    <button id="pprev">⏮</button>
+    <button id="pplay" class="pri">▶</button>
+    <button id="pnext">⏭</button>
+    <input type="range" id="pseek" min="0" max="1000" value="0">
+    <select id="prec"></select>
+    <button id="pstudio" data-i18n="pl_studio"></button>
+  </div>
+  <div class="p-studio" id="studio" hidden>
+    <label><span data-i18n="pl_from"></span><select id="pfrom"></select></label>
+    <label><span data-i18n="pl_to"></span><select id="pto"></select></label>
+    <label><span data-i18n="pl_rep"></span><select id="prep"></select></label>
+    <label><span data-i18n="pl_speed"></span><select id="pspeed"></select></label>
+    <label><span data-i18n="pl_sleep"></span><select id="psleep"></select></label>
+    <label class="ck"><input type="checkbox" id="ploop"><span data-i18n="pl_loop"></span></label>
+    <label class="ck"><input type="checkbox" id="pgap"><span data-i18n="pl_gap"></span></label>
+    <label class="ck"><input type="checkbox" id="pws"><span data-i18n="pl_ws"></span></label>
+  </div>
+</div>
+
+<div id="modal" hidden><div class="mbox"><button class="mx" id="mx">✕</button><div id="mbody"></div></div></div>
+
+<aside id="settings" hidden>
+  <div class="row" style="justify-content:space-between"><h3 data-i18n="settings"></h3><button id="setx">✕</button></div>
+  <label><span data-i18n="s_script"></span><select id="s-script"></select></label>
+  <label><span data-i18n="s_riw"></span><select id="s-riw"></select></label>
+  <label><span data-i18n="s_tr"></span><select id="s-tr"></select></label>
+  <label><span data-i18n="s_tf"></span><select id="s-tf"></select></label>
+  <label><span data-i18n="pl_speed"></span><span class="muted" id="s-size"></span></label>
+  <div class="row">
+    <button id="s-export" data-i18n="export"></button>
+    <button id="s-import" data-i18n="import"></button>
+    <button id="s-reset" data-i18n="reset"></button>
+  </div>
+  <input type="file" id="s-file" accept="application/json" hidden>
+</aside>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ====== إعدادات الربط (للمطوّر) ======
+   ENDPOINT: رابط تطبيق الويب الخاص بك (Apps Script) الذي يستقبل الدعوات والرسائل والزيارات. اتركه فارغاً أثناء التجربة المحلية.
+   PUBLIC_WALL: false = الدعوات تصل إليك وحدك ولا تُعرض للزوار.
+   SHOW_SOURCES: إظهار لوحة المصادر والاعتمادات في الإعدادات.
+   لا توجد كلمة مرور داخل هذا الملف: كلمة المدير تُحفظ على خادمك فقط. */
+const CONFIG={ENDPOINT:'https://script.google.com/macros/s/AKfycbw9RgMiThzNO1_ZOuyB3e4TlzLVLcDZeb66h-5hrOGuP1hv1TVRYiCB9HpmOAIvuO6Zxg/exec',PUBLIC_WALL:false,SHOW_SOURCES:false};
+
+const API='https://api.alquran.cloud/v1';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIA=/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED\u08D3-\u08FF]/g;
+const stripD=s=>s.replace(DIA,'').replace(/\u0671/g,'\u0627');
+const plainTj=s=>String(s).replace(/\[[a-z](?::\d+)?[\[\]]?/g,'').replace(/[\[\]]/g,'').replace(/[0-9]+/g,'');
+function tjParse(text){const words=[];let w=[],rule=null;const s=String(text);let i=0;
+ const push=c=>{const l=w[w.length-1];if(l&&l.r===rule)l.t+=c;else w.push({t:c,r:rule})};
+ while(i<s.length){const c=s[i];
+  if(c==='['){const m=/^\[([a-z])(?::\d+)?(\[|\])?/.exec(s.slice(i,i+16));if(m){if(m[2]==='[')rule=m[1];i+=m[0].length;continue}i++;continue}
+  if(c===']'){rule=null;i++;continue}
+  if(/\s/.test(c)){if(w.length){words.push(w);w=[]}i++;continue}
+  if(c>='0'&&c<='9'){i++;continue}
+  push(c);i++}
+ if(w.length)words.push(w);return words}
+const pad=n=>String(n).padStart(3,'0');
+const LSK='taqa_v1',DK='taqa_duas',AK='taqa_amen',SK='taqa_surahs';
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DEF={lang:'ar',theme:'mushaf',script:'uthmani',size:38,lh:2.4,ws:4,view:'page',tj:true,quiz:false,tl:false,tr:false,trEd:'en.sahih',tfEd:'ar.muyassar',reciter:'Alafasy_128kbps',speed:1,gap:false,wsync:true,rep:1,rrange:false,nav:{kind:'surah',num:1},bm:[],last:null,zen:false,focus:null,stats:{days:{}},read:{},mem:{},plan:null,riw:'hafs'};
+const fresh=()=>JSON.parse(JSON.stringify(DEF));
+let S=Object.assign(fresh(),ld(LSK,{}));
+const save=()=>sv(LSK,S);
+let SU=ld(SK,[]);
+const toAr=n=>S.lang==='ar'?String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(n);
+
+/* ====== الأحكام ====== */
+const RULES={
+h:{c:'#8d99ae',g:'sil',ar:['همزة الوصل','همزة تُنطق عند ابتداء الكلام وتسقط عند وصله بما قبلها.'],en:['Hamzat al-Wasl','A hamza pronounced when starting speech and dropped when connecting to the previous word.']},
+s:{c:'#9aa5b1',g:'sil',ar:['حرف لا يُنطق','حرف يُكتب ولا يُلفظ.'],en:['Silent letter','A letter that is written but not pronounced.']},
+l:{c:'#a0a8b8',g:'sil',ar:['اللام الشمسية','لام التعريف التي لا تُنطق، ويُشدَّد الحرف الشمسي بعدها.'],en:['Lam Shamsiyya','The definite-article lam that is not pronounced; the following sun letter is doubled.']},
+n:{c:'#E67E22',g:'madd',ar:['المد الطبيعي (حركتان)','مدّ بمقدار حركتين، وهو ما لا يقوم الحرف بدونه ولا يأتي بعده همز أو سكون.'],en:['Natural madd (2 counts)','A prolongation of 2 counts, with no hamza or sukun after the madd letter.']},
+p:{c:'#C79A12',g:'madd',ar:['المد الجائز (المنفصل / العارض للسكون)','المنفصل: مدّ في آخر كلمة وهمز في أول التي تليها، لحفص 4 أو 5 حركات. العارض للسكون: عند الوقف، يجوز 2 أو 4 أو 6 حركات.'],en:['Permissible madd','Separated: madd at the end of a word and hamza at the start of the next, 4 or 5 counts in Hafs. Due to stopping: 2, 4 or 6 counts when pausing.']},
+m:{c:'#B03A2E',g:'madd',ar:['المد اللازم (6 حركات)','يأتي بعد حرف المد سكون أصلي لازم وصلاً ووقفاً، ويُمدّ ست حركات.'],en:['Necessary madd (6 counts)','A madd letter followed by a permanent sukun; always prolonged 6 counts.']},
+o:{c:'#E74C3C',g:'madd',ar:['المد الواجب المتصل','مدّ يليه همز في نفس الكلمة، ويُمدّ 4 أو 5 حركات.'],en:['Obligatory connected madd','A madd followed by a hamza in the same word; 4 or 5 counts.']},
+q:{c:'#2E86C1',g:'qal',ar:['القلقلة','اضطراب في الصوت عند النطق بحروف (ق ط ب ج د) ساكنة، وتكون أقوى عند الوقف.'],en:['Qalqalah','An echoing bounce on the letters (ق ط ب ج د) when sakin, stronger when stopping.']},
+c:{c:'#AF7AC5',g:'meem',ar:['الإخفاء الشفوي','الميم الساكنة إذا جاء بعدها باء: تُخفى مع غنة.'],en:['Ikhfa Shafawi','A sakin meem followed by ba is hidden with ghunnah.']},
+w:{c:'#229954',g:'meem',ar:['الإدغام الشفوي (المتماثل الصغير)','الميم الساكنة إذا جاء بعدها ميم: تُدغم فيها مع غنة.'],en:['Idgham Shafawi','A sakin meem followed by meem merges into it with ghunnah.']},
+f:{c:'#8E44AD',g:'noon',ar:['الإخفاء الحقيقي','نطق النون الساكنة أو التنوين بحالة بين الإظهار والإدغام مع غنة، عند خمسة عشر حرفاً.'],en:['Ikhfa','Noon sakin or tanween pronounced between clear and merged, with ghunnah, before fifteen letters.']},
+i:{c:'#D81B60',g:'noon',ar:['الإقلاب','تُقلب النون الساكنة أو التنوين ميماً عند الباء مع إخفاء وغنة.'],en:['Iqlab','Noon sakin or tanween turns into a hidden meem before ba, with ghunnah.']},
+a:{c:'#16A085',g:'noon',ar:['الإدغام بغنة','النون الساكنة أو التنوين عند أحد حروف (ي ن م و): تُدغم مع بقاء الغنة.'],en:['Idgham with ghunnah','Noon sakin or tanween merges into one of (ي ن م و) keeping the ghunnah.']},
+u:{c:'#27AE60',g:'noon',ar:['الإدغام بغير غنة','النون الساكنة أو التنوين عند اللام أو الراء: تُدغم بلا غنة.'],en:['Idgham without ghunnah','Noon sakin or tanween merges into lam or ra without ghunnah.']},
+d:{c:'#2874A6',g:'idg',ar:['الإدغام المتجانس','إدغام حرفين اتفقا في المخرج واختلفا في الصفة.'],en:['Idgham Mutajanisayn','Merging two letters that share the articulation point but differ in attribute.']},
+b:{c:'#B9770E',g:'idg',ar:['الإدغام المتقارب','إدغام حرفين تقاربا في المخرج أو في الصفة.'],en:['Idgham Mutaqaribayn','Merging two letters close in articulation point or attribute.']},
+g:{c:'#FF6F91',g:'gh',ar:['الغنة','صوت يخرج من الخيشوم مع النون والميم المشددتين، مقدارها حركتان.'],en:['Ghunnah','A nasal sound with doubled noon and meem, held for 2 counts.']}
+};
+const GROUPS={noon:'c_noon',meem:'c_meem',madd:'c_madd',qal:'c_qal',gh:'c_gh',idg:'c_idg',sil:'c_sil'};
+(function(){let css='';for(const k in RULES)css+=`.tj[data-r="${k}"]{--c:${RULES[k].c}}`;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)})();
+
+const TAFSIR=[['ar.muyassar','التفسير الميسر','Al-Muyassar'],['ar.jalalayn','تفسير الجلالين','Tafsir al-Jalalayn'],['ar.waseet','التفسير الوسيط','Al-Waseet']];
+const TRANS=[['en.sahih','Sahih International'],['en.yusufali','Yusuf Ali'],['en.itani','Clear Quran']];
+const RECS=[['Alafasy_128kbps','مشاري العفاسي','Mishary Alafasy'],['Husary_Muallim_128kbps','الحصري (المعلّم)','Al-Husary (Muallim)'],['Husary_128kbps','الحصري (مرتّل)','Al-Husary (Murattal)'],['Minshawy_Murattal_128kbps','المنشاوي','Al-Minshawi'],['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد','Abdul Basit'],['Maher_AlMuaiqly_128kbps','ماهر المعيقلي','Maher Al-Muaiqly'],['Abdurrahmaan_As-Sudais_192kbps','عبد الرحمن السديس','As-Sudais'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري','Yasser Ad-Dussary']];
+const NAVMAX={surah:114,juz:30,hizb:60,quarter:240,page:604};
+
+/* ====== الترجمة ====== */
+const T={ar:{
+home:'الرئيسية',quran:'المصحف',tajweed:'التجويد',duaa:'حقل الدعوات',about:'عن المنصة',search:'ابحث: كلمة، 2:255، أو اسم سورة…',goto:'اذهب إلى',
+hero_sub:'منصة متكاملة لقراءة القرآن الكريم وتعلّم التجويد والحفظ',start:'ابدأ القراءة',resume:'تابع من حيث توقفت',
+f1t:'مصحف تفاعلي',f1d:'نص عثماني كامل بالتشكيل، بعرض صفحي أو آيات أو دراسة مقارنة.',
+f2t:'تلوين التجويد',f2d:'أحكام ملوّنة؛ انقر أي حرف ملوّن لتعرف الحكم وسببه.',
+f3t:'تلاوات وتحفيظ',f3d:'عدة قرّاء، تكرار الآية والمقطع، ترديد خلف القارئ، سرعة ومؤقت نوم.',
+f4t:'معجم فوري',f4d:'انقر أي كلمة لمعناها ونطقها وروابط الجذر والإعراب.',
+f5t:'لغتان وترجمة',f5d:'واجهة عربية وإنجليزية مع نطق لاتيني وترجمات معتمدة.',
+f6t:'حقل الدعوات',f6d:'اترك دعوة صادقة وشارك الأجر.',
+kind_surah:'سورة',kind_juz:'جزء',kind_quarter:'ربع',kind_page:'صفحة',v_page:'عرض مصحفي',v_cards:'آية بآية',v_study:'دراسة مقارنة',
+prev:'السابق',next:'التالي',juz:'الجزء',page:'الصفحة',quarter:'الربع',ayat:'آية',meccan:'مكية',medinan:'مدنية',
+tb_tj:'التجويد',tb_quiz:'اختبار',tb_zen:'خلوة',tb_tl:'النطق',tb_tr:'الترجمة',
+settings:'الإعدادات',s_script:'الخط',uth:'عثماني',nsk:'نسخ',s_riw:'الرواية',hafs:'حفص عن عاصم',soon:'(قريباً)',s_tr:'الترجمة',s_tf:'التفسير',export:'تصدير البيانات',import:'استيراد',reset:'إعادة ضبط',
+fav:'المفضلة',noFav:'لا توجد آيات محفوظة.',
+pl_studio:'الاستوديو',pl_from:'من آية',pl_to:'إلى آية',pl_rep:'تكرار الآية',pl_inf:'بلا نهاية',pl_loop:'تكرار المقطع',pl_gap:'ترديد خلف القارئ',pl_speed:'السرعة',pl_sleep:'مؤقت النوم',pl_off:'إيقاف',pl_ws:'تتبّع الكلمات (تقريبي)',pl_min:'دقيقة',pl_idle:'اختر آية وابدأ',pl_repeat_now:'رَدِّد الآن…',
+tj_title:'أحكام التجويد',tj_intro:'اضغط «ركّز» لإبراز حكم واحد داخل المصحف، أو انقر الحرف الملوّن داخل أي آية لقراءة شرحه.',tj_all:'الكل',tj_focus:'ركّز في المصحف',
+c_noon:'النون الساكنة والتنوين',c_meem:'الميم الساكنة',c_madd:'المدود',c_qal:'القلقلة',c_gh:'الغنة',c_idg:'الإدغام',c_sil:'حروف لا تُنطق',
+m_rule:'الحكم',m_letters:'الحرف المتأثر',m_word:'الكلمة',m_tr:'المعنى',m_tl:'النطق',m_root:'الجذر والإعراب',m_corpus:'افتح التحليل الصرفي',m_count:'عدد الآيات التي ترد فيها (بحث نصي)',m_listen:'استمع',m_tafsir:'التفسير',m_copy:'نسخ',m_share:'مشاركة',m_loading:'جارٍ التحميل…',m_noinfo:'تعذّر جلب المعلومات (تحقق من الاتصال).',m_enonly:'(بالإنجليزية)',m_wordmeaning:'معنى الكلمة',
+du_title:'حقل الدعوات',du_intro:'إن نفعك هذا العمل فادعُ لمن صمّمه وبرمجه ولوالديه بظهر الغيب.',du_name:'اسمك (أو اتركه ليكون: فاعل خير)',du_country:'بلدك (اختياري)',du_text:'اكتب دعوتك هنا…',du_send:'أرسل الدعوة',du_total:'إجمالي الدعوات',du_amen:'آمين',du_owner:'لوحة المبرمج',du_json:'تصدير JSON',du_txt:'تصدير نص',du_copy:'نسخ الكل',du_empty:'كن أول من يدعو.',du_sent:'جزاك الله خيراً، وصلت دعوتك.',du_pass:'أدخل كلمة مرور المبرمج',du_wrong:'كلمة المرور غير صحيحة.',du_anon:'فاعل خير',
+du_presets:['اللهم اجعل هذا العمل صدقة جارية لمحمد قاسم العبود ولوالديه','بارك الله في علمك وعملك ونفع بك الأمة','أسأل الله أن يرزقك الفردوس الأعلى بغير حساب'],
+ab_title:'عن المنصة والمطوّر',ab_text:'«سكينة المصحف» منصة مجانية لخدمة كتاب الله قراءةً وتجويداً وحفظاً وتعلّماً.',ab_credit:'تصميم وبرمجة وتطوير:',ab_pray:'نسأل الله أن يتقبّل هذا العمل خالصاً لوجهه الكريم. فاحتسبوا الأجر وادعوا له ولوالديه بظهر الغيب.',
+copied:'تم النسخ',err_load:'تعذّر التحميل. تحقق من الاتصال بالإنترنت.',err_audio:'تعذّر تشغيل الصوت.',saved:'تم الحفظ',imported:'تم الاستيراد',tj_none:'لا تتوفر علامات التجويد حالياً.'
+},en:{
+home:'Home',quran:'Mushaf',tajweed:'Tajweed',duaa:'Prayers Wall',about:'About',search:'Search: word, 2:255, or surah name…',goto:'Go to',
+hero_sub:'A complete platform to read the Holy Quran, learn Tajweed and memorize',start:'Start reading',resume:'Continue where you left off',
+f1t:'Interactive Mushaf',f1d:'Full Uthmani text with diacritics: page, verse-by-verse or study view.',
+f2t:'Tajweed colors',f2d:'Color-coded rules; tap any colored letter to learn the rule and why.',
+f3t:'Recitation & memorization',f3d:'Many reciters, verse and range repeat, pause-and-repeat, speed and sleep timer.',
+f4t:'Instant dictionary',f4d:'Tap any word for its meaning, pronunciation and root/grammar links.',
+f5t:'Two languages',f5d:'Arabic and English interface with transliteration and translations.',
+f6t:'Prayers Wall',f6d:'Leave a sincere prayer and share the reward.',
+kind_surah:'Surah',kind_juz:'Juz',kind_quarter:'Quarter',kind_page:'Page',v_page:'Mushaf view',v_cards:'Verse cards',v_study:'Study view',
+prev:'Previous',next:'Next',juz:'Juz',page:'Page',quarter:'Quarter',ayat:'verses',meccan:'Meccan',medinan:'Medinan',
+tb_tj:'Tajweed',tb_quiz:'Quiz',tb_zen:'Zen',tb_tl:'Translit.',tb_tr:'Translation',
+settings:'Settings',s_script:'Script',uth:'Uthmani',nsk:'Naskh',s_riw:'Recitation',hafs:'Hafs from Asim',soon:'(soon)',s_tr:'Translation',s_tf:'Tafsir',export:'Export data',import:'Import',reset:'Reset',
+fav:'Bookmarks',noFav:'No saved verses.',
+pl_studio:'Studio',pl_from:'From verse',pl_to:'To verse',pl_rep:'Repeat verse',pl_inf:'Forever',pl_loop:'Loop range',pl_gap:'Pause & repeat',pl_speed:'Speed',pl_sleep:'Sleep timer',pl_off:'Off',pl_ws:'Word tracking (approx.)',pl_min:'min',pl_idle:'Pick a verse and play',pl_repeat_now:'Repeat now…',
+tj_title:'Tajweed rules',tj_intro:'Press “Focus” to highlight one rule in the Mushaf, or tap a colored letter in any verse to read its explanation.',tj_all:'All',tj_focus:'Focus in Mushaf',
+c_noon:'Noon sakin & tanween',c_meem:'Meem sakin',c_madd:'Madd',c_qal:'Qalqalah',c_gh:'Ghunnah',c_idg:'Idgham',c_sil:'Silent letters',
+m_rule:'Rule',m_letters:'Affected letters',m_word:'Word',m_tr:'Meaning',m_tl:'Pronunciation',m_root:'Root & grammar',m_corpus:'Open morphological analysis',m_count:'Verses containing it (text search)',m_listen:'Listen',m_tafsir:'Tafsir',m_copy:'Copy',m_share:'Share',m_loading:'Loading…',m_noinfo:'Could not fetch info (check connection).',m_enonly:'',m_wordmeaning:'Word meaning',
+du_title:'Prayers Wall',du_intro:'If this work benefited you, please pray for its designer and developer and his parents.',du_name:'Your name (or leave blank for: Well-wisher)',du_country:'Your country (optional)',du_text:'Write your prayer here…',du_send:'Send prayer',du_total:'Total prayers',du_amen:'Ameen',du_owner:'Developer panel',du_json:'Export JSON',du_txt:'Export text',du_copy:'Copy all',du_empty:'Be the first to pray.',du_sent:'Jazakum Allahu khayran, your prayer was added.',du_pass:'Enter developer password',du_wrong:'Wrong password.',du_anon:'Well-wisher',
+du_presets:['O Allah, make this work an ongoing charity for Mohammed Qasim Al-Aboud and his parents','May Allah bless your knowledge and work and benefit the Ummah through you','I ask Allah to grant you the highest Paradise without reckoning'],
+ab_title:'About the platform & developer',ab_text:'“Sakinat Al-Mushaf” is a free platform serving the Book of Allah: reading, Tajweed, memorization and learning.',ab_credit:'Designed & Developed by:',ab_pray:'We ask Allah to accept this work sincerely for His sake. Please seek the reward and pray for him and his parents in their absence.',
+copied:'Copied',err_load:'Failed to load. Check your internet connection.',err_audio:'Could not play audio.',saved:'Saved',imported:'Imported',tj_none:'Tajweed marks are not available right now.'}};
+const t=k=>{const x=T[S.lang]&&T[S.lang][k];if(x!=null)return x;const e=T.en[k];return e!=null?e:k};
+const CREDIT=()=>[t('ab_credit'),S.lang==='ar'?'محمد قاسم العبود':'Mohammed Qasim Al-Aboud'];
+const RT={};
+const RL=k=>(RT[S.lang]&&RT[S.lang][k])||RULES[k][S.lang==='ar'?'ar':'en'];
+
+/* ====== أدوات واجهة ====== */
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+function copyText(x){if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(x).then(()=>toast(t('copied')),()=>fb())}fb();function fb(){const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(t('copied'))}catch(e){}a.remove()}}
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function openModal(h){$('#mbody').innerHTML=h;$('#modal').hidden=false}
+function closeModal(){$('#modal').hidden=true}
+const nameOf=n=>{const m=SU[n-1];if(!m)return n;return S.lang==='ar'?m.name.replace(/^\S+\s+/,''):m.englishName};
+
+function applyTheme(){document.documentElement.dataset.theme=S.theme;document.documentElement.style.setProperty('--fs',S.size);document.documentElement.style.setProperty('--lh',S.lh);document.documentElement.style.setProperty('--ws',S.ws);
+ document.documentElement.style.setProperty('--font-q',S.script==='naskh'?"'Noto Naskh Arabic','Amiri',serif":"'Amiri Quran','Amiri',serif");
+ document.body.classList.toggle('tjon',S.tj);document.body.classList.toggle('zen',S.zen);$('#zenx').hidden=!S.zen;
+ const f=S.focus;document.body.classList.toggle('tjf',!!f);let st=$('#tjfocus');if(!st){st=document.createElement('style');st.id='tjfocus';document.head.appendChild(st)}
+ st.textContent=f?`.tjon.tjf .tj[data-r="${f}"]{color:var(--c);font-weight:700}`:'';
+ ['tj','quiz','tl','tr'].forEach(k=>{const b=$('#tb-'+k);if(b)b.classList.toggle('on',!!S[k])});
+ $('#s-size').textContent=S.size+'px';}
+
+function applyLang(){const l=S.lang;document.documentElement.lang=l;document.documentElement.dir=(l==='ar'||l==='ur')?'rtl':'ltr';$('#lang').value=l;
+ $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));$$('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+ $('#features').innerHTML=[1,2,3,4,5,6].map(i=>`<div class="fc"><h3>${t('f'+i+'t')}</h3><p class="muted">${t('f'+i+'d')}</p></div>`).join('');
+ const c=CREDIT();const cr=`<div class="ar" style="font-size:1.5rem">✦ سَكِينَةُ الْمُصْحَفِ ✦</div><div class="muted">${c[0]}</div><b>${c[1]}</b><p class="muted">${t('ab_pray')}</p>`;
+ $('#cred-duaa').innerHTML=cr;$('#cred-about').innerHTML=cr;$('.foot-credit').textContent=c[0]+' '+c[1];
+ $('#kind').innerHTML=Object.keys(NAVMAX).map(k=>`<option value="${k}">${t('kind_'+k)}</option>`).join('');$('#kind').value=S.nav.kind;
+ $('#view').innerHTML=['page','cards','study'].map(v=>`<option value="${v}">${t('v_'+v)}</option>`).join('');$('#view').value=S.view;
+ fillNum();
+ $('#prec').innerHTML=RECS.map(r=>`<option value="${r[0]}">${l==='ar'?r[1]:r[2]}</option>`).join('');$('#prec').value=S.reciter;
+ $('#prep').innerHTML=[1,2,3,5,10].map(n=>`<option value="${n}">${toAr(n)}</option>`).join('')+`<option value="0">${t('pl_inf')}</option>`;$('#prep').value=S.rep;
+ $('#pspeed').innerHTML=[0.75,1,1.25,1.5].map(n=>`<option value="${n}">${n}x</option>`).join('');$('#pspeed').value=S.speed;
+ $('#psleep').innerHTML=`<option value="0">${t('pl_off')}</option>`+[15,30,60].map(n=>`<option value="${n}">${toAr(n)} ${t('pl_min')}</option>`).join('');
+ $('#s-script').innerHTML=`<option value="uthmani">${t('uth')}</option><option value="naskh">${t('nsk')}</option>`;$('#s-script').value=S.script;
+ fillRiwSel();
+ $('#s-tr').innerHTML=TRANS.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');$('#s-tr').value=S.trEd;
+ $('#s-tf').innerHTML=TAFSIR.map(x=>`<option value="${x[0]}">${l==='ar'?x[1]:x[2]}</option>`).join('');$('#s-tf').value=S.tfEd;$('#tb-tf').innerHTML=$('#s-tf').innerHTML;$('#tb-tf').value=S.tfEd;
+ $('#du-presets').innerHTML=t('du_presets').map((x,i)=>`<button type="button" data-preset="${i}">${esc(x.length>44?x.slice(0,44)+'…':x)}</button>`).join('');
+ buildLegend();buildTjCards();renderDu();applyTheme();updatePlayerUI();if(R.ayahs.length){renderReader();fillRange()}extraLang()}
+
+function fillNum(){const k=S.nav.kind,n=NAVMAX[k];let h='';for(let i=1;i<=n;i++)h+=`<option value="${i}">${k==='surah'?i+'. '+esc(nameOf(i)):toAr(i)}</option>`;$('#num').innerHTML=h;$('#num').value=S.nav.num}
+
+function buildLegend(){const h=`<button class="chip ${S.focus?'':'on'}" data-focus="">${t('tj_all')}</button>`+Object.keys(RULES).map(k=>`<button class="chip ${S.focus===k?'on':''}" style="--c:${RULES[k].c}" data-focus="${k}"><i></i>${RL(k)[0]}</button>`).join('');$('#legend').innerHTML=h}
+function buildTjCards(){const keys=Object.keys(RULES);let h='';Object.keys(GROUPS).forEach(g=>{keys.filter(k=>RULES[k].g===g).forEach(k=>{const r=RULES[k];h+=`<div class="fc" style="border-top-color:${r.c}"><small class="muted">${t(GROUPS[g])}</small><h3 style="color:${r.c}">${RL(k)[0]}</h3><p>${RL(k)[1]}</p><button data-focus-go="${k}" style="margin-top:.5rem">${t('tj_focus')}</button></div>`})});$('#tj-cards').innerHTML=h}
+
+/* ====== التحميل والعرض ====== */
+let R={ayahs:[],nav:null,plain:false};
+async function ensureSurahs(){if(SU.length)return;try{const r=await fetch(API+'/surah');const j=await r.json();SU=j.data;sv(SK,SU)}catch(e){toast(t('err_load'))}}
+const apiKind=k=>k==='quarter'?'hizbQuarter':k;
+async function fetchEds(nav,eds){
+ if(nav.kind==='hizb'){const parts=await Promise.all([0,1,2,3].map(k=>fetchEds({kind:'quarter',num:nav.num*4-3+k},eds)));return parts[0].map((d,i)=>Object.assign({},d,{ayahs:parts.flatMap(q=>q[i].ayahs)}))}
+ const r=await fetch(`${API}/${apiKind(nav.kind)}/${nav.num}/editions/${eds.join(',')}`);const j=await r.json();if(j.code!==200||!Array.isArray(j.data))throw new Error('bad');return j.data}
+async function loadNav(nav,focus){
+ stopPlay();S.nav=nav;save();$('#kind').value=nav.kind;fillNum();show('quran');
+ $('#mushaf').innerHTML=`<div class="loading">${t('m_loading')}</div>`;
+ await ensureSurahs();
+ let data,plain=false;
+ try{try{data=await fetchEds(nav,['quran-tajweed','en.transliteration',S.trEd])}catch(e){data=await fetchEds(nav,['quran-uthmani','en.transliteration',S.trEd]);plain=true}}
+ catch(e){try{if(S.trEd==='en.sahih')throw e;S.trEd='en.sahih';save();data=await fetchEds(nav,['quran-uthmani','en.transliteration','en.sahih']);plain=true;$('#s-tr').value='en.sahih'}catch(e2){$('#mushaf').innerHTML=`<div class="loading">${t('err_load')}</div>`;return}}
+ const base=data[0],tl=data[1],tr=data[2];
+ const ays=base.ayahs.map((a,i)=>{const o={s:a.surah?a.surah.number:base.number,n:a.numberInSurah,g:a.number,page:a.page,juz:a.juz,q:a.hizbQuarter,sj:!!a.sajda,ar:a.text,tl:(tl.ayahs[i]||{}).text||'',tr:(tr.ayahs[i]||{}).text||''};
+  if(o.n===1&&o.s!==1&&o.s!==9){const tk=o.ar.trim().split(/\s+/);if(tk.length>4&&stripD(plainTj(tk[0]))==='بسم')o.ar=tk.slice(4).join(' ')}
+  return o});
+ R={ayahs:ays,nav,plain};
+ if(plain)toast(t('tj_none'));
+ renderReader();fillRange();
+ const f=ays[0];$('#info').textContent=`${t('juz')} ${toAr(f.juz)} • ${t('page')} ${toAr(f.page)} • ${t('quarter')} ${toAr(f.q)}`;
+ let idx=0;if(focus&&focus.s){idx=Math.max(0,ays.findIndex(a=>a.s===focus.s&&a.n===focus.n))}else if(typeof focus==='number')idx=focus;
+ if(idx>0){const el=ayahEl(idx);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),80)}else window.scrollTo(0,0);
+}
+const ayahEl=i=>$(`#mushaf .ayah[data-i="${i}"]`);
+function parseTj(w,strip){let out='',last=0,m;const re=/\[([a-z])(?::\d+)?\[([^\]]*)\]/g;const f=x=>esc(strip?stripD(x):x);
+ while((m=re.exec(w))){out+=f(w.slice(last,m.index))+`<span class="tj" data-r="${m[1]}">${f(m[2])}</span>`;last=re.lastIndex}return out+f(w.slice(last))}
+const aWords=a=>tjParse(a.ar).map((w,k)=>`<span class="w" data-w="${k}">${w.map(x=>{const tx=esc(S.quiz?stripD(x.t):x.t);return x.r?`<span class="tj" data-r="${x.r}">${tx}</span>`:tx}).join('')}</span>`).join(' ');
+const aNum=(a,i)=>`<span class="anum" data-i="${i}" title="${a.s}:${a.n}">${toAr(a.n)}</span>${a.sj?'<span class="sj">۩</span>':''}`;
+function banner(s){const m=SU[s-1];if(!m)return '';return `<div class="banner"><div class="bn-ar ar">${esc(m.name)}</div><div class="bn-meta">${S.lang==='ar'?'':esc(m.englishName)+' — '+esc(m.englishNameTranslation)+'<span>·</span>'}${t(m.revelationType==='Meccan'?'meccan':'medinan')}<span>·</span>${toAr(m.numberOfAyahs)} ${t('ayat')}${NUZO[s]?'<span>·</span><span title="'+esc(t('nuz_note'))+'">'+t('nuzul')+' '+toAr(NUZO[s])+'</span>':''}</div></div>`}
+const ayahRules=a=>{const s=new Set();a.ar.replace(/\[([a-z])(?::\d+)?\[/g,(m,c)=>s.add(c));return [...s]};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fillTafsir(+e.target.dataset.i,$('.tafsir-box',e.target));}}),{rootMargin:'250px'});
+function renderReader(){
+ const A=R.ayahs;let h='',flow=false;const view=S.view;const close=()=>{if(flow){h+='</p>';flow=false}};
+ io.disconnect();
+ A.forEach((a,i)=>{
+  if(a.n===1){close();h+=banner(a.s);if(a.s!==1&&a.s!==9)h+='<div class="bism ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>'}
+  if(view==='page'){if(!flow){h+='<p class="flow ar">';flow=true}h+=`<span class="ayah" data-i="${i}">${aWords(a)} ${aNum(a,i)}</span> `}
+  else{const bm=S.bm.includes(a.s+':'+a.n);
+   const chips=view==='study'?ayahRules(a).map(c=>`<button class="chip" style="--c:${RULES[c]?RULES[c].c:'#888'}" data-rule-chip="${c}"><i></i>${RULES[c]?RL(c)[0]:c}</button>`).join(''):'';
+   h+=`<article class="card ayah ${bm?'bm':''}" data-i="${i}"><div class="c-ar"><div class="ar" dir="rtl">${aWords(a)} ${aNum(a,i)}</div><div class="acts"><button data-act="play">▶</button>${view==='cards'?`<button data-act="tafsir">${t('m_tafsir')}</button>`:''}<button data-act="copy">${t('m_copy')}</button><button data-act="card">${t('qd_card')}</button><button data-act="i3rab">${t('i3rab')}</button><button data-act="share">${t('m_share')}</button><button data-act="bm" class="${bm?'on':''}">★</button></div></div>
+   <div class="c-side">${S.tl&&a.tl?`<p class="tl">${esc(a.tl)}</p>`:''}${S.tr&&a.tr?`<p class="trn">${esc(a.tr)}</p>`:''}${chips?`<div class="acts">${chips}</div>`:''}<div class="tafsir-box" ${view==='study'?'':'hidden'}></div></div></article>`}
+ });
+ close();const m=$('#mushaf');m.className=view==='study'?'study':'';m.innerHTML=h;
+ if(view==='study')$$('.card',m).forEach(c=>io.observe(c));
+ if(P.i>=0&&P.i<A.length&&P.active)mark(P.i);
+}
+const TC={};
+async function fillTafsir(i,box){if(!box)return;const a=R.ayahs[i];if(!a)return;box.hidden=false;const key=S.tfEd+a.s+':'+a.n;const lbl=(TAFSIR.find(x=>x[0]===S.tfEd)||[])[S.lang==='ar'?1:2]||'';
+ if(!TC[key]){box.innerHTML=`<small>${t('m_loading')}</small>`;try{TC[key]=await fetchTafsirText(S.tfEd,a.s,a.n)}catch(e){box.innerHTML=`<small>${t('m_noinfo')}</small>`;return}}
+ box.innerHTML=`<small>${esc(lbl)}</small><p>${esc(TC[key])}</p>`}
+const ayahText=a=>`${plainTj(a.ar)} ﴿${toAr(a.n)}﴾ — ${nameOf(a.s)}`;
+function toggleBm(i,btn){const a=R.ayahs[i],k=a.s+':'+a.n;const x=S.bm.indexOf(k);if(x>=0)S.bm.splice(x,1);else S.bm.push(k);save();toast(t('saved'));const on=S.bm.includes(k);if(btn)btn.classList.toggle('on',on);const c=btn&&btn.closest('.card');if(c)c.classList.toggle('bm',on)}
+function act(name,i,btn,card){const a=R.ayahs[i];
+ if(name==='play')startFrom(i);
+ else if(name==='tafsir'){const b=$('.tafsir-box',card);if(b.hidden)fillTafsir(i,b);else b.hidden=true}
+ else if(name==='copy')copyText(ayahText(a)+(S.tr&&a.tr?'\n'+a.tr:''));
+ else if(name==='card')cgOpen(a.s,a.n);
+ else if(name==='i3rab')window.open(`https://corpus.quran.com/wordbyword.jsp?chapter=${a.s}&verse=${a.n}`,'_blank','noopener');
+ else if(name==='share'){const x=ayahText(a);if(navigator.share)navigator.share({text:x}).catch(()=>{});else copyText(x)}
+ else if(name==='bm')toggleBm(i,btn)}
+
+/* ====== النوافذ ====== */
+function ruleModal(el,i,wi){const c=el.dataset.r,r=RULES[c];if(!r)return;openModal(`<h3 style="color:${r.c}">${RL(c)[0]}</h3><p class="muted">${t(GROUPS[r.g])}</p><div class="big ar" style="color:${r.c}">${esc(el.textContent)}</div><div class="kv"><b>${t('m_rule')}</b><span>${RL(c)[1]}</span><b>${t('m_letters')}</b><span class="ar" style="font-size:1.4rem">${esc(el.textContent)}</span></div><div class="row"><button data-open-word="${i}:${wi}">${t('m_word')}</button><button data-focus-go="${c}">${t('tj_focus')}</button></div>`)}
+const WC={};
+async function wordInfo(s,a){const k=s+':'+a;if(WC[k])return WC[k];const r=await fetch(`https://api.quran.com/api/v4/verses/by_key/${k}?words=true`);const j=await r.json();WC[k]=j.verse.words.filter(w=>w.char_type_name==='word');return WC[k]}
+async function wordModal(i,wi){const a=R.ayahs[i];const ws=tjParse(a.ar).map(w=>w.map(x=>x.t).join(''));const raw=ws[wi]||'';
+ openModal(`<h3>${t('m_word')}</h3><div class="big ar">${esc(raw)}</div><div id="wi" class="muted">${t('m_loading')}</div>`);
+ let h='';const corpus=`https://corpus.quran.com/wordmorphology.jsp?location=(${a.s}:${a.n}:${wi+1})`;
+ try{const w=await wordInfo(a.s,a.n);const x=w.length===ws.length?w[wi]:null;
+  if(x){h+=`<div class="kv"><b>${t('m_tr')} ${t('m_enonly')}</b><span>${esc(x.translation&&x.translation.text)}</span><b>${t('m_tl')}</b><span>${esc(x.transliteration&&x.transliteration.text)}</span></div>`;
+   if(x.audio_url)h+=`<button data-wordaudio="https://audio.qurancdn.com/${esc(x.audio_url)}">🔊 ${t('m_listen')}</button> `}
+ }catch(e){h+=`<p>${t('m_noinfo')}</p>`}
+ h+=`<div class="kv"><b>${t('m_root')}</b><a href="${corpus}" target="_blank" rel="noopener">${t('m_corpus')}</a><b>${t('m_count')}</b><span id="wcnt">…</span></div>`;
+ const box=$('#wi');if(box)box.outerHTML=`<div>${h}</div>`;
+ try{const r=await fetch(`${API}/search/${encodeURIComponent(stripD(raw))}/all/quran-simple-clean`);const j=await r.json();const c=$('#wcnt');if(c)c.textContent=j.data&&j.data.count!=null?toAr(j.data.count):'—'}catch(e){const c=$('#wcnt');if(c)c.textContent='—'}}
+function ayahMenu(i){const a=R.ayahs[i];openModal(`<h3>${esc(nameOf(a.s))} ${toAr(a.s)}:${toAr(a.n)}</h3><div class="ar" dir="rtl" style="font-size:1.8rem;line-height:2.2">${esc(plainTj(a.ar))}</div>${a.tl?`<p class="tl">${esc(a.tl)}</p>`:''}${a.tr?`<p class="trn">${esc(a.tr)}</p>`:''}<div class="acts"><button data-mact="play" data-i="${i}">▶</button><button data-mact="copy" data-i="${i}">${t('m_copy')}</button><button data-mact="share" data-i="${i}">${t('m_share')}</button><button data-mact="bm" data-i="${i}">★</button><button data-mact="read" data-i="${i}">${t('markread')}</button></div><div class="tafsir-box" id="mtf"></div>`);fillTafsir(i,$('#mtf'))}
+
+/* ====== المشغّل ====== */
+const audio=new Audio();audio.preload='auto';
+const P={i:-1,rep:0,from:0,to:0,active:false,gapT:null,sleepT:null,wn:null};
+const audioUrl=a=>`https://everyayah.com/data/${S.reciter}/${pad(a.s)}${pad(a.n)}.mp3`;
+function fillRange(){const o=R.ayahs.map((a,i)=>`<option value="${i}">${a.s}:${a.n}</option>`).join('');$('#pfrom').innerHTML=o;$('#pto').innerHTML=o;P.from=0;P.to=Math.max(0,R.ayahs.length-1);$('#pfrom').value=P.from;$('#pto').value=P.to}
+function mark(i){$$('.ayah.playing').forEach(e=>e.classList.remove('playing'));const el=ayahEl(i);if(el){el.classList.add('playing');el.scrollIntoView({behavior:'smooth',block:'center'})}}
+function playAt(i,keep){if(!R.ayahs.length)return;clearTimeout(P.gapT);dStop();P.i=i;if(!keep)P.rep=0;const a=R.ayahs[i];audio.src=audioUrl(a);audio.defaultPlaybackRate=S.speed;audio.playbackRate=S.speed;P.active=true;audio.play().catch(()=>{P.active=false;toast(t('err_audio'));updatePlayerUI()});mark(i);updatePlayerUI();S.last={nav:S.nav,i};save()}
+function startFrom(i){P.from=i;if(P.to<i)P.to=R.ayahs.length-1;$('#pfrom').value=P.from;$('#pto').value=P.to;playAt(i)}
+function stopPlay(){clearTimeout(P.gapT);try{audio.pause()}catch(e){}P.active=false;P.i=-1;$$('.ayah.playing').forEach(e=>e.classList.remove('playing'));updatePlayerUI()}
+function advance(){const N=S.rep===0?Infinity:S.rep;P.rep++;if(P.rep<N){playAt(P.i,true);return}P.rep=0;if(P.i<P.to)playAt(P.i+1);else if(S.rrange)playAt(P.from);else{P.active=false;updatePlayerUI()}}
+audio.addEventListener('ended',()=>{{const a0=R.ayahs[P.i];if(a0)markRead(a0.s,a0.n)}if(!P.active)return;if(S.gap){$('#pnow').textContent=t('pl_repeat_now');P.gapT=setTimeout(advance,(audio.duration/S.speed)*1000+300)}else advance()});
+audio.addEventListener('error',()=>{if(P.active){P.active=false;toast(t('err_audio'));updatePlayerUI()}});
+audio.addEventListener('timeupdate',()=>{if(audio.duration){$('#pseek').value=Math.round(audio.currentTime/audio.duration*1000);if(S.wsync&&P.active)wsync()}});
+function wsync(){const el=ayahEl(P.i);if(!el)return;const ws=$$('.w',el);if(!ws.length)return;const wt=ws.map(w=>stripD(w.textContent).length+1);const tot=wt.reduce((a,b)=>a+b,0);const tgt=audio.currentTime/audio.duration*tot;let acc=0,k=0;for(;k<ws.length-1;k++){acc+=wt[k];if(acc>tgt)break}if(P.wn!==ws[k]){if(P.wn)P.wn.classList.remove('wnow');ws[k].classList.add('wnow');P.wn=ws[k]}}
+function updatePlayerUI(){$('#pplay').textContent=P.active?'⏸':'▶';const a=R.ayahs[P.i];$('#pnow').textContent=a?`${nameOf(a.s)} ${toAr(a.s)}:${toAr(a.n)}`:t('pl_idle');if(!P.active&&P.wn){P.wn.classList.remove('wnow');P.wn=null}}
+function togglePlay(){if(P.active){audio.pause();clearTimeout(P.gapT);P.active=false;updatePlayerUI();return}if(P.i<0){playAt(P.from);return}if(audio.ended){P.active=true;advance();return}P.active=true;audio.play().catch(()=>{});updatePlayerUI()}
+$('#pplay').onclick=togglePlay;
+$('#pnext').onclick=()=>{if(R.ayahs.length)playAt(Math.min(R.ayahs.length-1,(P.i<0?P.from:P.i)+1))};
+$('#pprev').onclick=()=>{if(R.ayahs.length)playAt(Math.max(0,(P.i<0?P.from:P.i)-1))};
+$('#pseek').oninput=e=>{if(audio.duration)audio.currentTime=e.target.value/1000*audio.duration};
+$('#pstudio').onclick=()=>{$('#studio').hidden=!$('#studio').hidden};
+$('#prec').onchange=e=>{S.reciter=e.target.value;save();if(P.active)playAt(P.i,true)};
+$('#pfrom').onchange=e=>{P.from=+e.target.value;if(P.to<P.from){P.to=P.from;$('#pto').value=P.to}};
+$('#pto').onchange=e=>{P.to=+e.target.value;if(P.to<P.from){P.from=P.to;$('#pfrom').value=P.from}};
+$('#prep').onchange=e=>{S.rep=+e.target.value;save()};
+$('#pspeed').onchange=e=>{S.speed=+e.target.value;audio.defaultPlaybackRate=S.speed;audio.playbackRate=S.speed;save()};
+$('#psleep').onchange=e=>{clearTimeout(P.sleepT);const m=+e.target.value;if(m>0)P.sleepT=setTimeout(()=>{audio.pause();clearTimeout(P.gapT);P.active=false;updatePlayerUI()},m*60000)};
+$('#ploop').checked=S.rrange;$('#pgap').checked=S.gap;$('#pws').checked=S.wsync;
+$('#ploop').onchange=e=>{S.rrange=e.target.checked;save()};$('#pgap').onchange=e=>{S.gap=e.target.checked;save()};$('#pws').onchange=e=>{S.wsync=e.target.checked;save();if(!S.wsync&&P.wn){P.wn.classList.remove('wnow');P.wn=null}};
+
+/* ====== التنقل ====== */
+function show(id){$$('main>section').forEach(s=>s.hidden=s.id!==id);$$('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.go===id));if(id!=='quran'&&S.zen){S.zen=false;applyTheme()}if(ON[id])ON[id]();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){const id=g.dataset.go;if(id==='quran'&&!R.ayahs.length)loadNav(S.nav);else show(id);return}
+ const ts=e.target.closest('[data-theme-set]');if(ts){S.theme=ts.dataset.themeSet;save();applyTheme();return}
+ const f=e.target.closest('[data-focus]');if(f){S.focus=f.dataset.focus||null;save();buildLegend();applyTheme();return}
+ const fg=e.target.closest('[data-focus-go]');if(fg){S.focus=fg.dataset.focusGo;S.tj=true;save();closeModal();buildLegend();if(!R.ayahs.length)loadNav(S.nav);else show('quran');applyTheme();return}
+ const rc=e.target.closest('[data-rule-chip]');if(rc){const ck=rc.dataset.ruleChip,r=RULES[ck];if(r)openModal(`<h3 style="color:${r.c}">${RL(ck)[0]}</h3><p>${RL(ck)[1]}</p>`);return}
+ const ow=e.target.closest('[data-open-word]');if(ow){const [i,w]=ow.dataset.openWord.split(':').map(Number);wordModal(i,w);return}
+ const wa=e.target.closest('[data-wordaudio]');if(wa){new Audio(wa.dataset.wordaudio).play().catch(()=>toast(t('err_audio')));return}
+ const ma=e.target.closest('[data-mact]');if(ma){const i=+ma.dataset.i,a=R.ayahs[i];const k=ma.dataset.mact;if(k==='play'){closeModal();startFrom(i)}else if(k==='copy')copyText(ayahText(a));else if(k==='share'){if(navigator.share)navigator.share({text:ayahText(a)}).catch(()=>{});else copyText(ayahText(a))}else if(k==='bm'){toggleBm(i,null);renderReader()}else if(k==='read'){markRead(a.s,a.n);toast(t('saved'))}return}
+ const pr=e.target.closest('[data-preset]');if(pr){$('#du-text').value=t('du_presets')[+pr.dataset.preset];return}
+ const am=e.target.closest('[data-amen]');if(am){amen(am.dataset.amen);return}
+ const gs=e.target.closest('[data-go-surah]');if(gs){$('#results').hidden=true;loadNav({kind:'surah',num:+gs.dataset.goSurah});return}
+ const gp=e.target.closest('[data-go-page]');if(gp){$('#results').hidden=true;loadNav({kind:'page',num:Math.min(604,+gp.dataset.goPage||1)});return}
+ const ga=e.target.closest('[data-go-ayah]');if(ga){$('#results').hidden=true;closeModal();const [s,n]=ga.dataset.goAyah.split(':').map(Number);loadNav({kind:'surah',num:s},{s,n});return}
+ const fb=e.target.closest('[data-fav]');if(fb){closeModal();const [s,n]=fb.dataset.fav.split(':').map(Number);loadNav({kind:'surah',num:s},{s,n});return}
+ if(!e.target.closest('#results')&&!e.target.closest('#q'))$('#results').hidden=true;
+ if(e.target.id==='modal')closeModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#settings').hidden=true;if(S.zen){S.zen=false;applyTheme()}}});
+$('#mx').onclick=closeModal;
+$('#mushaf').addEventListener('click',e=>{
+ const card=e.target.closest('.ayah');if(!card)return;const i=+card.dataset.i;
+ const b=e.target.closest('[data-act]');if(b){act(b.dataset.act,i,b,card);return}
+ if(e.target.closest('.anum')){ayahMenu(i);return}
+ const w=e.target.closest('.w');if(!w)return;
+ const tj=e.target.closest('.tj');if(tj&&S.tj){ruleModal(tj,i,+w.dataset.w);return}
+ wordModal(i,+w.dataset.w)});
+$('#kind').onchange=e=>{const k=e.target.value;loadNav({kind:k,num:1})};
+$('#num').onchange=e=>loadNav({kind:S.nav.kind,num:+e.target.value});
+$('#rprev').onclick=()=>{if(S.nav.num>1)loadNav({kind:S.nav.kind,num:S.nav.num-1})};
+$('#rnext').onclick=()=>{if(S.nav.num<NAVMAX[S.nav.kind])loadNav({kind:S.nav.kind,num:S.nav.num+1})};
+$('#view').onchange=e=>{S.view=e.target.value;save();renderReader()};
+$('#h-start').onclick=()=>loadNav(S.nav.kind?{kind:'surah',num:1}:S.nav);
+$('#h-resume').onclick=()=>{if(S.last&&S.last.nav)loadNav(S.last.nav,S.last.i);else loadNav(S.nav)};
+$('#toolbar').onclick=e=>{const b=e.target.closest('[data-tb]');if(!b)return;const k=b.dataset.tb;
+ if(k==='size+')S.size=Math.min(72,S.size+3);else if(k==='size-')S.size=Math.max(20,S.size-3);
+ else if(k==='lh+')S.lh=Math.min(3.6,+(S.lh+.2).toFixed(1));else if(k==='lh-')S.lh=Math.max(1.5,+(S.lh-.2).toFixed(1));
+ else if(k==='ws+')S.ws=Math.min(24,S.ws+2);else if(k==='ws-')S.ws=Math.max(0,S.ws-2);
+ else if(k==='done'){markAllRead();return}
+ else if(k==='zen'){S.zen=true}
+ else{S[k]=!S[k];if(k==='quiz'||k==='tr'||k==='tl'){save();applyTheme();renderReader();return}}
+ save();applyTheme()};
+$('#zenbtn').onclick=()=>{if(!R.ayahs.length)loadNav(S.nav);else show('quran');S.zen=true;applyTheme()};
+$('#zenx').onclick=()=>{S.zen=false;applyTheme()};
+const LTR={fr:'fr.hamidullah',es:'es.cortes',tr:'tr.diyanet',de:'de.aburida',id:'id.indonesian',ur:'ur.jalandhry',ru:'ru.kuliev'};
+$('#lang').onchange=e=>{S.lang=e.target.value;if(S.lang!=='ar'&&!S._en){S.tr=true;S.tl=true;S._en=1}if(LTR[S.lang])S.trEd=LTR[S.lang];else if(S.lang==='en'&&!/^en\./.test(S.trEd))S.trEd='en.sahih';save();applyLang();if(R.ayahs.length&&!$('#quran').hidden)loadNav(S.nav)};
+$('#setbtn').onclick=()=>{$('#settings').hidden=!$('#settings').hidden};$('#setx').onclick=()=>$('#settings').hidden=true;
+$('#s-script').onchange=e=>{S.script=e.target.value;save();applyTheme()};
+$('#s-tr').onchange=e=>{S.trEd=e.target.value;save();if(R.ayahs.length)loadNav(S.nav)};
+$('#s-tf').onchange=e=>{S.tfEd=e.target.value;save();$('#tb-tf').value=S.tfEd;if(S.view==='study')renderReader()};
+$('#tb-tf').onchange=e=>{S.tfEd=e.target.value;save();$('#s-tf').value=S.tfEd;if(R.ayahs.length)renderReader()};
+$('#favbtn').onclick=()=>{openModal(`<h3>★ ${t('fav')}</h3>`+(S.bm.length?S.bm.map(k=>{const [s,n]=k.split(':').map(Number);return `<button data-fav="${k}" style="margin:.2rem">${esc(nameOf(s))} ${toAr(s)}:${toAr(n)}</button>`}).join(''):`<p class="muted">${t('noFav')}</p>`))};
+function allData(){return JSON.stringify({s:S,duas:DU,amen:AM},null,1)}
+$('#s-export').onclick=()=>dl('sakinat-almushaf-backup.json',allData(),'application/json');
+$('#s-import').onclick=()=>$('#s-file').click();
+$('#s-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.s)S=Object.assign(fresh(),d.s);if(d.duas)DU=d.duas;if(d.amen)AM=d.amen;save();sv(DK,DU);sv(AK,AM);applyLang();toast(t('imported'))}catch(x){toast(t('err_load'))}};r.readAsText(f)};
+$('#s-reset').onclick=()=>{if(confirm('?')){S=fresh();save();applyLang()}};
+
+/* ====== البحث ====== */
+let qT;$('#qscope').onchange=()=>{const v=$('#q').value.trim();if(v)doSearch(v)};
+$('#q').addEventListener('input',e=>{clearTimeout(qT);const v=e.target.value.trim();if(!v){$('#results').hidden=true;return}qT=setTimeout(()=>doSearch(v),350)});
+async function doSearch(v){const box=$('#results');await ensureSurahs();let h='';
+ const m=v.match(/^(\d{1,3})\s*[:\-\/ ]\s*(\d{1,3})$/);const num=/^\d+$/.test(v);
+ if(m)h+=`<button data-go-ayah="${m[1]}:${m[2]}">${t('goto')} ${m[1]}:${m[2]}</button>`;
+ if(num)h+=`<button data-go-page="${v}">${t('kind_page')} ${esc(v)}</button><button data-go-surah="${Math.min(114,+v||1)}">${t('kind_surah')} ${esc(v)}</button>`;
+ const nv=stripD(v).toLowerCase();
+ if(!m&&!num)SU.forEach(s=>{if(stripD(s.name).includes(nv)||s.englishName.toLowerCase().includes(nv))h+=`<button data-go-surah="${s.number}">${s.number}. ${esc(s.name)} — ${esc(s.englishName)}</button>`});
+ box.innerHTML=h+(m||num?'':`<div class="loading">${t('m_loading')}</div>`);box.hidden=false;if(m||num)return;
+ try{const ar=/[\u0600-\u06FF]/.test(v);const sc=$('#qscope').value;const ed=sc==='tf'?'ar.muyassar':sc==='tr'?S.trEd:(ar?'quran-simple-clean':S.trEd);const r=await fetch(`${API}/search/${encodeURIComponent(sc==='text'&&ar?stripD(v):v)}/all/${ed}`);const j=await r.json();const ms=(j.data&&j.data.matches||[]).slice(0,25);
+  box.innerHTML=h+ms.map(x=>`<button data-go-ayah="${x.surah.number}:${x.numberInSurah}"><b>${x.surah.number}:${x.numberInSurah}</b> ${esc(x.text).slice(0,150)}</button>`).join('')+(ms.length||h?'':`<div class="loading">${t('search_none')}</div>`)}
+ catch(e){box.innerHTML=h||`<div class="loading">${t('err_load')}</div>`}}
+
+/* ====== حقل الدعوات ====== */
+let DU=ld(DK,[]),AM=ld(AK,[]);
+function renderDu(){$('#du-count').textContent=toAr(DU.length);
+ $('#du-list').innerHTML=DU.length?DU.slice().sort((a,b)=>b.ts-a.ts).map(d=>`<div class="du"><p>${esc(d.text)}</p><footer><span>${esc(d.name)}${d.country?' · '+esc(d.country):''}</span><time>${new Date(d.ts).toLocaleDateString(S.lang)}</time>${CONFIG.PUBLIC_WALL?`<button data-amen="${esc(d.id)}" ${AM.includes(d.id)?'disabled':''}>${t('du_amen')} · ${toAr(d.amen||0)}</button>`:''}</footer></div>`).join(''):`<p class="muted">${t('du_empty')}</p>`}
+function amen(id){const d=DU.find(x=>x.id===id);if(!d||AM.includes(id))return;d.amen=(d.amen||0)+1;AM.push(id);sv(DK,DU);sv(AK,AM);renderDu()}
+
+/* ====== الإرسال إلى خادمك الخاص (بطابور إعادة محاولة) ====== */
+const QK='sk_q';
+function vidGet(){let v='';try{v=localStorage.getItem('sk_vid')||'';if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('sk_vid',v)}}catch(e){v='anon'}return v}
+function rawPost(o){return fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json())}
+function send(o){if(!CONFIG.ENDPOINT)return;o.vid=vidGet();
+ rawPost(o).then(r=>{if(!r||(!r.ok&&r.error!=='rate'&&r.error!=='short'&&r.error!=='bad'))throw 0}).catch(()=>{const q=ld(QK,[]);q.push(o);sv(QK,q.slice(-50))})}
+function flushQ(){if(!CONFIG.ENDPOINT)return;const q=ld(QK,[]);if(!q.length)return;sv(QK,[]);q.forEach(send)}
+function trackVisit(){if(!CONFIG.ENDPOINT||location.hash==='#admin')return;let day='',last='';try{day=new Date().toISOString().slice(0,10);last=localStorage.getItem('sk_vd')||''}catch(e){}
+ if(day&&last===day)return;try{localStorage.setItem('sk_vd',day)}catch(e){}
+ send({a:'visit',lang:S.lang,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),screen:screen.width+'x'+screen.height})}
+$('#du-form').onsubmit=e=>{e.preventDefault();const text=$('#du-text').value.trim();if(text.length<3)return;
+ const d={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:$('#du-name').value.trim()||t('du_anon'),country:$('#du-country').value.trim(),text,ts:Date.now(),amen:0};
+ DU.push(d);sv(DK,DU);
+ send({a:'dua',id:d.id,name:d.name,country:d.country,text:d.text});
+ $('#du-text').value='';renderDu();toast(t('du_sent'))};
+$('#msg-form').onsubmit=e=>{e.preventDefault();const text=$('#msg-text').value.trim();if(text.length<3)return;
+ send({a:'msg',id:Date.now().toString(36),name:$('#msg-name').value.trim(),contact:$('#msg-contact').value.trim(),text});
+ $('#msg-text').value='';toast(t('msg_sent'))};
+
+/* ====== لوحة المدير (خاصة بك: تُفتح بالرابط #admin أو بالنقر 5 مرات على اسم المصمم في التذييل) ====== */
+let ADM_TOKEN='',ADM_DATA=null;
+const csvCell=x=>'"'+String(x).replace(/"/g,'""')+'"';
+const toCsv=(head,rows)=>'﻿'+[head].concat(rows).map(r=>r.map(csvCell).join(',')).join('\r\n');
+function openAdmin(){
+ if(!CONFIG.ENDPOINT){openModal(`<h3>لوحة المدير</h3><p>لم يتم ربط الخادم بعد: ENDPOINT فارغ داخل الملف، لذلك تُحفظ الدعوات على هذا الجهاز فقط ولا تصلك. اتبع خطوات تفعيل الخادم ثم ضع الرابط في CONFIG.</p>`);return}
+ if(ADM_DATA){renderAdmin();return}
+ openModal(`<h3>لوحة المدير</h3><form id="adm-f" class="form"><input type="password" id="adm-t" autocomplete="off" placeholder="كلمة سر المدير"><button class="pri" type="submit">دخول</button></form><p id="adm-e" class="muted"></p>`);
+ $('#adm-f').onsubmit=async ev=>{ev.preventDefault();ADM_TOKEN=$('#adm-t').value;await loadAdmin()}}
+async function loadAdmin(){const e=$('#adm-e');if(e)e.textContent='…';
+ try{const r=await rawPost({a:'admin',token:ADM_TOKEN});if(!r.ok){ADM_TOKEN='';if(e)e.textContent=r.error==='locked'?'تم القفل مؤقتاً بعد محاولات خاطئة، حاول بعد 15 دقيقة.':'كلمة السر غير صحيحة.';return}
+  ADM_DATA=r;renderAdmin()}catch(x){if(e)e.textContent='تعذّر الاتصال بالخادم.'}}
+function renderAdmin(){const d=ADM_DATA,s=d.stats;
+ const tile=(a,b)=>`<div class="tile"><b>${esc(a)}</b><span>${esc(b)}</span></div>`;
+ const langs=Object.keys(s.langs).sort((a,b)=>s.langs[b]-s.langs[a]).map(k=>`${esc(k||'?')}: ${s.langs[k]}`).join(' · ');
+ const li=(r,c)=>r.map(x=>`<div class="du"><p>${esc(x[c])}</p><footer><span>${esc(x[2])}${x[3]?' · '+esc(x[3]):''}</span><time>${esc(x[0])}</time></footer></div>`).join('')||'<p class="muted">لا شيء بعد.</p>';
+ openModal(`<h3>لوحة المدير</h3>
+ <div class="row" style="justify-content:flex-start;gap:.6rem;flex-wrap:wrap">${tile(s.today,'زيارات اليوم')}${tile(s.total,'إجمالي الزيارات')}${tile(s.unique,'زوار مختلفون')}${tile(d.duas.length,'الدعوات')}${tile(d.msgs.length,'الرسائل')}</div>
+ <p class="muted">آخر 7 أيام: ${s.week.map(w=>esc(w.d.slice(5))+'='+w.n).join(' · ')}</p><p class="muted">اللغات: ${langs||'—'}</p>
+ <div class="row" style="justify-content:flex-start"><button id="adm-r">تحديث</button><button id="adm-j">تصدير JSON</button><button id="adm-c">تصدير CSV</button><button id="adm-o">خروج</button></div>
+ <h4>الدعوات (${d.duas.length})</h4>${li(d.duas,4)}<h4>الرسائل (${d.msgs.length})</h4>${li(d.msgs,4)}`);
+ $('#adm-r').onclick=()=>loadAdmin();
+ $('#adm-j').onclick=()=>dl('sakina-admin.json',JSON.stringify(d,null,1),'application/json');
+ $('#adm-c').onclick=()=>{dl('duas.csv',toCsv(['time','id','name','country','text','vid'],d.duas),'text/csv;charset=utf-8');dl('messages.csv',toCsv(['time','id','name','contact','text','vid'],d.msgs),'text/csv;charset=utf-8')};
+ $('#adm-o').onclick=()=>{ADM_TOKEN='';ADM_DATA=null;closeModal();if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}}
+function initPrivate(){
+ window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin()});
+ if(location.hash==='#admin')openAdmin();
+ let n=0,tm;const fc=$('.foot-credit');if(fc)fc.addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,2500);if(n>=5){n=0;openAdmin()}});
+ flushQ();trackVisit();
+ if(CONFIG.SHOW_SOURCES)addSources()}
+function addSources(){const el=$('#settings');if(!el||$('#src-box'))return;const d=document.createElement('div');d.id='src-box';d.className='muted';d.style.cssText='margin-top:1rem;font-size:.8rem;line-height:1.7';
+ d.innerHTML='<b>'+esc(t('src_title'))+'</b><br>'+esc(t('src_text'));el.appendChild(d)}
+
+/* ====== حفظ موضع القراءة ====== */
+let sT;window.addEventListener('scroll',()=>{if($('#quran').hidden||!R.ayahs.length)return;clearTimeout(sT);sT=setTimeout(()=>{const els=$$('#mushaf .ayah');for(const el of els){if(el.getBoundingClientRect().top>=110){S.last={nav:S.nav,i:+el.dataset.i};save();break}}},500)});
+
+/* ====== المرحلة الثانية ====== */
+Object.assign(T.ar,{
+lab:'مختبر الحفظ',dash:'إنجازي',qd:'أدعية قرآنية',cards:'بطاقات الآيات',
+lab_title:'مختبر الحفظ والمراجعة الذكية',plan_title:'مُنشئ خطة الختم والحفظ',plan_k1:'ختم القرآن قراءةً',plan_k2:'حفظ جزء عمّ',plan_k3:'حفظ سورة',plan_days:'عدد الأيام',plan_make:'ابنِ الخطة',plan_today:'ورد اليوم',plan_day:'اليوم',plan_of:'من',plan_open:'افتح ورد اليوم',plan_done:'أتممت ورد اليوم',plan_none:'لم تُنشأ خطة بعد.',plan_over:'انتهت مدة الخطة، يمكنك إنشاء خطة جديدة.',plan_clear:'حذف الخطة',plan_prog:'أيام مُنجزة',
+rec_title:'وضع التسميع (إخفاء الكلمات)',lvl1:'المستوى 1: إخفاء 25%',lvl2:'المستوى 2: إخفاء 50%',lvl3:'المستوى 3: الكلمة الأولى فقط',lab_go:'ابدأ',lab_reshuffle:'إعادة الإخفاء',lab_showall:'إظهار الكل',lab_mem:'حفظتها ✓',lab_memd:'أُضيفت إلى جدول المراجعة',
+rev_title:'جدول المراجعة المتباعدة',rev_due:'مستحقة اليوم',rev_total:'إجمالي المحفوظ',rev_none:'لا توجد مراجعات مستحقة اليوم.',rev_open:'راجع',rev_ok:'تذكرتها',rev_bad:'نسيتها',rev_next:'الموعد القادم',
+dash_title:'لوحة الإنجاز الشخصي',d_ayahs:'آيات مقروءة',d_surahs:'سور مكتملة',d_streak:'أيام متتالية',d_today:'دقائق اليوم',d_total:'إجمالي الدقائق',d_khatma:'تقدّم الختمة',d_week:'آخر 7 أيام',d_hint:'تُحتسب الآية عند اكتمال استماعها، أو بزر «أتممت القراءة» في شريط المصحف، أو من نافذة الآية، أو عند مراجعتها في المختبر.',tb_done:'أتممت القراءة',markread:'علّم كمقروءة',
+qd_title:'الأدعية القرآنية',qd_intro:'أدعية وردت في القرآن الكريم، مصنّفة حسب الموضوع، مع الاستماع والتكرار. يُجلب النص من المصدر عند الفتح.',qd_card:'بطاقة',
+cg_title:'صانع بطاقات الآيات',cg_tr:'مع الترجمة',cg_draw:'صمّم البطاقة',cg_dl:'تنزيل الصورة',bg1:'زمرّدي',bg2:'ورق المصحف',bg3:'ليلي'});
+Object.assign(T.en,{
+lab:'Memorization Lab',dash:'My Progress',qd:'Quranic Duas',cards:'Verse Cards',
+lab_title:'Memorization Lab & Smart Review',plan_title:'Khatma & Memorization Planner',plan_k1:'Read the whole Quran',plan_k2:'Memorize Juz Amma',plan_k3:'Memorize a surah',plan_days:'Days',plan_make:'Build plan',plan_today:"Today's portion",plan_day:'Day',plan_of:'of',plan_open:"Open today's portion",plan_done:"I finished today's portion",plan_none:'No plan yet.',plan_over:'The plan period has ended; you can create a new one.',plan_clear:'Delete plan',plan_prog:'Days completed',
+rec_title:'Recitation test (hidden words)',lvl1:'Level 1: hide 25%',lvl2:'Level 2: hide 50%',lvl3:'Level 3: first word only',lab_go:'Start',lab_reshuffle:'Hide again',lab_showall:'Show all',lab_mem:'Memorized ✓',lab_memd:'Added to review schedule',
+rev_title:'Spaced review schedule',rev_due:'Due today',rev_total:'Total memorized',rev_none:'No reviews due today.',rev_open:'Review',rev_ok:'I remembered',rev_bad:'I forgot',rev_next:'Next review',
+dash_title:'Personal progress',d_ayahs:'Verses read',d_surahs:'Surahs completed',d_streak:'Day streak',d_today:'Minutes today',d_total:'Total minutes',d_khatma:'Khatma progress',d_week:'Last 7 days',d_hint:'A verse counts when its audio finishes, via the “Mark as read” button in the Mushaf bar, from the verse window, or when reviewed in the lab.',tb_done:'Mark as read',markread:'Mark as read',
+qd_title:'Quranic Duas',qd_intro:'Supplications from the Holy Quran grouped by topic, with audio and repeat. Text is fetched from the source when opened.',qd_card:'Card',
+cg_title:'Verse Card Maker',cg_tr:'With translation',cg_draw:'Design card',cg_dl:'Download image',bg1:'Emerald',bg2:'Mushaf paper',bg3:'Night'});
+TRANS.push(['fr.hamidullah','Français – Hamidullah'],['es.cortes','Español – Cortés'],['tr.diyanet','Türkçe – Diyanet'],['de.aburida','Deutsch – Abu Rida'],['id.indonesian','Bahasa Indonesia'],['ur.jalandhry','اردو – جالندھری'],['ru.kuliev','Русский – Кулиев']);
+TAFSIR.push(['sk:ar-tafsir-as-saadi','تفسير السعدي','Tafsir as-Saadi (Arabic)'],['sk:ar-tafsir-ibn-kathir','تفسير ابن كثير','Tafsir Ibn Kathir (Arabic)'],['sk:ar-tafsir-al-baghawi','تفسير البغوي','Tafsir al-Baghawi'],['sk:ar-tafseer-al-qurtubi','تفسير القرطبي','Tafsir al-Qurtubi'],['sk:ar-tafsir-al-tabari','تفسير الطبري','Tafsir al-Tabari'],['sk:en-asbab-al-nuzul-by-al-wahidi','أسباب النزول (الواحدي، بالإنجليزية)','Asbab al-Nuzul (al-Wahidi, English)']);
+
+const dstr=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const today=()=>dstr(new Date());
+const dn=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/86400000};
+const addDays=(s,k)=>{const [y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+k))};
+function dayRec(){const k=today();if(!S.stats)S.stats={days:{}};if(!S.stats.days)S.stats.days={};return S.stats.days[k]||(S.stats.days[k]={a:0,m:0})}
+function markRead(s,n){const k=s+':'+n;if(!S.read)S.read={};if(!S.read[k]){S.read[k]=1;dayRec().a++;save()}}
+function markAllRead(){R.ayahs.forEach(a=>markRead(a.s,a.n));toast(t('saved'))}
+let secT=0;setInterval(()=>{if(P.active&&!audio.paused){dayRec().m++;if(++secT%10===0)save()}},1000);
+
+const gBefore=s=>{let g=0;for(let i=0;i<s-1;i++)g+=SU[i].numberOfAyahs;return g};
+const fromG=g=>{let i=0;while(i<113&&g>=SU[i].numberOfAyahs){g-=SU[i].numberOfAyahs;i++}return{s:i+1,n:g+1}};
+const cleanB=(tx,s,n)=>{if(n===1&&s!==1&&s!==9){const tk=tx.trim().split(/\s+/);if(tk.length>4&&stripD(tk[0])==='بسم')return tk.slice(4).join(' ')}return tx};
+function fillSel(id,html,def){const e=$(id);if(!e)return;const v=e.value;e.innerHTML=html;if(v&&[...e.options].some(o=>o.value===v))e.value=v;else if(def!=null)e.value=def}
+const surahOpts=()=>{let h='';for(let i=1;i<=114;i++)h+=`<option value="${i}">${i}. ${esc(nameOf(i))}</option>`;return h};
+
+/* خطة الختم والحفظ */
+function renderPlan(){const box=$('#plan-today');if(!box)return;const p=S.plan;
+ if(!p||!SU.length){box.innerHTML=`<p class="muted">${t('plan_none')}</p>`;return}
+ const dd=dn(today())-dn(p.start);const d=Math.min(p.days-1,Math.max(0,dd));const per=Math.ceil(p.total/p.days);
+ const a=p.startG+d*per,b=Math.min(p.startG+p.total-1,a+per-1);const A=fromG(a),B=fromG(b);const done=Object.keys(p.done||{}).length;
+ box.innerHTML=(dd>=p.days?`<p>${t('plan_over')}</p>`:'')+`<p><b>${t('plan_today')}:</b> ${t('plan_day')} ${toAr(d+1)} ${t('plan_of')} ${toAr(p.days)} — ${esc(nameOf(A.s))} ${toAr(A.s)}:${toAr(A.n)} → ${esc(nameOf(B.s))} ${toAr(B.s)}:${toAr(B.n)} (${toAr(b-a+1)} ${t('ayat')})</p><p class="muted">${t('plan_prog')}: ${toAr(done)} / ${toAr(p.days)}</p><div class="acts"><button class="pri" id="plan-open">${t('plan_open')}</button><button id="plan-done">${t('plan_done')}</button><button id="plan-clear">${t('plan_clear')}</button></div>`;
+ $('#plan-open').onclick=()=>loadNav({kind:'surah',num:A.s},A);
+ $('#plan-done').onclick=()=>{S.plan.done[d]=1;save();renderPlan();toast(t('saved'))};
+ $('#plan-clear').onclick=()=>{S.plan=null;save();renderPlan()}}
+$('#plan-kind').onchange=()=>{$('#plan-surah').hidden=$('#plan-kind').value!=='surah'};
+$('#plan-make').onclick=async()=>{await ensureSurahs();if(!SU.length)return;const k=$('#plan-kind').value,days=Math.max(1,Math.min(1000,+$('#plan-days').value||30));const all=SU.reduce((a,m)=>a+m.numberOfAyahs,0);let sG,tot;
+ if(k==='khatma'){sG=0;tot=all}else if(k==='amma'){sG=gBefore(78);tot=all-sG}else{const s=+$('#plan-surah').value;sG=gBefore(s);tot=SU[s-1].numberOfAyahs}
+ S.plan={kind:k,startG:sG,total:tot,days,start:today(),done:{}};save();renderPlan()};
+
+/* التسميع بإخفاء الكلمات */
+let LABD=[];
+async function labGo(){await ensureSurahs();const s=+$('#lab-surah').value,from=+$('#lab-from').value||1,to=Math.max(from,+$('#lab-to').value||from);const area=$('#lab-area');area.innerHTML=`<div class="loading">${t('m_loading')}</div>`;
+ try{const r=await fetch(`${API}/surah/${s}/quran-uthmani`);const j=await r.json();LABD=j.data.ayahs.filter(a=>a.numberInSurah>=from&&a.numberInSurah<=to).slice(0,60).map(a=>({s,n:a.numberInSurah,ar:cleanB(a.text,s,a.numberInSurah)}))}catch(e){area.innerHTML=`<div class="loading">${t('err_load')}</div>`;return}
+ labRender()}
+function hideSet(len,level){const idx=[...Array(len).keys()];if(level==='3')return new Set(idx.slice(1));for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return new Set(idx.slice(0,Math.ceil(len*(level==='1'?.25:.5))))}
+function wordsHtml(txt,level){const ws=txt.trim().split(/\s+/);const h=hideSet(ws.length,level);return ws.map((w,k)=>h.has(k)?`<span class="hw">${esc(w)}</span>`:esc(w)).join(' ')}
+function labRender(){const lv=$('#lab-level').value;
+ $('#lab-area').innerHTML=`<div class="acts"><button id="lab-re">${t('lab_reshuffle')}</button><button id="lab-all">${t('lab_showall')}</button></div>`+LABD.map((a,i)=>`<div class="card"><div class="labline">${wordsHtml(a.ar,lv)} <span class="anum">${toAr(a.n)}</span></div><div class="acts"><button data-lm="${i}">${t('lab_mem')}</button></div></div>`).join('');
+ $('#lab-re').onclick=labRender;$('#lab-all').onclick=()=>$$('#lab-area .hw').forEach(e=>e.classList.add('shown'))}
+$('#lab-go').onclick=labGo;
+$('#lab-area').addEventListener('click',e=>{const w=e.target.closest('.hw');if(w){w.classList.toggle('shown');return}const m=e.target.closest('[data-lm]');if(m){const a=LABD[+m.dataset.lm];addMem(a.s,a.n);m.disabled=true;toast(t('lab_memd'))}});
+
+/* المراجعة المتباعدة */
+const INT=[1,2,4,8,16,32];
+function addMem(s,n){const k=s+':'+n;if(!S.mem)S.mem={};if(!S.mem[k]){S.mem[k]={box:0,due:addDays(today(),1)};save()}renderRev()}
+function renderRev(){const el=$('#rev-area');if(!el)return;const M=S.mem||{};const keys=Object.keys(M);const td=today();const due=keys.filter(k=>M[k].due<=td).sort((a,b)=>M[a].due<M[b].due?-1:1);
+ el.innerHTML=`<p class="muted">${t('rev_total')}: ${toAr(keys.length)} • ${t('rev_due')}: ${toAr(due.length)}</p>`+(due.length?due.slice(0,30).map(k=>{const [s,n]=k.split(':').map(Number);return `<div class="rev-item"><b>${esc(nameOf(s))} ${toAr(s)}:${toAr(n)}</b><button data-rv="${k}">${t('rev_open')}</button></div>`}).join(''):`<p>${t('rev_none')}</p>`)+'<div id="rev-card"></div>'}
+$('#rev-area').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-rv]');
+ if(b){const [s,n]=b.dataset.rv.split(':').map(Number);const c=$('#rev-card');c.innerHTML=`<div class="loading">${t('m_loading')}</div>`;
+  try{const r=await fetch(`${API}/ayah/${s}:${n}/quran-uthmani`);const j=await r.json();const tx=cleanB(j.data.text,s,n);c.innerHTML=`<div class="card"><div class="labline">${wordsHtml(tx,'2')}</div><div class="acts"><button class="pri" data-ro="ok" data-k="${b.dataset.rv}">${t('rev_ok')}</button><button data-ro="bad" data-k="${b.dataset.rv}">${t('rev_bad')}</button></div></div>`}
+  catch(x){c.innerHTML=`<div class="loading">${t('err_load')}</div>`}return}
+ const w=e.target.closest('.hw');if(w){w.classList.toggle('shown');return}
+ const o=e.target.closest('[data-ro]');
+ if(o){const k=o.dataset.k,m=(S.mem||{})[k];if(!m)return;if(o.dataset.ro==='ok'){m.box=Math.min(5,m.box+1);m.due=addDays(today(),INT[m.box])}else{m.box=0;m.due=addDays(today(),1)}
+  const [s,n]=k.split(':').map(Number);markRead(s,n);save();renderRev();toast(t('rev_next')+': '+m.due)}});
+
+/* لوحة الإنجاز */
+function streak(){const D=(S.stats&&S.stats.days)||{};const act=k=>D[k]&&(D[k].a>0||D[k].m>=60);let d=today();if(!act(d))d=addDays(d,-1);let c=0;while(act(d)){c++;d=addDays(d,-1)}return c}
+function renderDash(){const el=$('#dash-body');if(!el)return;const keys=Object.keys(S.read||{});const D=(S.stats&&S.stats.days)||{};const tot=SU.reduce((a,m)=>a+m.numberOfAyahs,0)||6236;
+ const per={};keys.forEach(k=>{const s=k.split(':')[0];per[s]=(per[s]||0)+1});let sc=0;SU.forEach((m,i)=>{if(per[i+1]>=m.numberOfAyahs)sc++});
+ const pct=Math.min(100,keys.length/tot*100);const C=2*Math.PI*54;const td=D[today()]||{a:0,m:0};let allm=0;Object.values(D).forEach(x=>allm+=x.m||0);
+ let bars='';for(let i=6;i>=0;i--){const k=addDays(today(),-i),x=D[k]||{a:0,m:0};bars+=`<div title="${k}"><i style="height:${Math.min(100,x.a*3+x.m/20)}%"></i>${k.slice(5)}</div>`}
+ el.innerHTML=`<div class="grid"><div class="tile"><svg class="ring" width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="54" fill="none" stroke="var(--bd)" stroke-width="12"/><circle cx="70" cy="70" r="54" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" transform="rotate(-90 70 70)"/><text x="70" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="var(--tx)">${toAr(pct.toFixed(1))}%</text></svg><div class="muted">${t('d_khatma')}</div></div>
+ <div class="tile"><b>${toAr(keys.length)}</b>${t('d_ayahs')}</div>
+ <div class="tile"><b>${toAr(sc)}</b>${t('d_surahs')}</div>
+ <div class="tile"><b>${toAr(streak())}</b>${t('d_streak')}</div>
+ <div class="tile"><b>${toAr(Math.floor((td.m||0)/60))}</b>${t('d_today')}</div>
+ <div class="tile"><b>${toAr(Math.floor(allm/60))}</b>${t('d_total')}</div></div>
+ <h3 style="margin-top:1.2rem">${t('d_week')}</h3><div class="bars">${bars}</div><p class="muted">${t('d_hint')}</p>`}
+
+/* صانع بطاقات الآيات */
+const CG_TH=[{a:'#064E3B',b:'#022c22',tx:'#FDFBF7',ac:'#D4AF37'},{a:'#FDFBF7',b:'#efe2bd',tx:'#2a2216',ac:'#9c7a14'},{a:'#121b31',b:'#0B1120',tx:'#ebe6d6',ac:'#D4AF37'}];
+function wrapW(x,txt,maxW){const ws=txt.trim().split(/\s+/),L=[];let cur='';ws.forEach(w=>{const tt=cur?cur+' '+w:w;if(x.measureText(tt).width>maxW&&cur){L.push(cur);cur=w}else cur=tt});if(cur)L.push(cur);return L}
+function star(x,cx,cy,r){x.beginPath();for(let i=0;i<16;i++){const ang=i*Math.PI/8-Math.PI/2,rr=i%2?r*.62:r;x[i?'lineTo':'moveTo'](cx+rr*Math.cos(ang),cy+rr*Math.sin(ang))}x.closePath();x.stroke()}
+const arD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+async function cgDraw(){await ensureSurahs();const s=+$('#cg-surah').value||1,n=+$('#cg-ayah').value||1;let a;
+ try{const r=await fetch(`${API}/ayah/${s}:${n}/editions/quran-uthmani,${S.trEd}`);const j=await r.json();if(j.code!==200)throw 0;a={ar:cleanB(j.data[0].text,s,n),tr:j.data[1].text}}catch(e){toast(t('err_load'));return}
+ try{await document.fonts.load('40px "Amiri Quran"');await document.fonts.load('30px Cairo')}catch(e){}
+ const c=$('#cg-canvas'),x=c.getContext('2d'),W=1080,th=CG_TH[+$('#cg-bg').value||0];
+ const g=x.createLinearGradient(0,0,W,W);g.addColorStop(0,th.a);g.addColorStop(1,th.b);x.fillStyle=g;x.fillRect(0,0,W,W);
+ x.strokeStyle=th.ac;x.globalAlpha=.13;x.lineWidth=2;for(let i=0;i<=W;i+=135)for(let j=0;j<=W;j+=135)star(x,i,j,60);x.globalAlpha=1;
+ x.lineWidth=5;x.strokeRect(40,40,W-80,W-80);x.lineWidth=2;x.strokeRect(58,58,W-116,W-116);
+ x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillStyle=th.ac;x.font='bold 40px "Amiri Quran",serif';
+ x.fillText(`${SU[s-1]?SU[s-1].name:''} ﴿${arD(n)}﴾`,W/2,125);
+ const showTr=$('#cg-tr').checked&&a.tr;const availH=showTr?520:700;let fs=68,L,lh;
+ for(;fs>=24;fs-=2){x.font=`${fs}px "Amiri Quran",serif`;L=wrapW(x,a.ar,840);lh=fs*1.95;if(L.length*lh<=availH)break}
+ const top=190+(availH-L.length*lh)/2+lh/2;x.fillStyle=th.tx;L.forEach((ln,i)=>x.fillText(ln,W/2,top+i*lh));
+ if(showTr){x.direction=/^ur\./.test(S.trEd)?'rtl':'ltr';let f2=32,T;for(;f2>=18;f2-=2){x.font=`${f2}px Cairo,sans-serif`;T=wrapW(x,a.tr,840);if(T.length*f2*1.5<=200)break}T=T.slice(0,6);x.fillStyle=th.tx;x.globalAlpha=.85;T.forEach((ln,i)=>x.fillText(ln,W/2,755+i*f2*1.5));x.globalAlpha=1}
+ x.direction='rtl';x.fillStyle=th.ac;x.font='bold 28px Cairo,sans-serif';x.fillText('✦ سَكِينَةُ الْمُصْحَفِ ✦  ·  محمد قاسم العبود',W/2,985)}
+$('#cg-draw').onclick=cgDraw;
+$('#cg-dl').onclick=()=>{$('#cg-canvas').toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`ayah-${$('#cg-surah').value}-${$('#cg-ayah').value}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})};
+let cgDone=false;
+function cgOpen(s,n){cgDone=true;show('cards');$('#cg-surah').value=s;$('#cg-ayah').value=n;cgDraw()}
+
+/* الأدعية القرآنية */
+const QD=[
+{ar:'الهداية والثبات',en:'Guidance & steadfastness',r:['1:6-7','3:8','18:10']},
+{ar:'خير الدنيا والآخرة',en:'Good in this world & the next',r:['2:201']},
+{ar:'التوبة والمغفرة',en:'Repentance & forgiveness',r:['7:23','2:286','3:16','3:193','59:10']},
+{ar:'الوالدان والذرية',en:'Parents & family',r:['14:41','17:24','25:74','46:15','2:127-128']},
+{ar:'العلم وشرح الصدر',en:'Knowledge & ease of heart',r:['20:114','20:25-28']},
+{ar:'الكرب والشدة والصبر',en:'Hardship & patience',r:['21:87','21:83','7:126','2:250','3:147']},
+{ar:'الحاجة والافتقار',en:'Need & reliance',r:['28:24']},
+{ar:'الاستعاذة',en:'Seeking refuge',r:['23:97-98']},
+{ar:'حسن الخاتمة',en:'A good ending',r:['12:101']}];
+const DC={};
+async function qdFetch(ref){const key=ref+S.trEd;if(DC[key])return DC[key];const [s,rg]=ref.split(':');const [a,b]=rg.split('-').map(Number);const ns=[];for(let i=a;i<=(b||a);i++)ns.push(i);
+ const parts=await Promise.all(ns.map(async n=>{const r=await fetch(`${API}/ayah/${s}:${n}/editions/quran-uthmani,${S.trEd}`);const j=await r.json();return{ar:cleanB(j.data[0].text,+s,n),tr:j.data[1].text}}));
+ return DC[key]={ar:parts.map(p=>p.ar).join(' '),tr:parts.map(p=>p.tr).join(' ')}}
+const qio=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;qio.unobserve(e.target);try{const d=await qdFetch(e.target.dataset.ref);$('.dq-ar',e.target).textContent=d.ar;$('.dq-tr',e.target).textContent=d.tr}catch(x){$('.dq-ar',e.target).textContent=t('err_load')}}),{rootMargin:'200px'});
+function renderQd(){const el=$('#qd-list');if(!el)return;qio.disconnect();
+ el.innerHTML=QD.map(g=>`<h3 style="margin-top:1.2rem;color:var(--ac)">${g[S.lang]||g.en}</h3>`+g.r.map(ref=>{const [s,rg]=ref.split(':');return `<article class="card dq" data-ref="${ref}"><div class="muted">${esc(nameOf(+s))} ${toAr(s)}:${toAr(rg.replace('-','–'))}</div><div class="ar dq-ar" dir="rtl"><span class="muted">${t('m_loading')}</span></div><div class="trn muted dq-tr"></div><div class="acts"><select class="dq-rep"><option value="1">×1</option><option value="3">×3</option><option value="7">×7</option></select><button data-dq="play">▶</button><button data-dq="stop">■</button><button data-dq="copy">${t('m_copy')}</button><button data-dq="card">${t('qd_card')}</button></div></article>`}).join('')).join('');
+ $$('#qd-list .dq').forEach(c=>qio.observe(c))}
+const dAudio=new Audio();let dTok=0;
+function dStop(){dTok++;try{dAudio.pause()}catch(e){}}
+async function playDua(list,times){stopPlay();const tok=++dTok;for(let r=0;r<times;r++)for(const [s,n] of list){if(tok!==dTok)return;await new Promise(res=>{dAudio.onended=res;dAudio.onerror=res;dAudio.src=`https://everyayah.com/data/${S.reciter}/${pad(s)}${pad(n)}.mp3`;dAudio.play().catch(res)})}}
+$('#qd-list').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;const c=b.closest('.dq'),ref=c.dataset.ref,[s,rg]=ref.split(':'),[a,z]=rg.split('-').map(Number);const list=[];for(let n=a;n<=(z||a);n++)list.push([+s,n]);
+ const k=b.dataset.dq;if(k==='play')playDua(list,+$('.dq-rep',c).value);else if(k==='stop')dStop();else if(k==='copy')copyText(`${$('.dq-ar',c).textContent} — ${nameOf(+s)} ${s}:${rg}`);else if(k==='card')cgOpen(+s,a)});
+
+/* ربط الأقسام الجديدة */
+const ON={lab:()=>{renderPlan();renderRev()},dash:renderDash,qd:renderQd,cards:()=>{if(!cgDone){cgDone=true;cgDraw()}}};
+function extraLang(){
+ fillSel('#plan-kind',['khatma','amma','surah'].map((k,i)=>`<option value="${k}">${t('plan_k'+(i+1))}</option>`).join(''));
+ fillSel('#plan-surah',surahOpts(),'1');fillSel('#lab-surah',surahOpts(),'1');fillSel('#cg-surah',surahOpts(),'1');
+ fillSel('#lab-level',['1','2','3'].map(k=>`<option value="${k}">${t('lvl'+k)}</option>`).join(''),'1');
+ fillSel('#cg-bg',[1,2,3].map((k,i)=>`<option value="${i}">${t('bg'+k)}</option>`).join(''),'0');
+ $('#plan-surah').hidden=$('#plan-kind').value!=='surah';
+ const vis=$$('main>section').find(x=>!x.hidden);if(vis&&ON[vis.id]&&vis.id!=='cards')ON[vis.id]()}
+
+/* ====== دفعة المصادر والروايات ====== */
+Object.assign(T.ar,{kind_hizb:'حزب',nuzul:'ترتيب النزول',riw_exp:'(تجريبي)',riw_warn:'مصدر خارجي: قد يختلف ترقيم الآيات بين الروايات، فراجع النص على مصحف مطبوع.',riw_none:'لم يتوفر مصدر لنصوص الروايات الأخرى حالياً (يتطلب اتصالاً بالمصدر).',search_none:'لا نتائج.',i3rab:'إعراب',sc_text:'النص',sc_tr:'الترجمة',sc_tf:'التفسير'});
+Object.assign(T.en,{kind_hizb:'Hizb',nuzul:'Revelation order',riw_exp:'(experimental)',riw_warn:'External source: verse numbering may differ between riwayat; verify against a printed mushaf.',riw_none:'No source for other riwayat text is available right now (needs connection to the source).',search_none:'No results.',i3rab:'Grammar',sc_text:'Text',sc_tr:'Translation',sc_tf:'Tafsir'});
+const NUZ=[96,68,73,74,1,111,81,87,92,89,93,94,103,100,108,102,107,109,105,113,114,112,53,80,97,91,85,95,106,101,75,104,77,50,90,86,54,38,7,72,36,25,35,19,20,56,26,27,28,17,10,11,12,15,6,37,31,34,39,40,41,42,43,44,45,46,51,88,18,16,71,14,21,23,32,52,67,69,70,78,79,82,84,30,29,83,2,8,3,33,60,4,99,57,47,13,55,76,65,98,59,24,22,63,58,49,66,64,61,62,48,5,9,110];
+const NUZO={};NUZ.forEach((x,i)=>NUZO[x]=i+1);
+const SK_BASE='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/';
+async function fetchTafsirText(ed,s,n){
+ if(ed.indexOf('sk:')===0){const r=await fetch(`${SK_BASE}${ed.slice(3)}/${s}/${n}.json`);if(!r.ok)throw new Error('x');const j=await r.json();
+  let v=j.text!=null?j.text:(j.data&&j.data.text!=null?j.data.text:'');if(Array.isArray(v))v=v.join(' ');if(!String(v).trim())throw new Error('empty');return String(v)}
+ const r=await fetch(`${API}/ayah/${s}:${n}/${ed}`);const j=await r.json();if(!j.data||!j.data.text)throw new Error('x');return j.data.text}
+const RIWAYAT=[['hafs','hafs',1],['warsh','ورش عن نافع',0],['qalun','قالون عن نافع',0],['duri','الدوري عن أبي عمرو',0],['shuba','شعبة عن عاصم',0],['susi','السوسي عن أبي عمرو',0]];
+function fillRiwSel(){const el=$('#s-riw');if(!el)return;el.innerHTML=RIWAYAT.map(r=>r[2]?`<option value="hafs">${t('hafs')}</option>`:`<option value="${r[0]}" disabled>${r[1]} ${t('riw_na')}</option>`).join('');el.value='hafs'}
+
+Object.assign(T.ar,{riw_na:'(غير متوفرة بعد)',nuz_note:'الترتيب المشهور برواية ابن عباس (مصحف المدينة/القاهرة)؛ وهناك اختلاف بين العلماء في مواضع منه.',msg_title:'رسالة إلى المطوّر',msg_contact:'وسيلة تواصل (اختياري)',msg_ph:'اكتب رسالتك أو اقتراحك…',msg_send:'إرسال',msg_sent:'وصلت رسالتك، جزاك الله خيراً.',priv_note:'خصوصيتك: تصل الدعوات والرسائل إلى مطوّر المنصة وحده ولا تُعرض للزوار. تُسجَّل الزيارة بمعرّف عشوائي مجهول مع اللغة والمنطقة الزمنية فقط، دون اسم أو عنوان.',src_title:'المصادر',src_text:'نص القرآن والترجمات والتفاسير والتلاوات تُجلب من مصادر خارجية مفتوحة وتبقى حقوقها لأصحابها. أحكام التجويد الملوّنة آلية وقد تحتاج مراجعة على مصحف مطبوع.'});
+Object.assign(T.en,{riw_na:'(not available yet)',nuz_note:'The commonly cited order (Ibn Abbas tradition, Cairo edition); scholars differ on a few positions.',msg_title:'Message to the developer',msg_contact:'Contact (optional)',msg_ph:'Write your message or suggestion…',msg_send:'Send',msg_sent:'Your message was received. Thank you.',priv_note:'Privacy: prayers and messages reach the platform developer only and are not shown to visitors. A visit is recorded with an anonymous random ID, language and time zone only, with no name or address.',src_title:'Sources',src_text:'Quran text, translations, tafsir and recitations are loaded from open external sources and remain the property of their owners. Colored tajweed is automatic and should be checked against a printed mushaf.'});
+Object.assign(T.ar,{f5t:'تسع لغات',f5d:'واجهة بتسع لغات مع نطق لاتيني وترجمات معتمدة.'});
+Object.assign(T.en,{f5t:'Nine languages',f5d:'Interface in nine languages with transliteration and translations.'});
+T.fr={
+home:"Accueil",quran:"Mushaf",tajweed:"Tajwid",lab:"Laboratoire de mémorisation",dash:"Ma progression",qd:"Invocations coraniques",cards:"Cartes de versets",duaa:"Mur des invocations",about:"À propos",search:"Rechercher : mot, 2:255 ou nom de sourate…",goto:"Aller à",
+hero_sub:"Une plateforme complète pour lire le Saint Coran, apprendre le Tajwid et mémoriser",start:"Commencer la lecture",resume:"Reprendre où vous en étiez",
+f1t:"Mushaf interactif",f1d:"Texte outhmanien complet avec voyelles : vue page, verset par verset ou étude.",
+f2t:"Couleurs du Tajwid",f2d:"Règles en couleurs ; touchez une lettre colorée pour connaître la règle et sa raison.",
+f3t:"Récitation et mémorisation",f3d:"Plusieurs récitateurs, répétition de verset ou de passage, pause et répétition, vitesse et minuterie.",
+f4t:"Dictionnaire instantané",f4d:"Touchez un mot pour son sens, sa prononciation et les liens racine/grammaire.",
+f5t:"Neuf langues",f5d:"Interface en neuf langues avec translittération et traductions.",
+f6t:"Mur des invocations",f6d:"Laissez une invocation sincère et partagez la récompense.",
+kind_surah:"Sourate",kind_juz:"Juz",kind_hizb:"Hizb",kind_quarter:"Quart",kind_page:"Page",v_page:"Vue Mushaf",v_cards:"Cartes de versets",v_study:"Vue d'étude",
+prev:"Précédent",next:"Suivant",juz:"Juz",page:"Page",quarter:"Quart",ayat:"versets",meccan:"Mecquoise",medinan:"Médinoise",nuzul:"Ordre de révélation",
+tb_tj:"Tajwid",tb_quiz:"Quiz",tb_zen:"Zen",tb_tl:"Translit.",tb_tr:"Traduction",tb_done:"Marquer comme lu",
+settings:"Paramètres",s_script:"Écriture",uth:"Outhmani",nsk:"Naskh",s_riw:"Lecture (riwaya)",hafs:"Hafs d'après Asim",s_tr:"Traduction",s_tf:"Tafsir",export:"Exporter les données",import:"Importer",reset:"Réinitialiser",fav:"Favoris",noFav:"Aucun verset enregistré.",
+pl_studio:"Studio",pl_from:"Du verset",pl_to:"Au verset",pl_rep:"Répéter le verset",pl_inf:"Sans fin",pl_loop:"Répéter le passage",pl_gap:"Pause et répétition",pl_speed:"Vitesse",pl_sleep:"Minuterie de sommeil",pl_off:"Désactivé",pl_ws:"Suivi des mots (approx.)",pl_min:"min",pl_idle:"Choisissez un verset et lancez",pl_repeat_now:"Répétez maintenant…",
+tj_title:"Règles du Tajwid",tj_intro:"Appuyez sur « Cibler » pour mettre en avant une règle dans le Mushaf, ou touchez une lettre colorée dans un verset pour lire son explication.",tj_all:"Tout",tj_focus:"Cibler dans le Mushaf",
+c_noon:"Noun sakin et tanwin",c_meem:"Mim sakin",c_madd:"Madd",c_qal:"Qalqalah",c_gh:"Ghunna",c_idg:"Idgham",c_sil:"Lettres muettes",
+m_rule:"Règle",m_letters:"Lettres concernées",m_word:"Mot",m_tr:"Sens",m_tl:"Prononciation",m_root:"Racine et grammaire",m_corpus:"Ouvrir l'analyse morphologique",m_count:"Versets qui le contiennent (recherche textuelle)",m_listen:"Écouter",m_tafsir:"Tafsir",m_copy:"Copier",m_share:"Partager",m_loading:"Chargement…",m_noinfo:"Impossible de récupérer les informations (vérifiez la connexion).",
+du_title:"Mur des invocations",du_intro:"Si cette œuvre vous a été utile, priez pour son concepteur et développeur et pour ses parents.",du_name:"Votre nom (ou laissez vide : Bienfaiteur)",du_country:"Votre pays (facultatif)",du_text:"Écrivez votre invocation ici…",du_send:"Envoyer l'invocation",du_total:"Total des invocations",du_amen:"Amine",du_owner:"Panneau du développeur",du_json:"Exporter en JSON",du_txt:"Exporter en texte",du_copy:"Tout copier",du_empty:"Soyez le premier à invoquer.",du_sent:"Qu'Allah vous récompense, votre invocation a été ajoutée.",du_pass:"Entrez le mot de passe du développeur",du_wrong:"Mot de passe incorrect.",du_anon:"Bienfaiteur",
+du_presets:["Ô Allah, fais de cette œuvre une aumône continue pour Mohammed Qasim Al-Aboud et ses parents","Qu'Allah bénisse ton savoir et ton œuvre et fasse profiter la Oumma par toi","Je demande à Allah de t'accorder le plus haut Paradis sans compte"],
+ab_title:"À propos de la plateforme et du développeur",ab_text:"« Sakinat Al-Mushaf » est une plateforme gratuite au service du Livre d'Allah : lecture, Tajwid, mémorisation et apprentissage.",ab_credit:"Conçu et développé par :",ab_pray:"Nous demandons à Allah d'accepter cette œuvre sincèrement pour Lui. Cherchez la récompense et priez pour lui et ses parents en leur absence.",
+copied:"Copié",err_load:"Échec du chargement. Vérifiez votre connexion Internet.",err_audio:"Impossible de lire l'audio.",saved:"Enregistré",imported:"Importé",tj_none:"Les marques de Tajwid ne sont pas disponibles pour le moment.",
+lab_title:"Laboratoire de mémorisation et révision intelligente",plan_title:"Planificateur de khatma et de mémorisation",plan_k1:"Lire tout le Coran",plan_k2:"Mémoriser le Juz Amma",plan_k3:"Mémoriser une sourate",plan_days:"Jours",plan_make:"Créer le plan",plan_today:"Portion du jour",plan_day:"Jour",plan_of:"sur",plan_open:"Ouvrir la portion du jour",plan_done:"J'ai terminé la portion du jour",plan_none:"Aucun plan pour l'instant.",plan_over:"La durée du plan est terminée ; vous pouvez en créer un nouveau.",plan_clear:"Supprimer le plan",plan_prog:"Jours accomplis",
+rec_title:"Test de récitation (mots masqués)",lvl1:"Niveau 1 : masquer 25 %",lvl2:"Niveau 2 : masquer 50 %",lvl3:"Niveau 3 : premier mot seulement",lab_go:"Commencer",lab_reshuffle:"Masquer à nouveau",lab_showall:"Tout afficher",lab_mem:"Mémorisé ✓",lab_memd:"Ajouté au calendrier de révision",
+rev_title:"Calendrier de révision espacée",rev_due:"À réviser aujourd'hui",rev_total:"Total mémorisé",rev_none:"Aucune révision à faire aujourd'hui.",rev_open:"Réviser",rev_ok:"Je m'en souviens",rev_bad:"J'ai oublié",rev_next:"Prochaine révision",
+dash_title:"Progression personnelle",d_ayahs:"Versets lus",d_surahs:"Sourates terminées",d_streak:"Jours consécutifs",d_today:"Minutes aujourd'hui",d_total:"Total des minutes",d_khatma:"Progression de la khatma",d_week:"7 derniers jours",d_hint:"Un verset est compté à la fin de son audio, avec le bouton « Marquer comme lu », depuis la fenêtre du verset ou lors de sa révision au laboratoire.",markread:"Marquer comme lu",
+qd_title:"Invocations coraniques",qd_intro:"Invocations du Saint Coran classées par thème, avec audio et répétition. Le texte est récupéré à l'ouverture.",qd_card:"Carte",
+cg_title:"Créateur de cartes de versets",cg_tr:"Avec traduction",cg_draw:"Créer la carte",cg_dl:"Télécharger l'image",bg1:"Émeraude",bg2:"Papier du Mushaf",bg3:"Nuit",
+riw_exp:"(expérimental)",riw_warn:"Source externe : la numérotation des versets peut différer selon les riwayat ; vérifiez avec un mushaf imprimé.",riw_none:"Aucune source pour les autres riwayat n'est disponible pour le moment.",search_none:"Aucun résultat.",i3rab:"Grammaire",sc_text:"Texte",sc_tr:"Traduction",sc_tf:"Tafsir"};
+RT.fr={h:["Hamzat al-wasl","Hamza prononcée au début du discours et omise en liaison avec le mot précédent."],s:["Lettre muette","Lettre écrite mais non prononcée."],l:["Lam solaire","Le lam de l'article n'est pas prononcé ; la lettre solaire suivante est doublée."],n:["Madd naturel (2 temps)","Allongement de 2 temps, sans hamza ni soukoun après la lettre de madd."],p:["Madd permis","Séparé : madd en fin de mot suivi d'une hamza au début du suivant (4 ou 5 temps chez Hafs). Dû à l'arrêt : 2, 4 ou 6 temps."],m:["Madd nécessaire (6 temps)","Lettre de madd suivie d'un soukoun permanent ; toujours 6 temps."],o:["Madd obligatoire lié","Madd suivi d'une hamza dans le même mot ; 4 ou 5 temps."],q:["Qalqalah","Rebond sonore sur ق ط ب ج د lorsqu'elles portent un soukoun, plus fort à l'arrêt."],c:["Ikhfa chafawi","Le mim sakin suivi de ba est dissimulé avec ghunna."],w:["Idgham chafawi","Le mim sakin suivi de mim est fondu avec ghunna."],f:["Ikhfa","Noun sakin ou tanwin prononcé entre clarté et fusion, avec ghunna, devant quinze lettres."],i:["Iqlab","Le noun sakin ou tanwin devient un mim dissimulé devant ba, avec ghunna."],a:["Idgham avec ghunna","Noun sakin ou tanwin fondu dans ي ن م و en gardant la ghunna."],u:["Idgham sans ghunna","Noun sakin ou tanwin fondu dans ل ou ر sans ghunna."],d:["Idgham mutajanisayn","Fusion de deux lettres de même point d'articulation mais de caractéristique différente."],b:["Idgham mutaqaribayn","Fusion de deux lettres proches par le point d'articulation ou la caractéristique."],g:["Ghunna","Son nasal du noun et du mim doublés, tenu 2 temps."]};
+
+T.es={
+home:"Inicio",quran:"Mushaf",tajweed:"Tayuid",lab:"Laboratorio de memorización",dash:"Mi progreso",qd:"Súplicas coránicas",cards:"Tarjetas de aleyas",duaa:"Muro de súplicas",about:"Acerca de",search:"Buscar: palabra, 2:255 o nombre de sura…",goto:"Ir a",
+hero_sub:"Una plataforma completa para leer el Sagrado Corán, aprender Tayuid y memorizar",start:"Empezar a leer",resume:"Continuar donde lo dejaste",
+f1t:"Mushaf interactivo",f1d:"Texto otomano completo con vocales: vista de página, aleya por aleya o de estudio.",
+f2t:"Colores del Tayuid",f2d:"Reglas con colores; toca una letra coloreada para conocer la regla y su motivo.",
+f3t:"Recitación y memorización",f3d:"Varios recitadores, repetición de aleya o pasaje, pausa y repetición, velocidad y temporizador.",
+f4t:"Diccionario instantáneo",f4d:"Toca una palabra para ver su significado, pronunciación y enlaces de raíz y gramática.",
+f5t:"Nueve idiomas",f5d:"Interfaz en nueve idiomas con transliteración y traducciones.",
+f6t:"Muro de súplicas",f6d:"Deja una súplica sincera y comparte la recompensa.",
+kind_surah:"Sura",kind_juz:"Yuz",kind_hizb:"Hizb",kind_quarter:"Cuarto",kind_page:"Página",v_page:"Vista Mushaf",v_cards:"Tarjetas de aleyas",v_study:"Vista de estudio",
+prev:"Anterior",next:"Siguiente",juz:"Yuz",page:"Página",quarter:"Cuarto",ayat:"aleyas",meccan:"Mequí",medinan:"Medinense",nuzul:"Orden de revelación",
+tb_tj:"Tayuid",tb_quiz:"Cuestionario",tb_zen:"Zen",tb_tl:"Translit.",tb_tr:"Traducción",tb_done:"Marcar como leído",
+settings:"Ajustes",s_script:"Escritura",uth:"Otomana",nsk:"Naskh",s_riw:"Lectura (riwaya)",hafs:"Hafs de Asim",s_tr:"Traducción",s_tf:"Tafsir",export:"Exportar datos",import:"Importar",reset:"Restablecer",fav:"Favoritos",noFav:"No hay aleyas guardadas.",
+pl_studio:"Estudio",pl_from:"Desde la aleya",pl_to:"Hasta la aleya",pl_rep:"Repetir aleya",pl_inf:"Sin fin",pl_loop:"Repetir pasaje",pl_gap:"Pausa y repetición",pl_speed:"Velocidad",pl_sleep:"Temporizador de sueño",pl_off:"Apagado",pl_ws:"Seguimiento de palabras (aprox.)",pl_min:"min",pl_idle:"Elige una aleya y reproduce",pl_repeat_now:"Repite ahora…",
+tj_title:"Reglas del Tayuid",tj_intro:"Pulsa «Resaltar» para destacar una regla en el Mushaf, o toca una letra coloreada en cualquier aleya para leer su explicación.",tj_all:"Todo",tj_focus:"Resaltar en el Mushaf",
+c_noon:"Nun sakin y tanwin",c_meem:"Mim sakin",c_madd:"Madd",c_qal:"Qalqalah",c_gh:"Ghunna",c_idg:"Idgham",c_sil:"Letras mudas",
+m_rule:"Regla",m_letters:"Letras afectadas",m_word:"Palabra",m_tr:"Significado",m_tl:"Pronunciación",m_root:"Raíz y gramática",m_corpus:"Abrir el análisis morfológico",m_count:"Aleyas que la contienen (búsqueda de texto)",m_listen:"Escuchar",m_tafsir:"Tafsir",m_copy:"Copiar",m_share:"Compartir",m_loading:"Cargando…",m_noinfo:"No se pudo obtener la información (revisa la conexión).",
+du_title:"Muro de súplicas",du_intro:"Si esta obra te benefició, ruega por su diseñador y desarrollador y por sus padres.",du_name:"Tu nombre (o déjalo vacío: Benefactor)",du_country:"Tu país (opcional)",du_text:"Escribe aquí tu súplica…",du_send:"Enviar súplica",du_total:"Total de súplicas",du_amen:"Amén",du_owner:"Panel del desarrollador",du_json:"Exportar JSON",du_txt:"Exportar texto",du_copy:"Copiar todo",du_empty:"Sé el primero en suplicar.",du_sent:"Que Dios te recompense, tu súplica fue añadida.",du_pass:"Introduce la contraseña del desarrollador",du_wrong:"Contraseña incorrecta.",du_anon:"Benefactor",
+du_presets:["Oh Allah, haz de esta obra una caridad continua para Mohammed Qasim Al-Aboud y sus padres","Que Allah bendiga tu ciencia y tu obra y beneficie a la Umma a través de ti","Pido a Allah que te conceda el más alto Paraíso sin cuentas"],
+ab_title:"Acerca de la plataforma y del desarrollador",ab_text:"«Sakinat Al-Mushaf» es una plataforma gratuita al servicio del Libro de Allah: lectura, Tayuid, memorización y aprendizaje.",ab_credit:"Diseñado y desarrollado por:",ab_pray:"Pedimos a Allah que acepte esta obra sinceramente por Su causa. Busca la recompensa y ruega por él y por sus padres en su ausencia.",
+copied:"Copiado",err_load:"Error al cargar. Revisa tu conexión a Internet.",err_audio:"No se pudo reproducir el audio.",saved:"Guardado",imported:"Importado",tj_none:"Las marcas de Tayuid no están disponibles por ahora.",
+lab_title:"Laboratorio de memorización y repaso inteligente",plan_title:"Planificador de jatma y memorización",plan_k1:"Leer todo el Corán",plan_k2:"Memorizar el Yuz Amma",plan_k3:"Memorizar una sura",plan_days:"Días",plan_make:"Crear plan",plan_today:"Porción de hoy",plan_day:"Día",plan_of:"de",plan_open:"Abrir la porción de hoy",plan_done:"Terminé la porción de hoy",plan_none:"Aún no hay plan.",plan_over:"El plan ha terminado; puedes crear uno nuevo.",plan_clear:"Eliminar plan",plan_prog:"Días completados",
+rec_title:"Prueba de recitación (palabras ocultas)",lvl1:"Nivel 1: ocultar 25 %",lvl2:"Nivel 2: ocultar 50 %",lvl3:"Nivel 3: solo la primera palabra",lab_go:"Empezar",lab_reshuffle:"Ocultar de nuevo",lab_showall:"Mostrar todo",lab_mem:"Memorizada ✓",lab_memd:"Añadida al calendario de repaso",
+rev_title:"Calendario de repaso espaciado",rev_due:"Pendientes hoy",rev_total:"Total memorizado",rev_none:"No hay repasos pendientes hoy.",rev_open:"Repasar",rev_ok:"Lo recordé",rev_bad:"Lo olvidé",rev_next:"Próximo repaso",
+dash_title:"Progreso personal",d_ayahs:"Aleyas leídas",d_surahs:"Suras completadas",d_streak:"Días seguidos",d_today:"Minutos hoy",d_total:"Total de minutos",d_khatma:"Progreso de la jatma",d_week:"Últimos 7 días",d_hint:"Una aleya cuenta cuando termina su audio, con el botón «Marcar como leído», desde la ventana de la aleya o al repasarla en el laboratorio.",markread:"Marcar como leído",
+qd_title:"Súplicas coránicas",qd_intro:"Súplicas del Sagrado Corán clasificadas por tema, con audio y repetición. El texto se obtiene al abrir.",qd_card:"Tarjeta",
+cg_title:"Creador de tarjetas de aleyas",cg_tr:"Con traducción",cg_draw:"Diseñar tarjeta",cg_dl:"Descargar imagen",bg1:"Esmeralda",bg2:"Papel de Mushaf",bg3:"Noche",
+riw_exp:"(experimental)",riw_warn:"Fuente externa: la numeración de aleyas puede variar entre riwayat; verifica con un mushaf impreso.",riw_none:"No hay por ahora una fuente para otras riwayat.",search_none:"Sin resultados.",i3rab:"Gramática",sc_text:"Texto",sc_tr:"Traducción",sc_tf:"Tafsir"};
+RT.es={h:["Hamzat al-wasl","Hamza que se pronuncia al comenzar y se omite al enlazar con la palabra anterior."],s:["Letra muda","Letra escrita pero no pronunciada."],l:["Lam solar","El lam del artículo no se pronuncia; la letra solar siguiente se duplica."],n:["Madd natural (2 tiempos)","Prolongación de 2 tiempos, sin hamza ni sukun tras la letra de madd."],p:["Madd permitido","Separado: madd al final de palabra y hamza al inicio de la siguiente (4 o 5 tiempos en Hafs). Por pausa: 2, 4 o 6 tiempos."],m:["Madd necesario (6 tiempos)","Letra de madd seguida de un sukun permanente; siempre 6 tiempos."],o:["Madd obligatorio conectado","Madd seguido de hamza en la misma palabra; 4 o 5 tiempos."],q:["Qalqalah","Rebote sonoro en ق ط ب ج د cuando llevan sukun, más fuerte en la pausa."],c:["Ijfa labial","El mim sakin seguido de ba se oculta con ghunna."],w:["Idgham labial","El mim sakin seguido de mim se funde con ghunna."],f:["Ijfa","Nun sakin o tanwin pronunciado entre claridad y fusión, con ghunna, ante quince letras."],i:["Iqlab","El nun sakin o tanwin se convierte en un mim oculto ante ba, con ghunna."],a:["Idgham con ghunna","Nun sakin o tanwin fundido en ي ن م و conservando la ghunna."],u:["Idgham sin ghunna","Nun sakin o tanwin fundido en ل o ر sin ghunna."],d:["Idgham mutayanisayn","Fusión de dos letras con el mismo punto de articulación y distinta característica."],b:["Idgham mutaqaribayn","Fusión de dos letras próximas en punto de articulación o característica."],g:["Ghunna","Sonido nasal del nun y mim duplicados, sostenido 2 tiempos."]};
+
+T.tr={
+home:"Ana Sayfa",quran:"Mushaf",tajweed:"Tecvid",lab:"Ezber Laboratuvarı",dash:"İlerlemem",qd:"Kur'an Duaları",cards:"Ayet Kartları",duaa:"Dua Duvarı",about:"Hakkında",search:"Ara: kelime, 2:255 veya sure adı…",goto:"Git",
+hero_sub:"Kur'an-ı Kerim okumak, tecvid öğrenmek ve ezberlemek için kapsamlı bir platform",start:"Okumaya başla",resume:"Kaldığın yerden devam et",
+f1t:"Etkileşimli Mushaf",f1d:"Harekeli tam Osmanlı hattı metni: sayfa, ayet ayet veya inceleme görünümü.",
+f2t:"Tecvid renkleri",f2d:"Renkli kurallar; kuralı ve sebebini öğrenmek için renkli harfe dokun.",
+f3t:"Kıraat ve ezber",f3d:"Birçok kari, ayet ve aralık tekrarı, dinle-tekrarla, hız ve uyku zamanlayıcısı.",
+f4t:"Anında sözlük",f4d:"Anlamı, okunuşu ve kök/gramer bağlantıları için bir kelimeye dokun.",
+f5t:"Dokuz dil",f5d:"Okunuş yazımı ve mealler ile dokuz dilde arayüz.",
+f6t:"Dua Duvarı",f6d:"Samimi bir dua bırak ve sevabı paylaş.",
+kind_surah:"Sure",kind_juz:"Cüz",kind_hizb:"Hizb",kind_quarter:"Rub",kind_page:"Sayfa",v_page:"Mushaf görünümü",v_cards:"Ayet kartları",v_study:"İnceleme görünümü",
+prev:"Önceki",next:"Sonraki",juz:"Cüz",page:"Sayfa",quarter:"Rub",ayat:"ayet",meccan:"Mekki",medinan:"Medeni",nuzul:"Nüzul sırası",
+tb_tj:"Tecvid",tb_quiz:"Test",tb_zen:"Zen",tb_tl:"Okunuş",tb_tr:"Meal",tb_done:"Okundu işaretle",
+settings:"Ayarlar",s_script:"Yazı",uth:"Osmanlı hattı",nsk:"Nesih",s_riw:"Kıraat (rivayet)",hafs:"Asım'dan Hafs",s_tr:"Meal",s_tf:"Tefsir",export:"Verileri dışa aktar",import:"İçe aktar",reset:"Sıfırla",fav:"Yer imleri",noFav:"Kayıtlı ayet yok.",
+pl_studio:"Stüdyo",pl_from:"Ayetten",pl_to:"Ayete",pl_rep:"Ayeti tekrarla",pl_inf:"Sonsuz",pl_loop:"Aralığı döngüye al",pl_gap:"Dur ve tekrarla",pl_speed:"Hız",pl_sleep:"Uyku zamanlayıcısı",pl_off:"Kapalı",pl_ws:"Kelime takibi (yaklaşık)",pl_min:"dk",pl_idle:"Bir ayet seç ve oynat",pl_repeat_now:"Şimdi tekrar et…",
+tj_title:"Tecvid kuralları",tj_intro:"Mushaf'ta bir kuralı öne çıkarmak için «Odaklan»a bas, ya da açıklamasını okumak için ayette renkli bir harfe dokun.",tj_all:"Hepsi",tj_focus:"Mushaf'ta odaklan",
+c_noon:"Sakin nun ve tenvin",c_meem:"Sakin mim",c_madd:"Med",c_qal:"Kalkale",c_gh:"Gunne",c_idg:"İdgam",c_sil:"Okunmayan harfler",
+m_rule:"Kural",m_letters:"Etkilenen harfler",m_word:"Kelime",m_tr:"Anlam",m_tl:"Okunuş",m_root:"Kök ve gramer",m_corpus:"Morfolojik analizi aç",m_count:"Geçtiği ayetler (metin araması)",m_listen:"Dinle",m_tafsir:"Tefsir",m_copy:"Kopyala",m_share:"Paylaş",m_loading:"Yükleniyor…",m_noinfo:"Bilgi alınamadı (bağlantıyı kontrol et).",
+du_title:"Dua Duvarı",du_intro:"Bu çalışmadan faydalandıysan, tasarımcısı ve geliştiricisi ile anne babası için dua et.",du_name:"Adın (veya boş bırak: Hayır sahibi)",du_country:"Ülken (isteğe bağlı)",du_text:"Duanı buraya yaz…",du_send:"Duayı gönder",du_total:"Toplam dua",du_amen:"Âmin",du_owner:"Geliştirici paneli",du_json:"JSON dışa aktar",du_txt:"Metin dışa aktar",du_copy:"Hepsini kopyala",du_empty:"İlk dua eden sen ol.",du_sent:"Allah razı olsun, duan eklendi.",du_pass:"Geliştirici parolasını gir",du_wrong:"Parola yanlış.",du_anon:"Hayır sahibi",
+du_presets:["Allah'ım, bu eseri Mohammed Qasim Al-Aboud ve anne babası için sadaka-i câriye eyle","Allah ilminde ve amelinde bereket versin, ümmeti senin vesilenle faydalandırsın","Allah'tan sana hesapsız en yüce Firdevs'i nasip etmesini dilerim"],
+ab_title:"Platform ve geliştirici hakkında",ab_text:"«Sakinat Al-Mushaf», Allah'ın Kitabı'na hizmet eden ücretsiz bir platformdur: okuma, tecvid, ezber ve öğrenme.",ab_credit:"Tasarım ve geliştirme:",ab_pray:"Allah'tan bu eseri yalnızca Kendi rızası için kabul etmesini dileriz. Sevabını ummanızı ve onun ile anne babası için gıyabında dua etmenizi rica ederiz.",
+copied:"Kopyalandı",err_load:"Yüklenemedi. İnternet bağlantını kontrol et.",err_audio:"Ses oynatılamadı.",saved:"Kaydedildi",imported:"İçe aktarıldı",tj_none:"Tecvid işaretleri şu anda kullanılamıyor.",
+lab_title:"Ezber Laboratuvarı ve Akıllı Tekrar",plan_title:"Hatim ve ezber planlayıcı",plan_k1:"Kur'an'ın tamamını oku",plan_k2:"Amme cüzünü ezberle",plan_k3:"Bir sure ezberle",plan_days:"Gün",plan_make:"Planı oluştur",plan_today:"Bugünün payı",plan_day:"Gün",plan_of:"/",plan_open:"Bugünün payını aç",plan_done:"Bugünün payını bitirdim",plan_none:"Henüz plan yok.",plan_over:"Plan süresi doldu; yenisini oluşturabilirsin.",plan_clear:"Planı sil",plan_prog:"Tamamlanan gün",
+rec_title:"Ezber testi (gizli kelimeler)",lvl1:"Seviye 1: %25 gizle",lvl2:"Seviye 2: %50 gizle",lvl3:"Seviye 3: yalnızca ilk kelime",lab_go:"Başla",lab_reshuffle:"Yeniden gizle",lab_showall:"Hepsini göster",lab_mem:"Ezberledim ✓",lab_memd:"Tekrar takvimine eklendi",
+rev_title:"Aralıklı tekrar takvimi",rev_due:"Bugün tekrarı gelen",rev_total:"Toplam ezber",rev_none:"Bugün tekrar yok.",rev_open:"Tekrar et",rev_ok:"Hatırladım",rev_bad:"Unuttum",rev_next:"Sonraki tekrar",
+dash_title:"Kişisel ilerleme",d_ayahs:"Okunan ayet",d_surahs:"Tamamlanan sure",d_streak:"Üst üste gün",d_today:"Bugünkü dakika",d_total:"Toplam dakika",d_khatma:"Hatim ilerlemesi",d_week:"Son 7 gün",d_hint:"Bir ayet, sesi bitince, Mushaf çubuğundaki «Okundu işaretle» düğmesiyle, ayet penceresinden veya laboratuvarda tekrar edilince sayılır.",markread:"Okundu işaretle",
+qd_title:"Kur'an Duaları",qd_intro:"Kur'an-ı Kerim'deki dualar konulara göre, sesli dinleme ve tekrar ile. Metin açılırken kaynaktan alınır.",qd_card:"Kart",
+cg_title:"Ayet kartı oluşturucu",cg_tr:"Mealli",cg_draw:"Kartı tasarla",cg_dl:"Resmi indir",bg1:"Zümrüt",bg2:"Mushaf kâğıdı",bg3:"Gece",
+riw_exp:"(deneysel)",riw_warn:"Dış kaynak: ayet numaralandırması rivayetler arasında farklı olabilir; basılı mushafla doğrulayın.",riw_none:"Şu anda diğer rivayetler için kaynak yok.",search_none:"Sonuç yok.",i3rab:"Gramer",sc_text:"Metin",sc_tr:"Meal",sc_tf:"Tefsir"};
+RT.tr={h:["Hemzetü'l-vasl","Konuşmaya başlarken okunan, önceki kelimeyle birleşince düşen hemze."],s:["Okunmayan harf","Yazılan ama okunmayan harf."],l:["Şemsî lam","Tarif lamı okunmaz; ardından gelen şemsî harf şeddeli okunur."],n:["Tabiî med (2 hareke)","Med harfinden sonra hemze veya sükûn gelmeyen 2 harekelik uzatma."],p:["Câiz med","Munfasıl: kelime sonunda med, sonrakinin başında hemze (Hafs'ta 4 veya 5 hareke). Arızî: vakıfta 2, 4 veya 6 hareke."],m:["Lâzım med (6 hareke)","Med harfinden sonra aslî kalıcı sükûn; daima 6 hareke."],o:["Vâcib muttasıl med","Aynı kelimede med harfinden sonra hemze; 4 veya 5 hareke."],q:["Kalkale","ق ط ب ج د harfleri sakin olunca yansıma sesi; vakıfta daha güçlü."],c:["İhfa-i şefevî","Sakin mimden sonra be gelirse gunne ile gizlenir."],w:["İdgam-ı şefevî","Sakin mimden sonra mim gelirse gunne ile idgam edilir."],f:["İhfa","Sakin nun veya tenvin, on beş harf önünde gunne ile izhar ve idgam arası okunur."],i:["İklab","Sakin nun veya tenvin, be harfinden önce gizli mime çevrilir ve gunne yapılır."],a:["Gunneli idgam","Sakin nun veya tenvin ي ن م و harflerine gunne korunarak idgam olur."],u:["Gunnesiz idgam","Sakin nun veya tenvin ل ve ر harflerine gunnesiz idgam olur."],d:["İdgam-ı mütecaniseyn","Mahreçleri aynı, sıfatları farklı iki harfin idgamı."],b:["İdgam-ı mütekāribeyn","Mahreç veya sıfatça yakın iki harfin idgamı."],g:["Gunne","Şeddeli nun ve mimde 2 hareke tutulan genizden gelen ses."]};
+
+T.de={
+home:"Startseite",quran:"Mushaf",tajweed:"Tadschwid",lab:"Auswendiglern-Labor",dash:"Mein Fortschritt",qd:"Koranische Bittgebete",cards:"Verskarten",duaa:"Gebetswand",about:"Über uns",search:"Suchen: Wort, 2:255 oder Suren-Name…",goto:"Gehe zu",
+hero_sub:"Eine vollständige Plattform zum Lesen des Heiligen Korans, Lernen des Tadschwid und Auswendiglernen",start:"Lesen beginnen",resume:"Dort weitermachen, wo du aufgehört hast",
+f1t:"Interaktiver Mushaf",f1d:"Vollständiger osmanischer Text mit Vokalzeichen: Seiten-, Vers-für-Vers- oder Studienansicht.",
+f2t:"Tadschwid-Farben",f2d:"Farbcodierte Regeln; tippe auf einen farbigen Buchstaben, um Regel und Grund zu erfahren.",
+f3t:"Rezitation und Auswendiglernen",f3d:"Viele Rezitatoren, Vers- und Bereichswiederholung, Pause und Wiederholung, Tempo und Schlaftimer.",
+f4t:"Sofort-Wörterbuch",f4d:"Tippe auf ein Wort für Bedeutung, Aussprache und Wurzel-/Grammatik-Links.",
+f5t:"Neun Sprachen",f5d:"Oberfläche in neun Sprachen mit Transliteration und Übersetzungen.",
+f6t:"Gebetswand",f6d:"Hinterlasse ein aufrichtiges Gebet und teile den Lohn.",
+kind_surah:"Sure",kind_juz:"Dschuz",kind_hizb:"Hizb",kind_quarter:"Viertel",kind_page:"Seite",v_page:"Mushaf-Ansicht",v_cards:"Versekarten",v_study:"Studienansicht",
+prev:"Zurück",next:"Weiter",juz:"Dschuz",page:"Seite",quarter:"Viertel",ayat:"Verse",meccan:"Mekkanisch",medinan:"Medinensisch",nuzul:"Offenbarungsreihenfolge",
+tb_tj:"Tadschwid",tb_quiz:"Quiz",tb_zen:"Zen",tb_tl:"Translit.",tb_tr:"Übersetzung",tb_done:"Als gelesen markieren",
+settings:"Einstellungen",s_script:"Schrift",uth:"Osmanisch",nsk:"Naskh",s_riw:"Lesart (Riwaya)",hafs:"Hafs von Asim",s_tr:"Übersetzung",s_tf:"Tafsir",export:"Daten exportieren",import:"Importieren",reset:"Zurücksetzen",fav:"Lesezeichen",noFav:"Keine gespeicherten Verse.",
+pl_studio:"Studio",pl_from:"Ab Vers",pl_to:"Bis Vers",pl_rep:"Vers wiederholen",pl_inf:"Endlos",pl_loop:"Bereich wiederholen",pl_gap:"Pause und Wiederholung",pl_speed:"Tempo",pl_sleep:"Schlaftimer",pl_off:"Aus",pl_ws:"Worterkennung (ca.)",pl_min:"Min.",pl_idle:"Vers wählen und abspielen",pl_repeat_now:"Jetzt nachsprechen…",
+tj_title:"Tadschwid-Regeln",tj_intro:"Drücke «Fokus», um eine Regel im Mushaf hervorzuheben, oder tippe auf einen farbigen Buchstaben in einem Vers, um die Erklärung zu lesen.",tj_all:"Alle",tj_focus:"Im Mushaf fokussieren",
+c_noon:"Nun sakin und Tanwin",c_meem:"Mim sakin",c_madd:"Madd",c_qal:"Qalqala",c_gh:"Ghunna",c_idg:"Idgham",c_sil:"Stumme Buchstaben",
+m_rule:"Regel",m_letters:"Betroffene Buchstaben",m_word:"Wort",m_tr:"Bedeutung",m_tl:"Aussprache",m_root:"Wurzel und Grammatik",m_corpus:"Morphologische Analyse öffnen",m_count:"Verse mit diesem Wort (Textsuche)",m_listen:"Anhören",m_tafsir:"Tafsir",m_copy:"Kopieren",m_share:"Teilen",m_loading:"Wird geladen…",m_noinfo:"Informationen konnten nicht geladen werden (Verbindung prüfen).",
+du_title:"Gebetswand",du_intro:"Wenn dir dieses Werk genützt hat, bete bitte für seinen Gestalter und Entwickler und seine Eltern.",du_name:"Dein Name (oder leer lassen: Wohltäter)",du_country:"Dein Land (optional)",du_text:"Schreibe hier dein Gebet…",du_send:"Gebet senden",du_total:"Gebete insgesamt",du_amen:"Amin",du_owner:"Entwickler-Bereich",du_json:"JSON exportieren",du_txt:"Text exportieren",du_copy:"Alles kopieren",du_empty:"Sei der Erste, der betet.",du_sent:"Möge Allah es dir vergelten, dein Gebet wurde hinzugefügt.",du_pass:"Entwickler-Passwort eingeben",du_wrong:"Falsches Passwort.",du_anon:"Wohltäter",
+du_presets:["O Allah, mache dieses Werk zu einer fortwährenden Wohltat für Mohammed Qasim Al-Aboud und seine Eltern","Möge Allah dein Wissen und Wirken segnen und die Umma durch dich nützen","Ich bitte Allah, dir das höchste Paradies ohne Abrechnung zu gewähren"],
+ab_title:"Über die Plattform und den Entwickler",ab_text:"«Sakinat Al-Mushaf» ist eine kostenlose Plattform im Dienst des Buches Allahs: Lesen, Tadschwid, Auswendiglernen und Lernen.",ab_credit:"Entworfen und entwickelt von:",ab_pray:"Wir bitten Allah, dieses Werk aufrichtig um Seinetwillen anzunehmen. Erhoffe den Lohn und bete für ihn und seine Eltern in ihrer Abwesenheit.",
+copied:"Kopiert",err_load:"Laden fehlgeschlagen. Prüfe deine Internetverbindung.",err_audio:"Audio konnte nicht abgespielt werden.",saved:"Gespeichert",imported:"Importiert",tj_none:"Tadschwid-Markierungen sind derzeit nicht verfügbar.",
+lab_title:"Auswendiglern-Labor und intelligente Wiederholung",plan_title:"Planer für Khatma und Auswendiglernen",plan_k1:"Den ganzen Koran lesen",plan_k2:"Dschuz Amma auswendig lernen",plan_k3:"Eine Sure auswendig lernen",plan_days:"Tage",plan_make:"Plan erstellen",plan_today:"Heutiges Pensum",plan_day:"Tag",plan_of:"von",plan_open:"Heutiges Pensum öffnen",plan_done:"Heutiges Pensum erledigt",plan_none:"Noch kein Plan.",plan_over:"Der Planzeitraum ist vorbei; du kannst einen neuen erstellen.",plan_clear:"Plan löschen",plan_prog:"Erledigte Tage",
+rec_title:"Rezitationstest (verdeckte Wörter)",lvl1:"Stufe 1: 25 % verdecken",lvl2:"Stufe 2: 50 % verdecken",lvl3:"Stufe 3: nur das erste Wort",lab_go:"Start",lab_reshuffle:"Erneut verdecken",lab_showall:"Alles zeigen",lab_mem:"Gelernt ✓",lab_memd:"Zum Wiederholungsplan hinzugefügt",
+rev_title:"Plan für verteilte Wiederholung",rev_due:"Heute fällig",rev_total:"Insgesamt gelernt",rev_none:"Heute keine Wiederholungen fällig.",rev_open:"Wiederholen",rev_ok:"Gewusst",rev_bad:"Vergessen",rev_next:"Nächste Wiederholung",
+dash_title:"Persönlicher Fortschritt",d_ayahs:"Gelesene Verse",d_surahs:"Abgeschlossene Suren",d_streak:"Tage in Folge",d_today:"Minuten heute",d_total:"Minuten gesamt",d_khatma:"Khatma-Fortschritt",d_week:"Letzte 7 Tage",d_hint:"Ein Vers zählt, wenn sein Audio endet, über «Als gelesen markieren» in der Mushaf-Leiste, im Versfenster oder bei der Wiederholung im Labor.",markread:"Als gelesen markieren",
+qd_title:"Koranische Bittgebete",qd_intro:"Bittgebete aus dem Heiligen Koran nach Themen geordnet, mit Audio und Wiederholung. Der Text wird beim Öffnen geladen.",qd_card:"Karte",
+cg_title:"Versekarten-Ersteller",cg_tr:"Mit Übersetzung",cg_draw:"Karte gestalten",cg_dl:"Bild herunterladen",bg1:"Smaragd",bg2:"Mushaf-Papier",bg3:"Nacht",
+riw_exp:"(experimentell)",riw_warn:"Externe Quelle: Die Verszählung kann zwischen den Riwayat abweichen; mit einem gedruckten Mushaf prüfen.",riw_none:"Derzeit ist keine Quelle für andere Riwayat verfügbar.",search_none:"Keine Ergebnisse.",i3rab:"Grammatik",sc_text:"Text",sc_tr:"Übersetzung",sc_tf:"Tafsir"};
+RT.de={h:["Hamzat al-wasl","Hamza, die am Sprechbeginn gesprochen und bei Verbindung mit dem vorigen Wort ausgelassen wird."],s:["Stummer Buchstabe","Buchstabe, der geschrieben, aber nicht gesprochen wird."],l:["Sonnen-Lam","Das Lam des Artikels wird nicht gesprochen; der folgende Sonnenbuchstabe wird verdoppelt."],n:["Natürliches Madd (2 Zählzeiten)","Dehnung um 2 Zählzeiten, ohne Hamza oder Sukun nach dem Madd-Buchstaben."],p:["Erlaubtes Madd","Getrennt: Madd am Wortende und Hamza am Anfang des nächsten (bei Hafs 4 oder 5). Pausenbedingt: 2, 4 oder 6 Zählzeiten."],m:["Notwendiges Madd (6 Zählzeiten)","Madd-Buchstabe gefolgt von einem festen Sukun; stets 6 Zählzeiten."],o:["Obligatorisches verbundenes Madd","Madd gefolgt von Hamza im selben Wort; 4 oder 5 Zählzeiten."],q:["Qalqala","Hallender Nachklang bei ق ط ب ج د mit Sukun, stärker bei der Pause."],c:["Ikhfa schafawi","Mim sakin vor Ba wird mit Ghunna verborgen."],w:["Idgham schafawi","Mim sakin vor Mim wird mit Ghunna verschmolzen."],f:["Ikhfa","Nun sakin oder Tanwin zwischen deutlich und verschmolzen mit Ghunna vor fünfzehn Buchstaben."],i:["Iqlab","Nun sakin oder Tanwin wird vor Ba zu einem verborgenen Mim mit Ghunna."],a:["Idgham mit Ghunna","Nun sakin oder Tanwin verschmilzt mit ي ن م و unter Beibehaltung der Ghunna."],u:["Idgham ohne Ghunna","Nun sakin oder Tanwin verschmilzt mit ل oder ر ohne Ghunna."],d:["Idgham mutadschanisain","Verschmelzung zweier Buchstaben mit gleichem Artikulationsort, aber unterschiedlicher Eigenschaft."],b:["Idgham mutaqaribain","Verschmelzung zweier Buchstaben mit nahem Artikulationsort oder naher Eigenschaft."],g:["Ghunna","Nasenklang bei verdoppeltem Nun und Mim, 2 Zählzeiten gehalten."]};
+
+T.id={
+home:"Beranda",quran:"Mushaf",tajweed:"Tajwid",lab:"Lab Hafalan",dash:"Kemajuan Saya",qd:"Doa-doa Qurani",cards:"Kartu Ayat",duaa:"Dinding Doa",about:"Tentang",search:"Cari: kata, 2:255, atau nama surah…",goto:"Pergi ke",
+hero_sub:"Platform lengkap untuk membaca Al-Qur'an, belajar Tajwid, dan menghafal",start:"Mulai membaca",resume:"Lanjutkan dari terakhir",
+f1t:"Mushaf Interaktif",f1d:"Teks Utsmani lengkap dengan harakat: tampilan halaman, ayat per ayat, atau studi.",
+f2t:"Warna Tajwid",f2d:"Hukum berwarna; ketuk huruf berwarna untuk mengetahui hukum dan sebabnya.",
+f3t:"Bacaan dan Hafalan",f3d:"Banyak qari, ulang ayat dan rentang, jeda dan ulang, kecepatan dan timer tidur.",
+f4t:"Kamus Instan",f4d:"Ketuk kata untuk arti, pelafalan, dan tautan akar kata/nahwu.",
+f5t:"Sembilan Bahasa",f5d:"Antarmuka sembilan bahasa dengan transliterasi dan terjemahan.",
+f6t:"Dinding Doa",f6d:"Tinggalkan doa yang tulus dan bagikan pahalanya.",
+kind_surah:"Surah",kind_juz:"Juz",kind_hizb:"Hizb",kind_quarter:"Rubu'",kind_page:"Halaman",v_page:"Tampilan Mushaf",v_cards:"Kartu ayat",v_study:"Tampilan studi",
+prev:"Sebelumnya",next:"Berikutnya",juz:"Juz",page:"Halaman",quarter:"Rubu'",ayat:"ayat",meccan:"Makkiyah",medinan:"Madaniyah",nuzul:"Urutan turun",
+tb_tj:"Tajwid",tb_quiz:"Kuis",tb_zen:"Zen",tb_tl:"Translit.",tb_tr:"Terjemahan",tb_done:"Tandai sudah dibaca",
+settings:"Pengaturan",s_script:"Tulisan",uth:"Utsmani",nsk:"Naskh",s_riw:"Riwayat bacaan",hafs:"Hafs dari Ashim",s_tr:"Terjemahan",s_tf:"Tafsir",export:"Ekspor data",import:"Impor",reset:"Atur ulang",fav:"Penanda",noFav:"Belum ada ayat tersimpan.",
+pl_studio:"Studio",pl_from:"Dari ayat",pl_to:"Sampai ayat",pl_rep:"Ulangi ayat",pl_inf:"Tanpa batas",pl_loop:"Ulangi rentang",pl_gap:"Jeda dan ulang",pl_speed:"Kecepatan",pl_sleep:"Timer tidur",pl_off:"Mati",pl_ws:"Pelacakan kata (perkiraan)",pl_min:"mnt",pl_idle:"Pilih ayat lalu putar",pl_repeat_now:"Ulangi sekarang…",
+tj_title:"Hukum Tajwid",tj_intro:"Tekan «Fokus» untuk menyorot satu hukum di Mushaf, atau ketuk huruf berwarna pada ayat untuk membaca penjelasannya.",tj_all:"Semua",tj_focus:"Fokus di Mushaf",
+c_noon:"Nun sukun dan tanwin",c_meem:"Mim sukun",c_madd:"Mad",c_qal:"Qalqalah",c_gh:"Ghunnah",c_idg:"Idgham",c_sil:"Huruf tak dibaca",
+m_rule:"Hukum",m_letters:"Huruf terkait",m_word:"Kata",m_tr:"Arti",m_tl:"Pelafalan",m_root:"Akar kata dan nahwu",m_corpus:"Buka analisis morfologi",m_count:"Ayat yang memuatnya (pencarian teks)",m_listen:"Dengarkan",m_tafsir:"Tafsir",m_copy:"Salin",m_share:"Bagikan",m_loading:"Memuat…",m_noinfo:"Informasi tidak dapat diambil (periksa koneksi).",
+du_title:"Dinding Doa",du_intro:"Jika karya ini bermanfaat bagimu, doakanlah perancang dan pengembangnya serta kedua orang tuanya.",du_name:"Namamu (atau kosongkan: Hamba Allah)",du_country:"Negaramu (opsional)",du_text:"Tulis doamu di sini…",du_send:"Kirim doa",du_total:"Total doa",du_amen:"Aamiin",du_owner:"Panel pengembang",du_json:"Ekspor JSON",du_txt:"Ekspor teks",du_copy:"Salin semua",du_empty:"Jadilah yang pertama berdoa.",du_sent:"Jazakumullahu khairan, doamu telah ditambahkan.",du_pass:"Masukkan kata sandi pengembang",du_wrong:"Kata sandi salah.",du_anon:"Hamba Allah",
+du_presets:["Ya Allah, jadikan karya ini amal jariyah bagi Mohammed Qasim Al-Aboud dan kedua orang tuanya","Semoga Allah memberkahi ilmu dan amalmu serta memberi manfaat bagi umat melaluimu","Aku memohon kepada Allah agar memberimu Firdaus yang tertinggi tanpa hisab"],
+ab_title:"Tentang platform dan pengembang",ab_text:"«Sakinat Al-Mushaf» adalah platform gratis untuk melayani Kitab Allah: membaca, tajwid, menghafal, dan belajar.",ab_credit:"Dirancang dan dikembangkan oleh:",ab_pray:"Kami memohon kepada Allah agar menerima karya ini dengan ikhlas karena-Nya. Harapkanlah pahalanya dan doakan dia serta kedua orang tuanya tanpa sepengetahuannya.",
+copied:"Tersalin",err_load:"Gagal memuat. Periksa koneksi internetmu.",err_audio:"Audio tidak dapat diputar.",saved:"Tersimpan",imported:"Berhasil diimpor",tj_none:"Tanda tajwid belum tersedia saat ini.",
+lab_title:"Lab Hafalan dan Murajaah Cerdas",plan_title:"Perencana khatam dan hafalan",plan_k1:"Baca seluruh Al-Qur'an",plan_k2:"Hafal Juz Amma",plan_k3:"Hafal satu surah",plan_days:"Hari",plan_make:"Buat rencana",plan_today:"Target hari ini",plan_day:"Hari",plan_of:"dari",plan_open:"Buka target hari ini",plan_done:"Target hari ini selesai",plan_none:"Belum ada rencana.",plan_over:"Masa rencana telah berakhir; kamu dapat membuat yang baru.",plan_clear:"Hapus rencana",plan_prog:"Hari selesai",
+rec_title:"Uji hafalan (kata disembunyikan)",lvl1:"Level 1: sembunyikan 25%",lvl2:"Level 2: sembunyikan 50%",lvl3:"Level 3: hanya kata pertama",lab_go:"Mulai",lab_reshuffle:"Sembunyikan lagi",lab_showall:"Tampilkan semua",lab_mem:"Sudah hafal ✓",lab_memd:"Ditambahkan ke jadwal murajaah",
+rev_title:"Jadwal murajaah berjeda",rev_due:"Jatuh tempo hari ini",rev_total:"Total hafalan",rev_none:"Tidak ada murajaah hari ini.",rev_open:"Murajaah",rev_ok:"Ingat",rev_bad:"Lupa",rev_next:"Murajaah berikutnya",
+dash_title:"Kemajuan pribadi",d_ayahs:"Ayat dibaca",d_surahs:"Surah selesai",d_streak:"Hari berturut-turut",d_today:"Menit hari ini",d_total:"Total menit",d_khatma:"Kemajuan khatam",d_week:"7 hari terakhir",d_hint:"Ayat dihitung saat audionya selesai, lewat tombol «Tandai sudah dibaca» di bilah Mushaf, dari jendela ayat, atau saat diulang di lab.",markread:"Tandai sudah dibaca",
+qd_title:"Doa-doa Qurani",qd_intro:"Doa dari Al-Qur'an berdasarkan topik, dengan audio dan pengulangan. Teks diambil dari sumber saat dibuka.",qd_card:"Kartu",
+cg_title:"Pembuat kartu ayat",cg_tr:"Dengan terjemahan",cg_draw:"Desain kartu",cg_dl:"Unduh gambar",bg1:"Zamrud",bg2:"Kertas Mushaf",bg3:"Malam",
+riw_exp:"(eksperimental)",riw_warn:"Sumber eksternal: penomoran ayat dapat berbeda antarriwayat; periksa dengan mushaf cetak.",riw_none:"Saat ini belum ada sumber untuk riwayat lain.",search_none:"Tidak ada hasil.",i3rab:"Nahwu",sc_text:"Teks",sc_tr:"Terjemahan",sc_tf:"Tafsir"};
+RT.id={h:["Hamzah washal","Hamzah yang dibaca saat memulai bacaan dan gugur saat bersambung dengan kata sebelumnya."],s:["Huruf tak dibaca","Huruf yang ditulis tetapi tidak dilafalkan."],l:["Lam syamsiyah","Lam ta'rif tidak dibaca; huruf syamsiyah sesudahnya dibaca bertasydid."],n:["Mad thabi'i (2 harakat)","Panjang 2 harakat, tanpa hamzah atau sukun setelah huruf mad."],p:["Mad jaiz","Munfashil: mad di akhir kata dan hamzah di awal kata berikutnya (4 atau 5 harakat pada Hafs). 'Aridh lissukun: 2, 4, atau 6 harakat saat waqaf."],m:["Mad lazim (6 harakat)","Huruf mad diikuti sukun asli yang tetap; selalu 6 harakat."],o:["Mad wajib muttashil","Mad diikuti hamzah dalam satu kata; 4 atau 5 harakat."],q:["Qalqalah","Pantulan bunyi pada ق ط ب ج د yang sukun, lebih kuat saat waqaf."],c:["Ikhfa syafawi","Mim sukun bertemu ba disamarkan dengan ghunnah."],w:["Idgham syafawi","Mim sukun bertemu mim dilebur dengan ghunnah."],f:["Ikhfa","Nun sukun atau tanwin dibaca antara jelas dan lebur dengan ghunnah pada lima belas huruf."],i:["Iqlab","Nun sukun atau tanwin berubah menjadi mim samar bertemu ba, dengan ghunnah."],a:["Idgham bighunnah","Nun sukun atau tanwin melebur ke ي ن م و dengan tetap berghunnah."],u:["Idgham bilaghunnah","Nun sukun atau tanwin melebur ke ل atau ر tanpa ghunnah."],d:["Idgham mutajanisain","Peleburan dua huruf yang sama makhraj tetapi berbeda sifat."],b:["Idgham mutaqaribain","Peleburan dua huruf yang berdekatan makhraj atau sifatnya."],g:["Ghunnah","Suara sengau pada nun dan mim bertasydid, ditahan 2 harakat."]};
+
+T.ur={
+home:"ہوم",quran:"مصحف",tajweed:"تجوید",lab:"حفظ لیب",dash:"میری پیش رفت",qd:"قرآنی دعائیں",cards:"آیات کارڈ",duaa:"دعاؤں کی دیوار",about:"تعارف",search:"تلاش: لفظ، 2:255 یا سورت کا نام…",goto:"جائیں",
+hero_sub:"قرآنِ کریم پڑھنے، تجوید سیکھنے اور حفظ کرنے کا مکمل پلیٹ فارم",start:"پڑھنا شروع کریں",resume:"جہاں چھوڑا تھا وہیں سے جاری رکھیں",
+f1t:"انٹرایکٹو مصحف",f1d:"اعراب کے ساتھ مکمل عثمانی رسم الخط: صفحہ وار، آیت بہ آیت یا مطالعاتی منظر۔",
+f2t:"تجوید کے رنگ",f2d:"رنگین احکام؛ رنگین حرف کو چھو کر حکم اور اس کی وجہ جانیں۔",
+f3t:"تلاوت اور حفظ",f3d:"متعدد قاری، آیت اور حصے کی تکرار، رک کر دہرانا، رفتار اور سلیپ ٹائمر۔",
+f4t:"فوری لغت",f4d:"کسی لفظ کو چھوئیں: معنی، تلفظ اور مادہ/نحو کے روابط۔",
+f5t:"نو زبانیں",f5d:"نو زبانوں میں انٹرفیس، لاطینی تلفظ اور تراجم کے ساتھ۔",
+f6t:"دعاؤں کی دیوار",f6d:"ایک مخلصانہ دعا چھوڑیں اور اجر میں شریک ہوں۔",
+kind_surah:"سورت",kind_juz:"پارہ",kind_hizb:"حزب",kind_quarter:"ربع",kind_page:"صفحہ",v_page:"مصحفی منظر",v_cards:"آیات کارڈ",v_study:"مطالعاتی منظر",
+prev:"پچھلا",next:"اگلا",juz:"پارہ",page:"صفحہ",quarter:"ربع",ayat:"آیات",meccan:"مکی",medinan:"مدنی",nuzul:"ترتیبِ نزول",
+tb_tj:"تجوید",tb_quiz:"امتحان",tb_zen:"یکسوئی",tb_tl:"تلفظ",tb_tr:"ترجمہ",tb_done:"پڑھا ہوا نشان زد کریں",
+settings:"ترتیبات",s_script:"رسم الخط",uth:"عثمانی",nsk:"نسخ",s_riw:"روایت",hafs:"حفص عن عاصم",s_tr:"ترجمہ",s_tf:"تفسیر",export:"ڈیٹا برآمد کریں",import:"درآمد کریں",reset:"ری سیٹ",fav:"نشان زدہ",noFav:"کوئی محفوظ آیت نہیں۔",
+pl_studio:"اسٹوڈیو",pl_from:"آیت سے",pl_to:"آیت تک",pl_rep:"آیت دہرائیں",pl_inf:"لامحدود",pl_loop:"حصہ دہرائیں",pl_gap:"رک کر دہرائیں",pl_speed:"رفتار",pl_sleep:"سلیپ ٹائمر",pl_off:"بند",pl_ws:"الفاظ کی پیروی (تقریبی)",pl_min:"منٹ",pl_idle:"آیت منتخب کر کے چلائیں",pl_repeat_now:"اب دہرائیں…",
+tj_title:"احکامِ تجوید",tj_intro:"مصحف میں کسی حکم کو نمایاں کرنے کے لیے «توجہ» دبائیں، یا آیت میں رنگین حرف کو چھو کر وضاحت پڑھیں۔",tj_all:"سب",tj_focus:"مصحف میں نمایاں کریں",
+c_noon:"نون ساکن اور تنوین",c_meem:"میم ساکن",c_madd:"مد",c_qal:"قلقلہ",c_gh:"غنہ",c_idg:"ادغام",c_sil:"نہ پڑھے جانے والے حروف",
+m_rule:"حکم",m_letters:"متاثرہ حروف",m_word:"لفظ",m_tr:"معنی",m_tl:"تلفظ",m_root:"مادہ اور نحو",m_corpus:"صرفی تجزیہ کھولیں",m_count:"جن آیات میں آیا ہے (متنی تلاش)",m_listen:"سنیں",m_tafsir:"تفسیر",m_copy:"کاپی",m_share:"شیئر",m_loading:"لوڈ ہو رہا ہے…",m_noinfo:"معلومات حاصل نہ ہو سکیں (کنکشن چیک کریں)۔",
+du_title:"دعاؤں کی دیوار",du_intro:"اگر اس کام سے آپ کو فائدہ ہوا تو اس کے ڈیزائنر و ڈویلپر اور اس کے والدین کے لیے دعا کریں۔",du_name:"آپ کا نام (یا خالی چھوڑیں: خیر خواہ)",du_country:"آپ کا ملک (اختیاری)",du_text:"اپنی دعا یہاں لکھیں…",du_send:"دعا بھیجیں",du_total:"کل دعائیں",du_amen:"آمین",du_owner:"ڈویلپر پینل",du_json:"JSON برآمد کریں",du_txt:"متن برآمد کریں",du_copy:"سب کاپی کریں",du_empty:"سب سے پہلے دعا کرنے والے بنیں۔",du_sent:"جزاکم اللہ خیراً، آپ کی دعا شامل ہو گئی۔",du_pass:"ڈویلپر کا پاس ورڈ درج کریں",du_wrong:"پاس ورڈ غلط ہے۔",du_anon:"خیر خواہ",
+du_presets:["اے اللہ! اس کام کو Mohammed Qasim Al-Aboud اور ان کے والدین کے لیے صدقۂ جاریہ بنا دے","اللہ آپ کے علم و عمل میں برکت دے اور آپ کے ذریعے امت کو نفع پہنچائے","میں اللہ سے دعا کرتا ہوں کہ آپ کو بغیر حساب فردوسِ اعلیٰ عطا فرمائے"],
+ab_title:"پلیٹ فارم اور ڈویلپر کے بارے میں",ab_text:"«سكينة المصحف» کتابُ اللہ کی خدمت کے لیے ایک مفت پلیٹ فارم ہے: تلاوت، تجوید، حفظ اور تعلیم۔",ab_credit:"ڈیزائن اور ڈیولپمنٹ:",ab_pray:"ہم اللہ سے دعا کرتے ہیں کہ اس کام کو خالص اپنی رضا کے لیے قبول فرمائے۔ اجر کی نیت رکھیں اور ان کے اور ان کے والدین کے لیے غائبانہ دعا کریں۔",
+copied:"کاپی ہو گیا",err_load:"لوڈ نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کریں۔",err_audio:"آڈیو نہیں چل سکی۔",saved:"محفوظ ہو گیا",imported:"درآمد ہو گیا",tj_none:"تجوید کی علامات فی الحال دستیاب نہیں۔",
+lab_title:"حفظ لیب اور ذہین دہرائی",plan_title:"ختم اور حفظ کا منصوبہ ساز",plan_k1:"پورا قرآن پڑھنا",plan_k2:"پارہ عم حفظ کرنا",plan_k3:"ایک سورت حفظ کرنا",plan_days:"دن",plan_make:"منصوبہ بنائیں",plan_today:"آج کا حصہ",plan_day:"دن",plan_of:"از",plan_open:"آج کا حصہ کھولیں",plan_done:"آج کا حصہ مکمل",plan_none:"ابھی کوئی منصوبہ نہیں۔",plan_over:"منصوبے کی مدت ختم ہو گئی؛ آپ نیا بنا سکتے ہیں۔",plan_clear:"منصوبہ حذف کریں",plan_prog:"مکمل دن",
+rec_title:"سنانے کی مشق (الفاظ چھپائیں)",lvl1:"درجہ 1: 25٪ چھپائیں",lvl2:"درجہ 2: 50٪ چھپائیں",lvl3:"درجہ 3: صرف پہلا لفظ",lab_go:"شروع کریں",lab_reshuffle:"دوبارہ چھپائیں",lab_showall:"سب دکھائیں",lab_mem:"یاد ہو گئی ✓",lab_memd:"دہرائی کے شیڈول میں شامل",
+rev_title:"وقفے وقفے سے دہرائی کا شیڈول",rev_due:"آج کی دہرائی",rev_total:"کل حفظ",rev_none:"آج کوئی دہرائی نہیں۔",rev_open:"دہرائیں",rev_ok:"یاد تھی",rev_bad:"بھول گیا",rev_next:"اگلی دہرائی",
+dash_title:"ذاتی پیش رفت",d_ayahs:"پڑھی گئی آیات",d_surahs:"مکمل سورتیں",d_streak:"مسلسل دن",d_today:"آج کے منٹ",d_total:"کل منٹ",d_khatma:"ختم کی پیش رفت",d_week:"آخری 7 دن",d_hint:"آیت اس وقت شمار ہوتی ہے جب اس کی آڈیو مکمل ہو، یا مصحف بار کے «پڑھا ہوا نشان زد کریں» بٹن سے، یا آیت کی ونڈو سے، یا لیب میں دہرانے پر۔",markread:"پڑھا ہوا نشان زد کریں",
+qd_title:"قرآنی دعائیں",qd_intro:"قرآنِ کریم کی دعائیں موضوع کے لحاظ سے، آڈیو اور تکرار کے ساتھ۔ متن کھلنے پر ماخذ سے لیا جاتا ہے۔",qd_card:"کارڈ",
+cg_title:"آیات کارڈ ساز",cg_tr:"ترجمے کے ساتھ",cg_draw:"کارڈ بنائیں",cg_dl:"تصویر ڈاؤن لوڈ کریں",bg1:"زمردی",bg2:"مصحف کا کاغذ",bg3:"رات",
+riw_exp:"(تجرباتی)",riw_warn:"بیرونی ماخذ: روایات میں آیات کی گنتی مختلف ہو سکتی ہے؛ مطبوعہ مصحف سے تصدیق کریں۔",riw_none:"فی الحال دیگر روایات کا کوئی ماخذ دستیاب نہیں۔",search_none:"کوئی نتیجہ نہیں۔",i3rab:"نحو",sc_text:"متن",sc_tr:"ترجمہ",sc_tf:"تفسیر"};
+RT.ur={h:["ہمزۂ وصل","وہ ہمزہ جو کلام کے آغاز میں پڑھا جاتا ہے اور پچھلے لفظ سے ملانے پر ساقط ہو جاتا ہے۔"],s:["نہ پڑھا جانے والا حرف","جو حرف لکھا جاتا ہے مگر پڑھا نہیں جاتا۔"],l:["لامِ شمسی","لامِ تعریف نہیں پڑھا جاتا اور اس کے بعد والے شمسی حرف پر تشدید ہوتی ہے۔"],n:["مدِ طبعی (دو حرکات)","دو حرکات کے برابر مد، مدّ کے حرف کے بعد ہمزہ یا سکون کے بغیر۔"],p:["مدِ جائز","منفصل: لفظ کے آخر میں مد اور اگلے کے شروع میں ہمزہ (حفص میں 4 یا 5 حرکات)۔ عارض للسکون: وقف پر 2، 4 یا 6 حرکات۔"],m:["مدِ لازم (چھ حرکات)","مد کے حرف کے بعد اصلی لازمی سکون؛ ہمیشہ چھ حرکات۔"],o:["مدِ واجب متصل","ایک ہی لفظ میں مد کے بعد ہمزہ؛ 4 یا 5 حرکات۔"],q:["قلقلہ","ق ط ب ج د ساکن ہوں تو آواز میں اچھال، وقف پر زیادہ۔"],c:["اخفائے شفوی","میم ساکن کے بعد باء آئے تو غنہ کے ساتھ چھپا کر پڑھا جاتا ہے۔"],w:["ادغامِ شفوی","میم ساکن کے بعد میم آئے تو غنہ کے ساتھ ملا دیا جاتا ہے۔"],f:["اخفاء","نون ساکن یا تنوین پندرہ حروف سے پہلے غنہ کے ساتھ اظہار اور ادغام کے بیچ پڑھا جاتا ہے۔"],i:["اقلاب","نون ساکن یا تنوین باء سے پہلے مخفی میم میں بدل جاتا ہے، غنہ کے ساتھ۔"],a:["ادغام بغنہ","نون ساکن یا تنوین ی ن م و میں غنہ باقی رکھتے ہوئے مدغم ہو جاتا ہے۔"],u:["ادغام بلا غنہ","نون ساکن یا تنوین ل یا ر میں بغیر غنہ کے مدغم ہو جاتا ہے۔"],d:["ادغامِ متجانسین","ایسے دو حروف کا ادغام جن کا مخرج ایک اور صفت مختلف ہو۔"],b:["ادغامِ متقاربین","ایسے دو حروف کا ادغام جو مخرج یا صفت میں قریب ہوں۔"],g:["غنہ","مشدد نون اور میم میں ناک سے نکلنے والی آواز، دو حرکات تک۔"]};
+
+T.ru={
+home:"Главная",quran:"Мусхаф",tajweed:"Таджвид",lab:"Лаборатория заучивания",dash:"Мой прогресс",qd:"Коранические мольбы",cards:"Карточки аятов",duaa:"Стена дуа",about:"О проекте",search:"Поиск: слово, 2:255 или название суры…",goto:"Перейти",
+hero_sub:"Полная платформа для чтения Священного Корана, изучения таджвида и заучивания",start:"Начать чтение",resume:"Продолжить с места остановки",
+f1t:"Интерактивный мусхаф",f1d:"Полный османский текст с огласовками: постраничный режим, по аятам и режим изучения.",
+f2t:"Цвета таджвида",f2d:"Правила в цвете; коснитесь цветной буквы, чтобы узнать правило и его причину.",
+f3t:"Чтение и заучивание",f3d:"Много чтецов, повтор аята и отрывка, пауза и повтор, скорость и таймер сна.",
+f4t:"Мгновенный словарь",f4d:"Коснитесь слова: значение, произношение и ссылки на корень и грамматику.",
+f5t:"Девять языков",f5d:"Интерфейс на девяти языках с транслитерацией и переводами.",
+f6t:"Стена дуа",f6d:"Оставьте искреннюю мольбу и разделите награду.",
+kind_surah:"Сура",kind_juz:"Джуз",kind_hizb:"Хизб",kind_quarter:"Четверть",kind_page:"Страница",v_page:"Вид мусхафа",v_cards:"Карточки аятов",v_study:"Режим изучения",
+prev:"Назад",next:"Далее",juz:"Джуз",page:"Страница",quarter:"Четверть",ayat:"аятов",meccan:"Мекканская",medinan:"Мединская",nuzul:"Порядок ниспослания",
+tb_tj:"Таджвид",tb_quiz:"Тест",tb_zen:"Дзен",tb_tl:"Трансл.",tb_tr:"Перевод",tb_done:"Отметить прочитанным",
+settings:"Настройки",s_script:"Письмо",uth:"Османское",nsk:"Насх",s_riw:"Риваят",hafs:"Хафс от Асима",s_tr:"Перевод",s_tf:"Тафсир",export:"Экспорт данных",import:"Импорт",reset:"Сбросить",fav:"Закладки",noFav:"Нет сохранённых аятов.",
+pl_studio:"Студия",pl_from:"С аята",pl_to:"По аят",pl_rep:"Повтор аята",pl_inf:"Бесконечно",pl_loop:"Повтор отрывка",pl_gap:"Пауза и повтор",pl_speed:"Скорость",pl_sleep:"Таймер сна",pl_off:"Выкл.",pl_ws:"Слежение за словами (прибл.)",pl_min:"мин",pl_idle:"Выберите аят и запустите",pl_repeat_now:"Повторяйте сейчас…",
+tj_title:"Правила таджвида",tj_intro:"Нажмите «Фокус», чтобы выделить одно правило в мусхафе, или коснитесь цветной буквы в аяте, чтобы прочитать объяснение.",tj_all:"Все",tj_focus:"Выделить в мусхафе",
+c_noon:"Нун сакин и танвин",c_meem:"Мим сакин",c_madd:"Мадд",c_qal:"Калькаля",c_gh:"Гунна",c_idg:"Идгам",c_sil:"Непроизносимые буквы",
+m_rule:"Правило",m_letters:"Затронутые буквы",m_word:"Слово",m_tr:"Значение",m_tl:"Произношение",m_root:"Корень и грамматика",m_corpus:"Открыть морфологический разбор",m_count:"Аяты с этим словом (текстовый поиск)",m_listen:"Слушать",m_tafsir:"Тафсир",m_copy:"Копировать",m_share:"Поделиться",m_loading:"Загрузка…",m_noinfo:"Не удалось получить сведения (проверьте соединение).",
+du_title:"Стена дуа",du_intro:"Если эта работа принесла вам пользу, помолитесь за её создателя и разработчика и за его родителей.",du_name:"Ваше имя (или оставьте пустым: Доброжелатель)",du_country:"Ваша страна (необязательно)",du_text:"Напишите здесь свою мольбу…",du_send:"Отправить дуа",du_total:"Всего дуа",du_amen:"Аминь",du_owner:"Панель разработчика",du_json:"Экспорт JSON",du_txt:"Экспорт текста",du_copy:"Копировать всё",du_empty:"Будьте первым, кто помолится.",du_sent:"Да воздаст вам Аллах благом, ваше дуа добавлено.",du_pass:"Введите пароль разработчика",du_wrong:"Неверный пароль.",du_anon:"Доброжелатель",
+du_presets:["О Аллах, сделай эту работу непрерывной милостыней для Mohammed Qasim Al-Aboud и его родителей","Да благословит Аллах твои знания и дела и да принесёт Он пользу общине через тебя","Прошу Аллаха даровать тебе высший Фирдаус без расчёта"],
+ab_title:"О платформе и разработчике",ab_text:"«Sakinat Al-Mushaf» — бесплатная платформа на служении Книге Аллаха: чтение, таджвид, заучивание и обучение.",ab_credit:"Дизайн и разработка:",ab_pray:"Мы просим Аллаха принять эту работу искренне ради Него. Надейтесь на награду и молитесь за него и его родителей заочно.",
+copied:"Скопировано",err_load:"Не удалось загрузить. Проверьте подключение к интернету.",err_audio:"Не удалось воспроизвести аудио.",saved:"Сохранено",imported:"Импортировано",tj_none:"Отметки таджвида сейчас недоступны.",
+lab_title:"Лаборатория заучивания и умное повторение",plan_title:"Планировщик хатма и заучивания",plan_k1:"Прочитать весь Коран",plan_k2:"Выучить джуз Амма",plan_k3:"Выучить суру",plan_days:"Дней",plan_make:"Составить план",plan_today:"Урок на сегодня",plan_day:"День",plan_of:"из",plan_open:"Открыть урок на сегодня",plan_done:"Урок на сегодня выполнен",plan_none:"План пока не создан.",plan_over:"Срок плана истёк; можно создать новый.",plan_clear:"Удалить план",plan_prog:"Выполнено дней",
+rec_title:"Проверка по памяти (скрытые слова)",lvl1:"Уровень 1: скрыть 25%",lvl2:"Уровень 2: скрыть 50%",lvl3:"Уровень 3: только первое слово",lab_go:"Начать",lab_reshuffle:"Скрыть заново",lab_showall:"Показать всё",lab_mem:"Выучено ✓",lab_memd:"Добавлено в график повторений",
+rev_title:"График интервального повторения",rev_due:"К повторению сегодня",rev_total:"Всего выучено",rev_none:"Сегодня повторений нет.",rev_open:"Повторить",rev_ok:"Вспомнил",rev_bad:"Забыл",rev_next:"Следующее повторение",
+dash_title:"Личный прогресс",d_ayahs:"Прочитано аятов",d_surahs:"Завершено сур",d_streak:"Дней подряд",d_today:"Минут сегодня",d_total:"Всего минут",d_khatma:"Прогресс хатма",d_week:"Последние 7 дней",d_hint:"Аят засчитывается по окончании его аудио, кнопкой «Отметить прочитанным» на панели мусхафа, из окна аята или при повторении в лаборатории.",markread:"Отметить прочитанным",
+qd_title:"Коранические мольбы",qd_intro:"Мольбы из Священного Корана по темам, с аудио и повтором. Текст загружается из источника при открытии.",qd_card:"Карточка",
+cg_title:"Создатель карточек аятов",cg_tr:"С переводом",cg_draw:"Создать карточку",cg_dl:"Скачать изображение",bg1:"Изумруд",bg2:"Бумага мусхафа",bg3:"Ночь",
+riw_exp:"(экспериментально)",riw_warn:"Внешний источник: нумерация аятов может различаться между риваятами; сверяйтесь с печатным мусхафом.",riw_none:"Сейчас нет источника для других риваятов.",search_none:"Ничего не найдено.",i3rab:"Грамматика",sc_text:"Текст",sc_tr:"Перевод",sc_tf:"Тафсир"};
+RT.ru={h:["Хамзат аль-васль","Хамза, произносимая в начале речи и опускаемая при слиянии с предыдущим словом."],s:["Непроизносимая буква","Буква, которая пишется, но не произносится."],l:["Солнечный лям","Лям артикля не произносится; следующая за ним солнечная буква удваивается."],n:["Естественный мадд (2 меры)","Удлинение на 2 меры без хамзы и сукуна после буквы мадда."],p:["Допустимый мадд","Отделённый: мадд в конце слова и хамза в начале следующего (4 или 5 мер у Хафса). Вследствие остановки: 2, 4 или 6 мер."],m:["Обязательный мадд (6 мер)","Буква мадда, за которой следует постоянный сукун; всегда 6 мер."],o:["Обязательный соединённый мадд","Мадд, за которым в том же слове идёт хамза; 4 или 5 мер."],q:["Калькаля","Звонкий отскок на ق ط ب ج د с сукуном, сильнее при остановке."],c:["Ихфа шафавия","Мим сакин перед ба скрывается с гунной."],w:["Идгам шафавия","Мим сакин перед мимом сливается с ним с гунной."],f:["Ихфа","Нун сакин или танвин произносится между чётким звуком и слиянием с гунной перед пятнадцатью буквами."],i:["Икляб","Нун сакин или танвин перед ба превращается в скрытый мим с гунной."],a:["Идгам с гунной","Нун сакин или танвин сливается с ي ن م و, сохраняя гунну."],u:["Идгам без гунны","Нун сакин или танвин сливается с ل или ر без гунны."],d:["Идгам мутаджанисайн","Слияние двух букв с одним местом образования, но разными свойствами."],b:["Идгам мутакарибайн","Слияние двух букв, близких по месту образования или свойствам."],g:["Гунна","Носовой звук удвоенных нуна и мима, длящийся 2 меры."]};
+
+/* ====== الأكاديمية والمخارج والاختبار والقاعدة النورانية ====== */
+Object.assign(T.ar,{acad:'أكاديمية التجويد',noor:'القاعدة النورانية',
+ac_title:'أكاديمية التجويد الشاملة',ac_t1:'الدروس',ac_t2:'خريطة المخارج',ac_t3:'اختبار التجويد',ac_lv1:'المستوى التمهيدي',ac_lv2:'المستوى المتوسط',ac_lv3:'المستوى المتقدم',ac_ex:'مثال',ac_map_go:'افتح خريطة المخارج',ac_note:'الدروس متاحة بالعربية والإنجليزية. التجويد يُؤخذ بالتلقي والمشافهة من مقرئ متقن، وهذه الدروس معينة لا بديلة.',
+mp_title:'خريطة مخارج الحروف التفاعلية',mp_note:'رسم تخطيطي توضيحي وليس تشريحياً دقيقاً. انقر على نقطة أو على اسم المخرج.',mp_jawf:'الجوف',mp_halq:'الحلق',mp_lisan:'اللسان',mp_shafa:'الشفتان',mp_khay:'الخيشوم',mp_letters:'الحروف',mp_attrs:'صفات الحروف',mp_say:'نطق تقريبي',mp_pick:'اختر مخرجاً من الرسم أو من القائمة.',
+qz_title:'بنك اختبارات التجويد',qz_start:'ابدأ اختباراً (10 أسئلة)',qz_rule:'الحكم المطلوب',qz_all:'كل الأحكام',qz_q:'ما حكم الحرف المظلّل في الكلمة؟',qz_next:'التالي',qz_again:'اختبار جديد',qz_right:'إجابة صحيحة!',qz_wrong:'إجابة غير صحيحة.',qz_score:'نتيجتك',qz_empty:'لم تتوفر أسئلة. تحقق من الاتصال أو غيّر الحكم.',qz_note:'تُستخرج الأسئلة من تلوين المصدر الآلي، فقد تحتاج بعض المواضع إلى مراجعة معلّم.',
+noor_title:'القاعدة النورانية التفاعلية',noor_note:'النطق هنا بصوت المتصفح وهو تقريبي، وقد لا يُظهر أحكام التجويد بدقة؛ والمرجع الأصيل هو المشافهة. ولسماع القارئ الحقيقي افتح الدرس السابع.',no_tts:'ميزة النطق غير متاحة في هذا المتصفح.',no_ar_voice:'لا يتوفر صوت عربي في متصفحك؛ قد يكون النطق غير دقيق.',
+n1t:'1. الحروف الهجائية ومخارجها',n1d:'الحروف الثمانية والعشرون: انقر الحرف لسماع اسمه. ولمعرفة مخرج كل حرف افتح خريطة المخارج.',
+n2t:'2. الحركات القصيرة',n2d:'الفتحة والضمة والكسرة: حركات قصيرة تُنطق بمقدار حركة واحدة.',
+n3t:'3. حروف المد واللين',n3d:'حروف المد (ا و ي) تُمدّ حركتين، وحرفا اللين هما الواو والياء الساكنتان بعد فتح.',n3a:'حروف المد',n3b:'حروف اللين',
+n4t:'4. التنوين',n4d:'التنوين: فتحتان وضمتان وكسرتان، وينطق نوناً ساكنة في آخر الاسم.',
+n5t:'5. السكون والقلقلة',n5d:'السكون: حرف بلا حركة. وحروف القلقلة (ق ط ب ج د) يُسمع لها نبرة عند سكونها.',n5a:'السكون',n5b:'القلقلة',
+n6t:'6. الشدة مع الحركات والتنوين',n6d:'الشدة: حرفان أولهما ساكن وثانيهما متحرك.',
+n7t:'7. التدريب على قراءة آيات من جزء عمّ',n7d:'افتح السورة في عرض البطاقات؛ كل كلمة قابلة للنقر لمعرفة معناها وصوتها، ولكل آية صوت قارئ حقيقي.'});
+Object.assign(T.en,{acad:'Tajweed Academy',noor:'Noorani Qaida',
+ac_title:'Complete Tajweed Academy',ac_t1:'Lessons',ac_t2:'Articulation map',ac_t3:'Tajweed quiz',ac_lv1:'Beginner level',ac_lv2:'Intermediate level',ac_lv3:'Advanced level',ac_ex:'Example',ac_map_go:'Open articulation map',ac_note:'Lessons are available in Arabic and English. Tajweed is learned by oral transmission from a qualified teacher; these lessons are an aid, not a substitute.',
+mp_title:'Interactive articulation map',mp_note:'A schematic illustration, not an exact anatomical drawing. Click a dot or a name.',mp_jawf:'Al-Jawf (oral cavity)',mp_halq:'Al-Halq (throat)',mp_lisan:'Al-Lisan (tongue)',mp_shafa:'Ash-Shafatayn (lips)',mp_khay:'Al-Khayshum (nasal passage)',mp_letters:'Letters',mp_attrs:'Letter attributes',mp_say:'Approximate sound',mp_pick:'Pick an articulation point from the drawing or the list.',
+qz_title:'Tajweed quiz bank',qz_start:'Start a quiz (10 questions)',qz_rule:'Rule to practise',qz_all:'All rules',qz_q:'What is the rule of the highlighted letter in the word?',qz_next:'Next',qz_again:'New quiz',qz_right:'Correct!',qz_wrong:'Incorrect.',qz_score:'Your score',qz_empty:'No questions available. Check the connection or change the rule.',qz_note:'Questions come from the source’s automatic coloring, so some cases may need a teacher’s review.',
+noor_title:'Interactive Noorani Qaida',noor_note:'Sound here comes from your browser’s voice and is approximate; it may not show tajweed rules precisely. Oral learning is the real reference. For a real reciter open lesson 7.',no_tts:'Speech is not available in this browser.',no_ar_voice:'No Arabic voice found in your browser; pronunciation may be inaccurate.',
+n1t:'1. Letters and their points of articulation',n1d:'The 28 letters: tap a letter to hear its name. Open the articulation map for each letter’s point of articulation.',
+n2t:'2. Short vowels',n2d:'Fatha, damma and kasra: short vowels held for one count.',
+n3t:'3. Madd and leen letters',n3d:'Madd letters (ا و ي) are held for two counts; leen letters are waw and ya with sukun after a fatha.',n3a:'Madd letters',n3b:'Leen letters',
+n4t:'4. Tanween',n4d:'Tanween: double fatha, damma and kasra, pronounced as a silent noon at the end of a noun.',
+n5t:'5. Sukun and qalqalah',n5d:'Sukun: a letter without a vowel. The qalqalah letters (ق ط ب ج د) echo when they carry sukun.',n5a:'Sukun',n5b:'Qalqalah',
+n6t:'6. Shadda with vowels and tanween',n6d:'Shadda: two letters, the first silent and the second voweled.',
+n7t:'7. Practice reading verses from Juz Amma',n7d:'Open a surah in card view: every word is tappable for meaning and sound, and every verse has a real reciter.'});
+
+const LES=[
+{lv:1,ex:[],ar:['ما هو التجويد؟','<p>التجويد لغةً: التحسين. واصطلاحاً: إعطاء كل حرف حقَّه ومستحقَّه عند النطق به. <b>حقُّ الحرف</b>: مخرجه وصفاته اللازمة. <b>مستحقُّه</b>: الصفات العارضة كالتفخيم والترقيق والإظهار والإدغام.</p><p>فائدته صون اللسان عن اللحن في كتاب الله. واللحن نوعان: <b>جليّ</b> يغيّر الحرف أو الحركة فيختلّ اللفظ أو المعنى، و<b>خفيّ</b> كترك الغنة أو تقصير المد. ويرى كثير من أهل العلم أن الجلي محرَّم والخفي مكروه، وللتفصيل يُرجع إلى العلماء.</p>'],en:['What is Tajweed?','<p>Tajweed literally means improvement. Technically: giving every letter its <b>right</b> and its <b>due</b>. The right is its point of articulation and inherent attributes; the due is the incidental attributes such as heaviness, lightness, clear pronunciation and merging.</p><p>Its purpose is to protect the tongue from error in the Book of Allah. Errors are <b>clear</b> (changing a letter or vowel, altering the wording or meaning) or <b>subtle</b> (e.g. omitting ghunnah or shortening madd). Many scholars hold the clear error to be forbidden and the subtle one disliked; refer to scholars for details.</p>']},
+{lv:1,ex:[],map:true,ar:['مخارج الحروف','<p>للحروف خمسة مواضع عامة: <b>الجوف</b> وحروفه المد الثلاثة، <b>والحلق</b> وفيه ستة حروف، <b>واللسان</b> وفيه عشرة مخارج، <b>والشفتان</b>، <b>والخيشوم</b> للغنة. فمجموع المخارج سبعة عشر مخرجاً.</p>'],en:['Points of articulation','<p>Letters come from five general regions: <b>al-jawf</b> (the three madd letters), <b>the throat</b> (six letters), <b>the tongue</b> (ten points), <b>the lips</b>, and <b>the nasal passage</b> (ghunnah). In total there are seventeen points of articulation.</p>']},
+{lv:1,ex:[],ar:['الحركات وعلامات الضبط','<ul><li><b>الفتحة</b> ( َ ) والضمة ( ُ ) والكسرة ( ِ ): حركات قصيرة.</li><li><b>السكون</b> ( ْ ): عدم الحركة.</li><li><b>الشدة</b> ( ّ ): تضعيف الحرف، أي حرفان أولهما ساكن.</li><li><b>التنوين</b>: فتحتان ( ً ) وضمتان ( ٌ ) وكسرتان ( ٍ )، ويُنطق نوناً ساكنة في آخر الاسم.</li><li><b>المدّة</b> ( ٓ ) فوق حرف المد، والألف الصغيرة ( ٰ ) ترمز إلى ألف تُنطق وإن لم تُكتب.</li></ul>'],en:['Vowel and diacritic marks','<ul><li><b>Fatha</b> ( َ ), damma ( ُ ) and kasra ( ِ ): short vowels.</li><li><b>Sukun</b> ( ْ ): no vowel.</li><li><b>Shadda</b> ( ّ ): doubling a letter, i.e. two letters of which the first is silent.</li><li><b>Tanween</b>: double fatha ( ً ), damma ( ٌ ) and kasra ( ٍ ), pronounced as a silent noon at the end of a noun.</li><li><b>Maddah</b> ( ٓ ) over a madd letter, and the small alif ( ٰ ) marks an alif that is pronounced though not written in full.</li></ul>']},
+{lv:1,rule:'f',ex:[['1:7','','أنعمت عليهم'],['2:8','a','من يقول'],['2:5','u','من ربهم'],['2:27','i','من بعد'],['2:4','f','من قبلك']],ar:['أحكام النون الساكنة والتنوين','<p>للنون الساكنة والتنوين أربعة أحكام بحسب الحرف الذي يليهما:</p><ul><li><b>الإظهار الحلقي</b> عند حروف الحلق الستة: ء هـ ع ح غ خ.</li><li><b>الإدغام</b> عند حروف «يرملون»: بغنة عند (ي ن م و)، وبغير غنة عند (ل ر).</li><li><b>الإقلاب</b> عند الباء: تُقلب النون ميماً مخفاة مع غنة.</li><li><b>الإخفاء الحقيقي</b> عند الحروف الخمسة عشر الباقية: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ.</li></ul>'],en:['Rules of noon sakin and tanween','<p>Noon sakin and tanween have four rules depending on the letter that follows:</p><ul><li><b>Izhar (clear)</b> before the six throat letters: ء هـ ع ح غ خ.</li><li><b>Idgham (merging)</b> before the letters of «yarmaloon»: with ghunnah before (ي ن م و), without ghunnah before (ل ر).</li><li><b>Iqlab</b> before ba: the noon becomes a hidden meem with ghunnah.</li><li><b>Ikhfa</b> before the remaining fifteen letters: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ.</li></ul>']},
+{lv:1,rule:'c',ex:[['105:4','c','ترميهم بحجارة'],['2:7','','وعلى سمعهم']],ar:['أحكام الميم الساكنة','<ul><li><b>الإخفاء الشفوي</b>: إذا جاءت الباء بعد الميم الساكنة، تُخفى مع غنة.</li><li><b>الإدغام الشفوي (المتماثلين الصغير)</b>: إذا جاءت ميم بعدها، تُدغم فيها مع غنة.</li><li><b>الإظهار الشفوي</b>: عند باقي الحروف، ويُنتبه عند الواو والفاء حتى لا تُخفى.</li></ul>'],en:['Rules of meem sakin','<ul><li><b>Ikhfa shafawi</b>: before ba, the meem sakin is hidden with ghunnah.</li><li><b>Idgham shafawi</b>: before another meem it merges with ghunnah.</li><li><b>Izhar shafawi</b>: before all other letters it is pronounced clearly, taking care before waw and fa not to hide it.</li></ul>']},
+{lv:1,rule:'n',ex:[['1:2','n','العالمين']],ar:['المد الطبيعي','<p>حروف المد ثلاثة: الألف المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها. والمد الطبيعي مقداره <b>حركتان</b>، لا يقوم الحرف بدونه، ولا يأتي بعده همز ولا سكون.</p>'],en:['Natural madd','<p>There are three madd letters: alif after a fatha, waw sakin after a damma, and ya sakin after a kasra. Natural madd lasts <b>two counts</b>; the letter cannot be pronounced without it, and no hamza or sukun follows it.</p>']},
+{lv:1,rule:'q',ex:[['2:19','q','يجعلون'],['113:1','q','الفلق'],['112:1','q','أحد']],ar:['القلقلة','<p>القلقلة اضطراب في المخرج عند النطق بالحرف ساكناً حتى يُسمع له نبرة قوية. وحروفها خمسة يجمعها «قطب جد». وتكون <b>صغرى</b> إذا كان الحرف ساكناً في وسط الكلمة، و<b>كبرى</b> إذا وقفتَ على الحرف في آخر الكلمة.</p>'],en:['Qalqalah','<p>Qalqalah is a bounce at the articulation point when the letter is silent, giving a distinct echo. Its five letters are gathered in «qutbu jad» (ق ط ب ج د). It is <b>minor</b> when the silent letter is mid-word and <b>major</b> when you stop on the letter at the end of a word.</p>']},
+{lv:2,rule:'p',ex:[['2:19','o','السماء'],['66:6','','قوا أنفسكم'],['69:1','m','الحاقة'],['2:1','m','الم'],['106:3','p','البيت'],['2:8','','آمنا'],['2:255','','له ما'],['2:275','','وأمره إلى'],['25:69','','فيه مهانا']],ar:['المدود الفرعية','<p>المد الفرعي سببه همز أو سكون بعد حرف المد:</p><ul><li><b>المتصل</b>: حرف مد وبعده همز في كلمة واحدة، واجب، 4 أو 5 حركات لحفص.</li><li><b>المنفصل</b>: مد في آخر كلمة وهمز في أول التي تليها، جائز، 4 أو 5 حركات لحفص.</li><li><b>اللازم</b>: بعد حرف المد سكون أصلي، 6 حركات؛ ويكون كلمياً (مثقلاً أو مخففاً) أو حرفياً مثل «الم».</li><li><b>العارض للسكون</b>: يكون عند الوقف على حرف بعده سكون عارض، 2 أو 4 أو 6.</li><li><b>اللين</b>: واو أو ياء ساكنتان قبلهما فتح، عند الوقف: 2 أو 4 أو 6.</li><li><b>البدل</b>: همز قبل حرف المد، حركتان عند حفص.</li><li><b>الصلة</b>: هاء الضمير بين متحركين؛ صغرى حركتان، وكبرى (إذا وليها همز) 4 أو 5. وتُستثنى «فيه مهانا» في الفرقان فتُمدّ وإن سبقها ساكن.</li></ul>'],en:['Secondary madd','<p>Secondary madd is caused by a hamza or sukun after a madd letter:</p><ul><li><b>Connected (muttasil)</b>: madd letter followed by hamza in one word, obligatory, 4 or 5 counts in Hafs.</li><li><b>Separated (munfasil)</b>: madd at the end of a word and hamza at the start of the next, permissible, 4 or 5 counts in Hafs.</li><li><b>Necessary (lazim)</b>: an original sukun after the madd letter, 6 counts; word-based (heavy or light) or letter-based like «Alif Lam Meem».</li><li><b>Due to stopping (arid)</b>: when stopping on a letter after which a temporary sukun arises, 2, 4 or 6.</li><li><b>Leen</b>: waw or ya sakin after a fatha, when stopping: 2, 4 or 6.</li><li><b>Substitute (badal)</b>: hamza before the madd letter, two counts in Hafs.</li><li><b>Pronoun ha (silah)</b>: ha of the pronoun between two voweled letters; minor two counts, major (before a hamza) 4 or 5. Exception: «fihi muhana» in Al-Furqan is prolonged though preceded by a silent letter.</li></ul>']},
+{lv:2,rule:'g',ex:[],ar:['الغنة والنون والميم المشددتان','<p>الغنة صوت يخرج من الخيشوم لا عمل للسان فيه، وهي ثابتة في النون والميم. وتكون في أكمل أحوالها مع النون والميم المشددتين، ومقدارها <b>حركتان</b>. وتظهر كذلك مع الإخفاء والإدغام بغنة والإقلاب.</p>'],en:['Ghunnah and doubled noon and meem','<p>Ghunnah is a sound from the nasal passage, with no work for the tongue; it is inherent in noon and meem. It is at its fullest with doubled noon and meem, held for <b>two counts</b>. It also appears with ikhfa, idgham with ghunnah and iqlab.</p>']},
+{lv:2,rule:'d',ex:[['2:60','','اضرب بعصاك'],['2:256','d','قد تبين'],['23:93','b','قل رب']],ar:['أحكام الإدغام','<p>الإدغام: إدخال حرف ساكن في حرف متحرك بعده فيصيران حرفاً واحداً مشدداً. وينقسم بحسب الحرفين إلى:</p><ul><li><b>المتماثلان</b>: اتفقا مخرجاً وصفة، مثل «اضرب بعصاك».</li><li><b>المتجانسان</b>: اتفقا مخرجاً واختلفا صفة، مثل «قد تبين».</li><li><b>المتقاربان</b>: تقاربا مخرجاً أو صفة أو كليهما، مثل «قل رب».</li></ul>'],en:['Rules of idgham','<p>Idgham is merging a silent letter into a voweled letter after it so they become one doubled letter. By the two letters it is:</p><ul><li><b>Mutamathilayn</b>: same articulation point and attributes, e.g. «idrib bi-asaka».</li><li><b>Mutajanisayn</b>: same point, different attributes, e.g. «qad tabayyana».</li><li><b>Mutaqaribayn</b>: close in point or attributes or both, e.g. «qul rabbi».</li></ul>']},
+{lv:2,ex:[['1:1','',''],['2:214','','نصر الله']],ar:['التفخيم والترقيق','<ul><li><b>المفخّمة دائماً</b>: حروف الاستعلاء السبعة، يجمعها «خُصَّ ضَغْطٍ قِظْ»: خ ص ض غ ط ق ظ.</li><li><b>الراء</b>: تُفخَّم إذا كانت مفتوحة أو مضمومة، أو ساكنة بعد فتح أو ضم. وتُرقَّق إذا كانت مكسورة أو ساكنة بعد كسرة أصلية دون حرف استعلاء بعدها. وللتفاصيل والاستثناءات يُرجع إلى المعلّم.</li><li><b>لام لفظ الجلالة</b>: تُفخَّم بعد فتح أو ضم، وتُرقَّق بعد كسر.</li></ul>'],en:['Heavy and light letters','<ul><li><b>Always heavy</b>: the seven elevation letters gathered in «khuss dhaghtin qiz»: خ ص ض غ ط ق ظ.</li><li><b>Ra</b>: heavy when it has fatha or damma, or is silent after a fatha or damma; light when it has kasra or is silent after an original kasra with no elevation letter after it. For details and exceptions refer to a teacher.</li><li><b>Lam of the name Allah</b>: heavy after a fatha or damma, light after a kasra.</li></ul>']},
+{lv:2,ex:[],ar:['الوقف والابتداء وعلامات الضبط','<p>علامات الوقف في المصحف المطبوع:</p><ul><li><b>م</b>: وقف لازم.</li><li><b>لا</b>: لا يُوقف عليه (إلا لضرورة، ويُعاد ما قبله).</li><li><b>ج</b>: وقف جائز مستوي الطرفين.</li><li><b>قلى</b>: الوقف أولى.</li><li><b>صلى</b>: الوصل أولى.</li><li><b>∴</b>: المعانقة؛ إن وقفتَ على أحد الموضعين فلا تقف على الآخر.</li><li><b>۩</b>: موضع سجدة التلاوة.</li></ul><p>والابتداء يكون بما يتم به المعنى، وتختلف الطبعات في رموزها فاعتمد ما في مصحفك.</p>'],en:['Stopping, starting and pause marks','<p>Pause marks in the printed mushaf:</p><ul><li><b>م</b>: obligatory stop.</li><li><b>لا</b>: do not stop (only if necessary, then repeat the preceding words).</li><li><b>ج</b>: permissible stop, both options equal.</li><li><b>قلى</b>: stopping is preferred.</li><li><b>صلى</b>: continuing is preferred.</li><li><b>∴</b>: embracing marks; if you stop at one, do not stop at the other.</li><li><b>۩</b>: place of the prostration of recitation.</li></ul><p>Starting should be at a point that completes the meaning; editions differ in symbols, so follow your own mushaf.</p>']},
+{lv:3,ex:[],map:true,ar:['صفات الحروف','<p>صفات الحروف قسمان: صفات لها ضد، وصفات لا ضد لها.</p><ul><li><b>الهمس</b> (فَحَثَّهُ شَخصٌ سَكَتَ) و<b>الجهر</b> وهو باقي الحروف.</li><li><b>الشدة</b> (أجِدُ قطٍ بكت)، <b>والتوسط</b> (لن عمر)، <b>والرخاوة</b> وهي الباقي.</li><li><b>الاستعلاء</b> (خص ضغط قظ) و<b>الاستفال</b> للباقي.</li><li><b>الإطباق</b> (ص ض ط ظ) و<b>الانفتاح</b> للباقي.</li><li><b>الإذلاق</b> (فر من لب) و<b>الإصمات</b> للباقي.</li><li>ومن الصفات التي لا ضد لها: الصفير (ص ز س)، والقلقلة (قطب جد)، واللين، والانحراف (ل ر)، والتكرير (ر)، والتفشي (ش)، والاستطالة (ض).</li></ul><p>في تبويب «خريطة المخارج» تظهر صفات كل حرف عند اختيار مخرجه.</p>'],en:['Attributes of letters','<p>Letter attributes are of two kinds: those with an opposite and those without.</p><ul><li><b>Whispering (hams)</b> (fahathahu shakhsun sakat) vs <b>voiced (jahr)</b> for the rest.</li><li><b>Strength (shiddah)</b> (ajidu qatin bakat), <b>between (tawassut)</b> (lin umar), and <b>softness (rakhawah)</b> for the rest.</li><li><b>Elevation (istila)</b> (khuss dhaghtin qiz) vs <b>lowering (istifal)</b> for the rest.</li><li><b>Closure (itbaq)</b> (ص ض ط ظ) vs <b>openness (infitah)</b>.</li><li><b>Fluency (idhlaq)</b> (far min lub) vs <b>heaviness (ismat)</b>.</li><li>Without opposites: whistling (safir: ص ز س), qalqalah, leen, deviation (ل ر), repetition (ر), spreading (ش) and elongation (ض).</li></ul><p>The «Articulation map» tab shows each letter’s attributes when you pick its articulation point.</p>']},
+{lv:3,ex:[],ar:['همزة الوصل وكيفية الابتداء بها','<p>همزة الوصل تُنطق عند الابتداء وتسقط عند الوصل. وتُضبط بحسب موضعها:</p><ul><li><b>في الفعل</b>: تُكسر عند الابتداء، إلا إن كان ثالث الفعل مضموماً ضماً لازماً فتُضم، مثل «اُكتب».</li><li><b>في الأسماء العشرة</b> (ابن، ابنة، ابنم، اسم، است، اثنان، اثنتان، امرؤ، امرأة، ايمن): تُكسر.</li><li><b>في «ال» التعريف</b>: تُفتح.</li></ul>'],en:['Hamzat al-wasl and how to begin with it','<p>Hamzat al-wasl is pronounced when starting and dropped when connecting. How it is voweled depends on its place:</p><ul><li><b>In verbs</b>: kasra when starting, except if the third letter of the verb has a lasting damma, then damma, e.g. «uktub».</li><li><b>In the ten nouns</b> (ibn, ibnah, ibnum, ism, ist, ithnan, ithnatan, imru, imra\'ah, aymun): kasra.</li><li><b>In the definite article «al»</b>: fatha.</li></ul>']},
+{lv:3,ex:[['18:1','','عوجا'],['36:52','','من مرقدنا'],['75:27','','من راق'],['83:14','','بل ران'],['12:11','','تأمنا'],['41:44','','أأعجمي'],['11:41','','مجريها'],['30:54','','ضعف']],ar:['مسائل خاصة في رواية حفص','<ul><li><b>السكتات الأربع</b> (وقفة لطيفة دون تنفس): على «عوجاً» في الكهف 18:1، و«مرقدنا» في يس 36:52، و«مَنْ راق» في القيامة 75:27، و«بل ران» في المطففين 83:14.</li><li><b>الإشمام</b> في «تأمنّا» بيوسف 12:11.</li><li><b>التسهيل</b> في «أأعجميٌّ» بفصلت 41:44.</li><li><b>الإمالة</b> في «مجراها» بهود 11:41.</li><li><b>وجهان</b> في كلمة «ضعف» بالروم 30:54: الفتح والضم.</li></ul><p>هذه المسائل دقيقة وتُؤخذ بالمشافهة، وما هنا للتعريف بمواضعها فقط.</p>'],en:['Special matters in Hafs','<ul><li><b>The four sakatat</b> (a brief pause without breathing): on «iwajan» in Al-Kahf 18:1, «marqadina» in Ya-Sin 36:52, «man raq» in Al-Qiyamah 75:27, and «bal ran» in Al-Mutaffifin 83:14.</li><li><b>Ishmam</b> in «ta\'manna» in Yusuf 12:11.</li><li><b>Tas-hil</b> in «a\'jamiyyun» in Fussilat 41:44.</li><li><b>Imalah</b> in «majreha» in Hud 11:41.</li><li><b>Two ways</b> for the word «du\'f» in Ar-Rum 30:54: fatha and damma.</li></ul><p>These points are subtle and are learned orally; this only identifies where they occur.</p>']}
+];
+let AC='lessons';
+function acTab(k){AC=k;$$('#ac-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.ac===k));$('#ac-lessons').hidden=k!=='lessons';$('#ac-map').hidden=k!=='map';$('#ac-quiz').hidden=k!=='quiz';if(k==='lessons')renderLessons();else if(k==='map')renderMap();else renderQuizHome()}
+function renderAcad(){$('#ac-tabs').innerHTML=[['lessons','ac_t1'],['map','ac_t2'],['quiz','ac_t3']].map(x=>`<button data-ac="${x[0]}" class="${AC===x[0]?'on':''}">${t(x[1])}</button>`).join('');acTab(AC)}
+function renderLessons(){const L=S.lang==='ar'?'ar':'en';let h=`<p class="muted">${t('ac_note')}</p>`;
+ [1,2,3].forEach(lv=>{h+=`<h3 style="margin:1rem 0 .4rem;color:var(--ac)">${t('ac_lv'+lv)}</h3>`;LES.forEach((x,i)=>{if(x.lv!==lv)return;const c=x[L];
+  h+=`<details class="card"><summary><b>${c[0]}</b></summary><div style="margin-top:.6rem">${c[1]}${x.map?`<button data-acgo="map">${t('ac_map_go')}</button>`:''}${x.ex.length?`<div class="acts">${x.ex.map(e=>`<button data-ex="${e[0]}" data-rule="${e[1]||x.rule||''}">▶ ${t('ac_ex')} ${e[0]}${e[2]?' · '+e[2]:''}</button>`).join('')}</div>`:''}</div></details>`})});
+ $('#ac-lessons').innerHTML=h}
+$('#ac-lessons').addEventListener('click',e=>{const g=e.target.closest('[data-acgo]');if(g){acTab('map');return}const b=e.target.closest('[data-ex]');if(!b)return;const [s,n]=b.dataset.ex.split(':').map(Number);S.focus=b.dataset.rule||null;S.tj=true;save();buildLegend();loadNav({kind:'surah',num:s},{s,n});applyTheme()});
+$('#ac-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(b)acTab(b.dataset.ac)});
+
+/* خريطة المخارج */
+const MK=[
+{g:'jawf',ar:'الجوف',en:'Al-Jawf',l:['ا','و','ي'],x:236,y:186,da:'حروف المد الثلاثة: الألف الساكنة بعد فتح، والواو الساكنة بعد ضم، والياء الساكنة بعد كسر. يخرج صوتها من الجوف وهو الفراغ في الحلق والفم.',de:'The three madd letters: alif after a fatha, waw sakin after a damma, ya sakin after a kasra. The sound comes from al-jawf, the empty space of the throat and mouth.'},
+{g:'halq',ar:'أقصى الحلق',en:'Deepest throat',l:['ء','ه'],x:176,y:292,da:'أبعد الحلق مما يلي الصدر.',de:'The farthest part of the throat, nearest the chest.'},
+{g:'halq',ar:'وسط الحلق',en:'Middle throat',l:['ع','ح'],x:176,y:268,da:'وسط الحلق.',de:'The middle of the throat.'},
+{g:'halq',ar:'أدنى الحلق',en:'Upper throat',l:['غ','خ'],x:178,y:246,da:'أقرب الحلق إلى الفم.',de:'The part of the throat nearest the mouth.'},
+{g:'lisan',ar:'أقصى اللسان مع ما يحاذيه من الحنك الأعلى',en:'Back of the tongue with the soft palate',l:['ق'],x:206,y:214,da:'أقصى اللسان مما يلي الحلق مع الحنك الأعلى.',de:'The back of the tongue with the roof of the mouth above it.'},
+{g:'lisan',ar:'أقصى اللسان أسفل من مخرج القاف قليلاً',en:'Back of the tongue, slightly forward of qaf',l:['ك'],x:226,y:208,da:'أقصى اللسان أسفل من القاف قليلاً مما يلي الفم.',de:'Slightly forward of the qaf point, toward the mouth.'},
+{g:'lisan',ar:'وسط اللسان',en:'Middle of the tongue',l:['ج','ش','ي'],x:252,y:200,da:'وسط اللسان بينه وبين وسط الحنك الأعلى (الياء غير المدّية).',de:'Middle of the tongue against the middle of the palate (the non-madd ya).'},
+{g:'lisan',ar:'حافة اللسان مع الأضراس العليا',en:'Side of the tongue with the upper molars',l:['ض'],x:238,y:229,da:'إحدى حافتي اللسان أو كلتاهما مع ما يحاذيها من الأضراس العليا.',de:'One or both sides of the tongue with the upper molars.'},
+{g:'lisan',ar:'حافة اللسان إلى منتهى طرفه',en:'Side of the tongue to its tip',l:['ل'],x:270,y:227,da:'من أدنى حافة اللسان إلى منتهى طرفه مع ما يحاذيه من الحنك الأعلى.',de:'From the front edge of the tongue side to its tip with the palate above.'},
+{g:'lisan',ar:'طرف اللسان تحت مخرج اللام',en:'Tip of the tongue, just below lam',l:['ن'],x:298,y:212,da:'طرف اللسان مع ما يحاذيه من لثة الثنايا العليا، تحت مخرج اللام قليلاً.',de:'The tip of the tongue with the gums of the upper incisors, slightly below the lam point.'},
+{g:'lisan',ar:'طرف اللسان قريباً من مخرج النون مع ظهره',en:'Tip of the tongue near noon, with its back',l:['ر'],x:301,y:227,da:'طرف اللسان قريب من مخرج النون لكنه أدخل إلى ظهر اللسان.',de:'The tongue tip near the noon point but slightly toward the back of the tongue.'},
+{g:'lisan',ar:'طرف اللسان مع أصول الثنايا العليا',en:'Tip of the tongue with the roots of the upper incisors',l:['ط','د','ت'],x:313,y:199,da:'طرف اللسان مع أصول الثنايا العليا.',de:'The tip of the tongue with the roots of the upper incisors.'},
+{g:'lisan',ar:'طرف اللسان مع فويق الثنايا السفلى',en:'Tip of the tongue near the lower incisors',l:['ص','س','ز'],x:317,y:238,da:'طرف اللسان بين الثنايا العليا والسفلى (حروف الصفير).',de:'The tongue tip between the upper and lower incisors (whistling letters).'},
+{g:'lisan',ar:'طرف اللسان مع أطراف الثنايا العليا',en:'Tip of the tongue with the edges of the upper incisors',l:['ظ','ذ','ث'],x:328,y:210,da:'طرف اللسان مع أطراف الثنايا العليا (الحروف اللثوية).',de:'The tongue tip with the edges of the upper incisors (the interdental letters).'},
+{g:'shafa',ar:'باطن الشفة السفلى مع أطراف الثنايا العليا',en:'Inside of the lower lip with the upper incisors',l:['ف'],x:336,y:226,da:'باطن الشفة السفلى مع أطراف الثنايا العليا.',de:'The inside of the lower lip with the edges of the upper incisors.'},
+{g:'shafa',ar:'ما بين الشفتين',en:'Between the two lips',l:['ب','م','و'],x:343,y:203,da:'الباء والميم بانطباق الشفتين، والواو غير المدية بانفتاح مع استدارة.',de:'Ba and meem with the lips closed; the non-madd waw with rounded lips, open.'},
+{g:'khay',ar:'الخيشوم',en:'Nasal passage',l:['ن','م'],x:262,y:150,da:'مخرج الغنة، وهي صوت يخرج من الأنف مع النون والميم.',de:'The point of ghunnah, the nasal sound with noon and meem.'}];
+const ATN={ar:{hams:'مهموس',jahr:'مجهور',shid:'شديد',tawas:'متوسط',rakh:'رخو',ista:'مستعل',istf:'مستفل',itba:'مطبق',infi:'منفتح',idhl:'مذلق',isma:'مصمت',safir:'صفير',qalq:'قلقلة'},en:{hams:'Whispered',jahr:'Voiced',shid:'Strong',tawas:'Between',rakh:'Soft',ista:'Elevated',istf:'Lowered',itba:'Closed',infi:'Open',idhl:'Fluent',isma:'Heavy',safir:'Whistling',qalq:'Qalqalah'}};
+const ATX={ar:{'ض':'استطالة','ش':'تفشٍّ','ر':'تكرير وانحراف','ل':'انحراف','و':'لين','ي':'لين','ن':'غنة','م':'غنة'},en:{'ض':'Elongation','ش':'Spreading','ر':'Repetition & deviation','ل':'Deviation','و':'Leen','ي':'Leen','ن':'Ghunnah','م':'Ghunnah'}};
+const AS={hams:'فحثهشخصسكت'.split(''),shid:['ء','ج','د','ق','ط','ب','ك','ت'],tawas:'لنعمر'.split(''),ista:'خصضغطقظ'.split(''),itba:'صضطظ'.split(''),idhl:'فرمنلب'.split(''),safir:'صزس'.split(''),qalq:'قطبجد'.split('')};
+function attrsOf(ch){const a=[];const has=k=>AS[k].includes(ch);
+ a.push(has('hams')?'hams':'jahr');a.push(has('shid')?'shid':has('tawas')?'tawas':'rakh');a.push(has('ista')?'ista':'istf');a.push(has('itba')?'itba':'infi');a.push(has('idhl')?'idhl':'isma');if(has('safir'))a.push('safir');if(has('qalq'))a.push('qalq');return a}
+let MKI=-1;
+function mkSvg(){return `<svg viewBox="0 0 400 350" style="width:100%;max-width:520px;display:block;margin:auto" aria-label="map">
+<path d="M120 60C150 25 250 20 300 60C330 85 335 120 338 150L350 175L338 182L346 196L340 206L346 214L338 232L344 242C330 262 300 268 280 262C250 290 240 330 200 336L130 336L128 250C90 220 85 110 120 60Z" fill="var(--sf)" stroke="var(--gold)" stroke-width="3"/>
+<path d="M190 190C240 175 300 185 338 203" fill="none" stroke="var(--mu)" stroke-width="2"/>
+<path d="M195 242C205 206 250 200 290 214C310 220 322 224 328 234C300 246 250 250 195 246Z" fill="#e9a3a3" fill-opacity=".55" stroke="var(--mu)"/>
+<path d="M170 240L170 318M196 240L196 318" stroke="var(--mu)" stroke-width="2" fill="none"/>
+<path d="M232 120C246 100 276 104 288 124" fill="none" stroke="var(--mu)" stroke-width="2" stroke-dasharray="3 3"/>
+${MK.map((m,i)=>`<g data-mk="${i}" style="cursor:pointer"><circle cx="${m.x}" cy="${m.y}" r="${MKI===i?10:6}" fill="${MKI===i?'var(--gold)':'var(--ac)'}" fill-opacity="${MKI===i?1:.75}" stroke="#fff" stroke-width="1.5"/></g>`).join('')}</svg>`}
+function mkInfo(){if(MKI<0)return `<p class="muted">${t('mp_pick')}</p>`;const m=MK[MKI],L=S.lang==='ar'?'ar':'en';
+ const rows=m.g==='jawf'?'':m.l.map(ch=>`<tr><td class="ar" style="font-size:1.8rem;padding:.2rem .6rem"><button data-say="${ch==='ا'?'أَ':ch+'َ'}">${ch}</button></td><td>${attrsOf(ch).map(k=>ATN[L][k]).concat(ATX[L][ch]?[ATX[L][ch]]:[]).join(' · ')}</td></tr>`).join('');
+ return `<div class="card"><h3>${m[L]}</h3><div class="big ar">${m.l.join('  ')}</div><p>${L==='ar'?m.da:m.de}</p>${rows?`<h4>${t('mp_attrs')}</h4><table>${rows}</table><p class="muted">${t('mp_say')}: ${t('noor_note')}</p>`:''}</div>`}
+function renderMap(){const L=S.lang==='ar'?'ar':'en';const grp=['jawf','halq','lisan','shafa','khay'];
+ $('#ac-map').innerHTML=`<h3>${t('mp_title')}</h3><p class="muted">${t('mp_note')}</p><div class="grid" style="align-items:start"><div>${mkSvg()}</div><div><div id="mk-list">${grp.map(g=>`<h4 style="margin:.5rem 0 .2rem">${t('mp_'+g)}</h4><div class="row" style="justify-content:flex-start">${MK.map((m,i)=>m.g===g?`<button data-mk="${i}" class="${MKI===i?'on':''}">${m.l.join(' ')}</button>`:'').join('')}</div>`).join('')}</div><div id="mk-info" style="margin-top:.8rem">${mkInfo()}</div></div></div>`}
+$('#ac-map').addEventListener('click',e=>{const g=e.target.closest('[data-mk]');if(g){MKI=+g.dataset.mk;renderMap();return}const s=e.target.closest('[data-say]');if(s)say(s.dataset.say)});
+
+/* اختبار التجويد */
+const QR=['n','p','m','o','q','c','w','f','i','a','u','g','l','h','d','b'];
+let QZ={items:[],i:0,sc:0};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function renderQuizHome(){$('#ac-quiz').innerHTML=`<h3>${t('qz_title')}</h3><p class="muted">${t('qz_note')}</p><div class="row" style="justify-content:flex-start;margin:.6rem 0"><select id="qz-rule"><option value="all">${t('qz_all')}</option>${QR.map(k=>`<option value="${k}">${RL(k)[0]}</option>`).join('')}</select><button class="pri" id="qz-go">${t('qz_start')}</button></div><div id="qz-box"></div>`;$('#qz-go').onclick=qzStart}
+async function qzStart(){const box=$('#qz-box');box.innerHTML=`<div class="loading">${t('m_loading')}</div>`;const f=$('#qz-rule').value,pool=[];
+ const SL=[2,3,4,5,6,7,9,10,12,18,19,20,26,36,55,56,67,71,73,75,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114];
+ try{for(let tr=0;tr<3&&pool.length<40;tr++){const s=SL[Math.floor(Math.random()*SL.length)];const r=await fetch(`${API}/surah/${s}/quran-tajweed`);const j=await r.json();
+  j.data.ayahs.forEach(a=>{a.text.trim().split(/\s+/).forEach(tok=>{let k=-1,m;const re=/\[([a-z])(?::\d+)?\[([^\]]*)\]/g;while((m=re.exec(tok))){k++;if(QR.includes(m[1])&&(f==='all'||f===m[1]))pool.push({s,n:a.numberInSurah,tok,idx:k,c:m[1]})}})})}}
+ catch(e){box.innerHTML=`<div class="loading">${t('err_load')}</div>`;return}
+ if(!pool.length){box.innerHTML=`<div class="loading">${t('qz_empty')}</div>`;return}
+ QZ={items:shuf(pool).slice(0,10),i:0,sc:0};qzShow()}
+function qzWord(tok,idx){let k=-1;const x=tok.replace(/\[([a-z])(?::\d+)?\[([^\]]*)\]/g,(m,c,y)=>{k++;return k===idx?'\u0001'+y+'\u0002':y});return esc(plainTj(x)).replace('\u0001','<b style="color:var(--gold);border-bottom:3px solid var(--gold)">').replace('\u0002','</b>')}
+function qzShow(){const box=$('#qz-box');if(QZ.i>=QZ.items.length){box.innerHTML=`<div class="card"><h3>${t('qz_score')}: ${toAr(QZ.sc)} / ${toAr(QZ.items.length)}</h3><button class="pri" id="qz-again">${t('qz_again')}</button></div>`;$('#qz-again').onclick=qzStart;return}
+ const it=QZ.items[QZ.i];const opts=shuf([it.c].concat(shuf(QR.filter(x=>x!==it.c)).slice(0,3)));
+ box.innerHTML=`<div class="card"><p class="muted">${toAr(QZ.i+1)} / ${toAr(QZ.items.length)} — ${esc(nameOf(it.s))} ${toAr(it.s)}:${toAr(it.n)}</p><p>${t('qz_q')}</p><div class="big ar">${qzWord(it.tok,it.idx)}</div><div class="row" id="qz-opts" style="justify-content:flex-start">${opts.map(o=>`<button data-qa="${o}">${RL(o)[0]}</button>`).join('')}</div><div id="qz-fb"></div></div>`}
+$('#ac-quiz').addEventListener('click',e=>{const b=e.target.closest('[data-qa]');if(b){const it=QZ.items[QZ.i],ok=b.dataset.qa===it.c;if(ok)QZ.sc++;$$('#qz-opts button').forEach(x=>{x.disabled=true;if(x.dataset.qa===it.c)x.classList.add('on')});$('#qz-fb').innerHTML=`<p><b>${ok?t('qz_right'):t('qz_wrong')}</b> ${RL(it.c)[0]}: ${RL(it.c)[1]}</p><button class="pri" id="qz-next">${t('qz_next')}</button>`;$('#qz-next').onclick=()=>{QZ.i++;qzShow()};return}});
+
+/* القاعدة النورانية */
+const L28=['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+const LN=['ألف','باء','تاء','ثاء','جيم','حاء','خاء','دال','ذال','راء','زاي','سين','شين','صاد','ضاد','طاء','ظاء','عين','غين','فاء','قاف','كاف','لام','ميم','نون','هاء','واو','ياء'];
+const HF='َ',HD='ُ',HK='ِ',HS='ْ',HSH='ّ',TF='ً',TD='ٌ',TK='ٍ';
+const bs=l=>l==='ا'?'أ':l;
+function say(tx){try{const sy=window.speechSynthesis;if(!sy){toast(t('no_tts'));return}sy.cancel();const u=new SpeechSynthesisUtterance(tx);u.lang='ar-SA';u.rate=.6;const v=sy.getVoices().find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;else toast(t('no_ar_voice'));sy.speak(u)}catch(e){toast(t('no_tts'))}}
+const NOOR=[
+ {k:'n1',secs:()=>[{l:L28.map((l,i)=>[l,LN[i],LN[i]])}]},
+ {k:'n2',secs:()=>[{l:L28.flatMap(l=>[HF,HD,HK].map(h=>{const x=bs(l)+h;return[x,'',x]}))}]},
+ {k:'n3',secs:()=>[{t:'n3a',l:L28.flatMap(l=>[[HF,'ا'],[HD,'و'],[HK,'ي']].map(([h,m])=>{const x=bs(l)+h+m;return[x,'',x]}))},{t:'n3b',l:L28.flatMap(l=>['و','ي'].map(m=>{const x=bs(l)+HF+m+HS;return[x,'',x]}))}]},
+ {k:'n4',secs:()=>[{l:L28.flatMap(l=>[TF,TD,TK].map(h=>{const x=bs(l)+h;return[x,'',x]}))}]},
+ {k:'n5',secs:()=>[{t:'n5a',l:L28.map(l=>{const x='أَ'+l+HS;return[x,'',x]})},{t:'n5b',l:['ق','ط','ب','ج','د'].map(l=>{const x='أَ'+l+HS;return[x,'',x]})}]},
+ {k:'n6',secs:()=>[{l:L28.flatMap(l=>[HF,HD,HK,TF].map(h=>{const x=bs(l)+HSH+h;return[x,'',x]}))}]}];
+function renderNoor(){let h=`<p class="muted">${t('noor_note')}</p>`;
+ NOOR.forEach(n=>{h+=`<div class="fc" style="margin:.8rem 0"><h3>${t(n.k+'t')}</h3><p class="muted">${t(n.k+'d')}</p>`;n.secs().forEach(s=>{if(s.t)h+=`<h4 style="margin:.6rem 0 .2rem">${t(s.t)}</h4>`;h+=`<div class="ngrid">${s.l.map(x=>`<button class="nbtn" data-say="${esc(x[2])}">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</button>`).join('')}</div>`})
+  h+='</div>'});
+ const sr=[1,114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93];
+ h+=`<div class="fc"><h3>${t('n7t')}</h3><p class="muted">${t('n7d')}</p><div class="row" style="justify-content:flex-start">${sr.map(s=>`<button data-nsurah="${s}">${s}. ${esc(nameOf(s))}</button>`).join('')}</div></div>`;
+ $('#noor-body').innerHTML=h}
+$('#noor-body').addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const n=e.target.closest('[data-nsurah]');if(n){S.view='cards';save();$('#view').value='cards';loadNav({kind:'surah',num:+n.dataset.nsurah})}});
+ON.acad=renderAcad;ON.noor=renderNoor;
+
+/* ====== البدء ====== */
+
+(async function init(){applyLang();show('home');await ensureSurahs();fillNum();extraLang();initPrivate()})();
+</script>
+</body>
+</html>
